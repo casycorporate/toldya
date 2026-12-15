@@ -17,7 +17,8 @@ const {
   MAX_STAKE_SMALL_POOL,
   DAILY_BONUS_AMOUNT,
 } = require("./shared");
-const { distributeWinningsForToldyaIdLogic } = require("./tokenomics");
+const { distributeWinningsForToldyaIdLogic, readCurrentWeekId } = require("./tokenomics");
+const { XP_RULES, xpUpdates } = require("./xp");
 
 function registerCallables(functions) {
   // enforceAppCheck: false → App Check zorunluluğu kapalı (cihaz/GMS hatası geçene kadar)
@@ -110,6 +111,17 @@ function registerCallables(functions) {
           type: side === FEED_RESULT_LIKE ? "NotificationType.Like" : "NotificationType.UnLike",
           updatedAt: new Date().toISOString(),
         };
+      }
+
+      // İlk katılım XP kazandırır (aynı tarafa ekleme yapmak yeniden XP vermez).
+      if (idx < 0) {
+        Object.assign(updates, xpUpdates({
+          userId,
+          profile,
+          amount: XP_RULES.PARTICIPATE,
+          currentWeekId: await readCurrentWeekId(),
+          increment: (n) => admin.database.ServerValue.increment(n),
+        }));
       }
 
       const safeUpdates = {};

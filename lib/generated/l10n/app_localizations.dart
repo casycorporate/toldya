@@ -79,8 +79,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -88,9 +87,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
     delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
+    ...GlobalMaterialLocalizations.delegates,
   ];
 
   /// A list of this localizations delegate's supported locales.
@@ -3807,6 +3804,48 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'E-postayı değiştir'**
   String get emailVerifyChangeEmail;
+
+  /// No description provided for @profileLeagueTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftalık lig · {tier}'**
+  String profileLeagueTitle(String tier);
+
+  /// No description provided for @profileLeagueRank.
+  ///
+  /// In tr, this message translates to:
+  /// **'{rank}. / {count}'**
+  String profileLeagueRank(int rank, int count);
+
+  /// No description provided for @profileLeagueWeeklyXp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta {xp} XP'**
+  String profileLeagueWeeklyXp(int xp);
+
+  /// No description provided for @profileLeaguePromotion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yükselme bölgesinde'**
+  String get profileLeaguePromotion;
+
+  /// No description provided for @profileLeagueDemotion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düşme bölgesinde'**
+  String get profileLeagueDemotion;
+
+  /// No description provided for @profileLeagueToPromotion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yükselmeye {xp} XP kaldı'**
+  String profileLeagueToPromotion(int xp);
+
+  /// No description provided for @profileLeagueNotAssigned.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu haftanın lig grubu henüz yok'**
+  String get profileLeagueNotAssigned;
 }
 
 class _AppLocalizationsDelegate

@@ -677,5 +677,12 @@
   "emailVerifyLeaveTitle": "Leave verification?",
   "emailVerifyLeaveMessage": "Your signup is almost done. If you need to change your email, sign out and start again with the new address.",
   "emailVerifyContinueWaiting": "Keep waiting",
-  "emailVerifyChangeEmail": "Change email"
+  "emailVerifyChangeEmail": "Change email",
+  "profileLeagueTitle": "Weekly league · {tier}",
+  "profileLeagueRank": "#{rank} of {count}",
+  "profileLeagueWeeklyXp": "{xp} XP this week",
+  "profileLeaguePromotion": "In the promotion zone",
+  "profileLeagueDemotion": "In the relegation zone",
+  "profileLeagueToPromotion": "{xp} XP to promotion",
+  "profileLeagueNotAssigned": "No league group yet this week"
 }

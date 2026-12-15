@@ -10,6 +10,8 @@ const DEFAULTS = {
   STASH_PAYOUT_RATIO: 0.3,
   STREAK_MIN: 3,
   STREAK_MULTIPLIER: 1.2,
+  XP_CORRECT_PREDICTION: 25,
+  XP_CREATOR_RESOLVED: 5,
 };
 
 function entryUserId(el) {
@@ -35,7 +37,8 @@ function sumPeg(list) {
  * @param {object} params.profiles   userId -> profil (yalnızca okunan alanlar: pegCount, stashCount, currentStreak, predictorScore)
  * @param {string} params.nowIso     zaman damgası
  * @param {object} [params.config]   sabitler (varsayılan: DEFAULTS)
- * @returns {{updates: object, totalPool: number, distributablePool: number, paidOut: number}}
+ * @returns {{updates: object, xpAwards: object, totalPool: number, distributablePool: number, paidOut: number}}
+ *   xpAwards: userId -> kazanılan XP (yazımı xp.js yapar; artış atomik olmalı)
  */
 function computeDistribution({ key, toldya, profiles, nowIso, config = {} }) {
   const c = { ...DEFAULTS, ...config };
@@ -60,6 +63,10 @@ function computeDistribution({ key, toldya, profiles, nowIso, config = {} }) {
   const winningTotal = [...winnerStakes.values()].reduce((s, v) => s + v, 0);
 
   const updates = {};
+  const xpAwards = {};
+  const addXp = (uid, n) => {
+    if (n > 0) xpAwards[uid] = (xpAwards[uid] || 0) + n;
+  };
   let paidOut = 0;
 
   if (winningTotal > 0) {
@@ -77,6 +84,7 @@ function computeDistribution({ key, toldya, profiles, nowIso, config = {} }) {
       updates[`profile/${userId}/currentStreak`] = newStreak;
       updates[`profile/${userId}/lastStreakUpdatedAt`] = nowIso;
       paidOut += multipliedPayout;
+      addXp(userId, c.XP_CORRECT_PREDICTION);
     }
   }
 
@@ -91,10 +99,11 @@ function computeDistribution({ key, toldya, profiles, nowIso, config = {} }) {
   const creatorId = entryUserId(toldya.userId);
   if (creatorId && profiles[creatorId]) {
     updates[`profile/${creatorId}/predictorScore`] = (profiles[creatorId].predictorScore || 0) + 1;
+    addXp(creatorId, c.XP_CREATOR_RESOLVED);
   }
 
   updates[`toldya/${key}/distributionDone`] = true;
-  return { updates, totalPool, distributablePool, paidOut };
+  return { updates, xpAwards, totalPool, distributablePool, paidOut };
 }
 
 /** computeDistribution'ın ihtiyaç duyduğu profillerin id listesi. */

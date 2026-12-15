@@ -16,7 +16,10 @@ import 'package:toldya/page/profile/leaderboard/active_league_view.dart';
 import 'package:provider/provider.dart';
 
 class LeaderboardPage extends StatefulWidget {
-  const LeaderboardPage({Key? key}) : super(key: key);
+  const LeaderboardPage({Key? key, this.initialTab = 0}) : super(key: key);
+
+  /// 0: Tahminciler, 1: Katılımcılar, 2: Haftalık lig
+  final int initialTab;
 
   @override
   State<LeaderboardPage> createState() => _LeaderboardPageState();
@@ -29,7 +32,8 @@ class _LeaderboardPageState extends State<LeaderboardPage>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 3, vsync: this);
+    _tabController = TabController(
+        length: 3, vsync: this, initialIndex: widget.initialTab.clamp(0, 2));
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Provider.of<SearchState>(context, listen: false).getDataFromDatabase();
     });

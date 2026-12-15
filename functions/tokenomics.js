@@ -1,5 +1,7 @@
 const { computeDistribution, involvedUserIds } = require("./payout");
+const { XP_RULES, xpUpdatesForAwards } = require("./xp");
 const {
+  admin,
   getDb,
   STATU_OK,
   FEED_RESULT_LIKE,
@@ -22,8 +24,13 @@ function notDistributableReason(tweet) {
   return null;
 }
 
+async function readCurrentWeekId() {
+  const snap = await getDb().ref("leagues/config/currentWeekId").once("value");
+  return snap.val() || null;
+}
+
 /** Tek bir sonuçlanmış tahmini dağıtır: ilgili profilleri okur, saf hesabı yapar, tek update ile yazar. */
-async function distributeOne(key, tweet) {
+async function distributeOne(key, tweet, currentWeekId) {
   const db = getDb();
   const profiles = {};
   await Promise.all(involvedUserIds(tweet).map(async (uid) => {
@@ -35,9 +42,19 @@ async function distributeOne(key, tweet) {
     toldya: tweet,
     profiles,
     nowIso: new Date().toISOString(),
-    config: { FEED_RESULT_LIKE, FEED_RESULT_UNLIKE, COMMISSION_RATE, STASH_PAYOUT_RATIO, STREAK_MIN, STREAK_MULTIPLIER },
+    config: {
+      FEED_RESULT_LIKE, FEED_RESULT_UNLIKE, COMMISSION_RATE, STASH_PAYOUT_RATIO, STREAK_MIN, STREAK_MULTIPLIER,
+      XP_CORRECT_PREDICTION: XP_RULES.CORRECT_PREDICTION,
+      XP_CREATOR_RESOLVED: XP_RULES.CREATOR_RESOLVED,
+    },
   });
-  await db.ref().update(result.updates);
+  const xp = xpUpdatesForAwards({
+    awards: result.xpAwards,
+    profiles,
+    currentWeekId,
+    increment: (n) => admin.database.ServerValue.increment(n),
+  });
+  await db.ref().update({ ...result.updates, ...xp });
   return result;
 }
 
@@ -46,10 +63,11 @@ async function runDistributeWinningsLogic() {
   const toldyas = snapshot.val();
   if (!toldyas) return { distributed: 0 };
 
+  const currentWeekId = await readCurrentWeekId();
   let distributed = 0;
   for (const [key, tweet] of Object.entries(toldyas)) {
     if (notDistributableReason(tweet)) continue;
-    await distributeOne(key, tweet);
+    await distributeOne(key, tweet, currentWeekId);
     distributed++;
   }
   log.info("[tokenomics] distributeWinnings done", { distributed });
@@ -65,7 +83,7 @@ async function distributeWinningsForToldyaIdLogic(toldyaId) {
   const reason = notDistributableReason(tweet);
   if (reason) return { distributed: 0, reason };
 
-  const { totalPool, distributablePool } = await distributeOne(key, tweet);
+  const { totalPool, distributablePool } = await distributeOne(key, tweet, await readCurrentWeekId());
   log.info("[tokenomics] distributeWinnings one", { key, totalPool, distributablePool });
   return { distributed: 1 };
 }
@@ -105,5 +123,5 @@ async function runStashDripLogic() {
   return { dripped: processedCount };
 }
 
-module.exports = { runDistributeWinningsLogic, distributeWinningsForToldyaIdLogic, runStashDripLogic };
+module.exports = { readCurrentWeekId, runDistributeWinningsLogic, distributeWinningsForToldyaIdLogic, runStashDripLogic };
 

@@ -677,5 +677,12 @@
   "emailVerifyLeaveTitle": "Bestätigung verlassen?",
   "emailVerifyLeaveMessage": "Deine Registrierung ist fast fertig. Wenn du deine E‑Mail ändern möchtest, melde dich ab und starte mit der neuen Adresse erneut.",
   "emailVerifyContinueWaiting": "Weiter warten",
-  "emailVerifyChangeEmail": "E‑Mail ändern"
+  "emailVerifyChangeEmail": "E‑Mail ändern",
+  "profileLeagueTitle": "Wochenliga · {tier}",
+  "profileLeagueRank": "Platz {rank} von {count}",
+  "profileLeagueWeeklyXp": "{xp} XP diese Woche",
+  "profileLeaguePromotion": "In der Aufstiegszone",
+  "profileLeagueDemotion": "In der Abstiegszone",
+  "profileLeagueToPromotion": "Noch {xp} XP bis zum Aufstieg",
+  "profileLeagueNotAssigned": "Diese Woche noch keine Ligagruppe"
 }

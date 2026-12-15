@@ -2061,4 +2061,33 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get emailVerifyChangeEmail => 'E‑Mail ändern';
+
+  @override
+  String profileLeagueTitle(String tier) {
+    return 'Wochenliga · $tier';
+  }
+
+  @override
+  String profileLeagueRank(int rank, int count) {
+    return 'Platz $rank von $count';
+  }
+
+  @override
+  String profileLeagueWeeklyXp(int xp) {
+    return '$xp XP diese Woche';
+  }
+
+  @override
+  String get profileLeaguePromotion => 'In der Aufstiegszone';
+
+  @override
+  String get profileLeagueDemotion => 'In der Abstiegszone';
+
+  @override
+  String profileLeagueToPromotion(int xp) {
+    return 'Noch $xp XP bis zum Aufstieg';
+  }
+
+  @override
+  String get profileLeagueNotAssigned => 'Diese Woche noch keine Ligagruppe';
 }

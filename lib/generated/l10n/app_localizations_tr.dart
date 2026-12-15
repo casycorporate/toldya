@@ -2044,4 +2044,33 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get emailVerifyChangeEmail => 'E-postayı değiştir';
+
+  @override
+  String profileLeagueTitle(String tier) {
+    return 'Haftalık lig · $tier';
+  }
+
+  @override
+  String profileLeagueRank(int rank, int count) {
+    return '$rank. / $count';
+  }
+
+  @override
+  String profileLeagueWeeklyXp(int xp) {
+    return 'Bu hafta $xp XP';
+  }
+
+  @override
+  String get profileLeaguePromotion => 'Yükselme bölgesinde';
+
+  @override
+  String get profileLeagueDemotion => 'Düşme bölgesinde';
+
+  @override
+  String profileLeagueToPromotion(int xp) {
+    return 'Yükselmeye $xp XP kaldı';
+  }
+
+  @override
+  String get profileLeagueNotAssigned => 'Bu haftanın lig grubu henüz yok';
 }
