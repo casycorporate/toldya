@@ -42,10 +42,10 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
   bool _isEditMode = false;
 
   // Dark create-prediction spec
-  static const Color _screenBg = Color(0xFF0F172A);
-  static const Color _cardBg = Color(0xFF111827);
-  static const Color _primary = Color(0xFF2563EB);
-  static const Color _textColor = Color(0xFFE5E7EB);
+  static const Color _screenBg = Manset.paper;
+  static const Color _cardBg = Manset.surface;
+  static const Color _primary = Manset.ink;
+  static const Color _textColor = Manset.ink;
 
   File? _image;
   late TextEditingController _textEditingController;
@@ -285,7 +285,7 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
           color: _cardBg,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: Colors.white.withOpacity(0.06),
+            color: Manset.rule,
             width: 1,
           ),
         ),
@@ -745,7 +745,7 @@ class _ComposeToldya
                 border: Border(
                   left: BorderSide(
                     width: 2.0,
-                    color: Colors.grey.shade400,
+                    color: Manset.muted,
                   ),
                 ),
               ),
@@ -832,7 +832,7 @@ class _ComposeToldya
         color: _ComposeToldyaReplyPageState._cardBg,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: Colors.white.withOpacity(0.06),
+          color: Manset.rule,
           width: 1,
         ),
       ),

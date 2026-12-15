@@ -36,13 +36,13 @@ class EmptyStateContent extends StatelessWidget {
               Icon(
                 displayIcon,
                 size: 100,
-                color: Colors.white.withOpacity(0.2),
+                color: Manset.ruleStrong,
               ),
               SizedBox(height: 32),
               Text(
                 displayTitle,
                 style: TextStyle(
-                  color: Colors.white,
+                  color: Manset.ink,
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
                 ),
@@ -52,7 +52,7 @@ class EmptyStateContent extends StatelessWidget {
               Text(
                 displaySubtitle,
                 style: TextStyle(
-                  color: Colors.white54,
+                  color: Manset.muted,
                   fontSize: 16,
                   fontWeight: FontWeight.normal,
                   height: 1.4,
@@ -64,7 +64,7 @@ class EmptyStateContent extends StatelessWidget {
                 TextButton(
                   onPressed: onCtaPressed,
                   style: TextButton.styleFrom(
-                    foregroundColor: const Color(0xFFFF6B6B),
+                    foregroundColor: Manset.ink,
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                   ),
@@ -104,7 +104,7 @@ class EmptyStateScreen extends StatelessWidget {
   final VoidCallback? onNotificationsPressed;
   final VoidCallback? onProfilePressed;
 
-  static const Color _background = Color(0xFF1C1C1E);
+  static const Color _background = Manset.paper;
 
   @override
   Widget build(BuildContext context) {

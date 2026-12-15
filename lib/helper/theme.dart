@@ -1,7 +1,100 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
-/// Tasarım: Minimalist 2024–2025, flat/hafif depth. 8px grid, dark öncelikli.
-/// Doküman: docs/ui_redesign_prompts.md
+/// Tasarım: "Manşet" (2026-12). Açık kâğıt zemin, Fraunces serif başlıklar,
+/// Inter gövde, ince çizgiler; renk yalnızca Evet (mavi) ve Hayır (turuncu).
+/// Eski koyu tema token adları (AppColor.*Dark, MockupDesign) geriye dönük
+/// uyumluluk için duruyor ama artık Manşet değerlerini taşıyor.
+
+/// Manşet paleti — tek doğruluk kaynağı.
+class Manset {
+  Manset._();
+  /// Zemin (kâğıt)
+  static const Color paper = Color(0xFFF6F3EC);
+  /// Koyu kâğıt (sayfa dışı, ikincil zemin)
+  static const Color paperDeep = Color(0xFFECE7DC);
+  /// Seçim paneli, giriş alanları gibi öne çıkan yüzeyler
+  static const Color surface = Color(0xFFFFFFFF);
+  /// Hafif ton (avatar zemini, pasif chip)
+  static const Color tint = Color(0xFFE7E1D3);
+  /// Mürekkep (ana metin, ana buton)
+  static const Color ink = Color(0xFF1A1712);
+  /// Gövde metni (ana metinden bir ton açık)
+  static const Color inkSoft = Color(0xFF3D372D);
+  /// İkincil metin
+  static const Color muted = Color(0xFF5E574A);
+  /// İnce ayırıcı çizgi
+  static const Color rule = Color(0xFFD9D1BF);
+  /// Belirgin çizgi / kenarlık
+  static const Color ruleStrong = Color(0xFFCFC6B2);
+  /// Evet
+  static const Color yes = Color(0xFF1F4FD1);
+  /// Hayır (dolgu)
+  static const Color no = Color(0xFFC2410C);
+  /// Hayır (kâğıt üstünde metin; 4.5:1 kontrast)
+  static const Color noText = Color(0xFF9A330A);
+  /// Uyarı etiketi zemini (ör. "İtiraz süresinde")
+  static const Color warnBg = Color(0xFFFCE9DF);
+  /// Başarı / yükselme (lig) — kâğıt üstünde okunur yeşil
+  static const Color success = Color(0xFF2E7D32);
+  /// Hata / düşme
+  static const Color danger = Color(0xFFB42318);
+}
+
+/// Manşet tipografisi: başlıklar Fraunces, gövde Inter.
+class MansetType {
+  MansetType._();
+
+  /// Serif başlık (soru başlıkları, profil adı, büyük rakamlar).
+  static TextStyle headline({
+    double fontSize = 20,
+    FontWeight fontWeight = FontWeight.w600,
+    Color? color,
+    double? height,
+    double? letterSpacing,
+  }) =>
+      GoogleFonts.fraunces(
+        fontSize: fontSize,
+        fontWeight: fontWeight,
+        color: color ?? Manset.ink,
+        height: height,
+        letterSpacing: letterSpacing,
+      );
+
+  /// Gövde metni (Inter).
+  static TextStyle body({
+    double fontSize = 15,
+    FontWeight fontWeight = FontWeight.w400,
+    Color? color,
+    double? height,
+  }) =>
+      GoogleFonts.inter(
+        fontSize: fontSize,
+        fontWeight: fontWeight,
+        color: color ?? Manset.inkSoft,
+        height: height,
+      );
+
+  /// Uygulama geneli metin teması: Inter gövde, Fraunces display/headline/title.
+  static TextTheme textTheme(TextTheme base) {
+    final inter = GoogleFonts.interTextTheme(base).apply(
+      bodyColor: Manset.ink,
+      displayColor: Manset.ink,
+    );
+    TextStyle? serif(TextStyle? s) => s == null
+        ? null
+        : GoogleFonts.fraunces(textStyle: s, color: Manset.ink);
+    return inter.copyWith(
+      displayLarge: serif(inter.displayLarge),
+      displayMedium: serif(inter.displayMedium),
+      displaySmall: serif(inter.displaySmall),
+      headlineLarge: serif(inter.headlineLarge),
+      headlineMedium: serif(inter.headlineMedium),
+      headlineSmall: serif(inter.headlineSmall),
+      titleLarge: serif(inter.titleLarge),
+    );
+  }
+}
 
 /// 8px grid spacing
 const double spacing4 = 4.0;
@@ -87,104 +180,188 @@ class ToldyaColor {
   static final Color primaryColor = Colors.yellow.shade500;
 }
 
-/// Neon / vibrant accent palette (dark mode) – logo mavisi vurgulu
+/// Eski "neon" vurgu adları; Manşet'te kâğıt üstünde okunur tonlara eşlendi.
 class AppNeon {
-  static final Color orange = Color(0xFFFFA400);
-  static final Color cyan = Color(0xFF00E5FF);
-  static final Color green = Color(0xFF4CAF50);
-  static final Color red = Color(0xFFE53935);
-  static final Color pink = Color(0xFFFF4081);
-  /// Logo mavisi (Toldya logosu ile aynı)
-  static final Color blue = Color(0xFF2563EB);
+  static final Color orange = Manset.no;
+  static final Color cyan = Manset.yes;
+  static final Color green = Manset.success;
+  static final Color red = Manset.danger;
+  static final Color pink = Manset.no;
+  static final Color blue = Manset.yes;
 }
 
 class AppColor {
-  static final Color primary = Color(0xffFFA400);
-  static final Color secondary = Color(0xff14171A);
-  static final Color darkGrey = Color(0xff657786);
-  static final Color lightGrey = Color(0xffAAB8C2);
-  static final Color extraLightGrey = Color(0xffE1E8ED);
-  static final Color extraExtraLightGrey = Color(0xfF5F8FA);
+  /// Ana vurgu: Manşet'te mürekkep (turuncu kâğıt üstünde okunmuyordu).
+  static final Color primary = Manset.ink;
+  static final Color secondary = Manset.ink;
+  static final Color darkGrey = Manset.muted;
+  static final Color lightGrey = Manset.ruleStrong;
+  static final Color extraLightGrey = Manset.rule;
+  static final Color extraExtraLightGrey = Manset.paperDeep;
   static final Color white = Color(0xFFffffff);
-  /// Dark theme surface (#1C1C1E benzeri minimalist brief)
-  static final Color surfaceDark = Color(0xFF1C1C1E);
-  static final Color cardDark = Color(0xFF252530);
-  static final Color cardDarkBorder = Color(0xFF2C2C38);
-  /// Text: theme’e göre (dark’ta beyaza yakın)
-  static final Color textPrimary = Color(0xFF0D0D12);
-  static final Color textPrimaryDark = Color(0xFFE8E8ED);
-  static final Color textSecondaryDark = Color(0xFFA0A0B0);
+  // Aşağıdaki "*Dark" adları eski koyu temadan kalma; değerleri Manşet.
+  static final Color surfaceDark = Manset.paper;
+  static final Color cardDark = Manset.paper;
+  static final Color cardDarkBorder = Manset.rule;
+  static final Color textPrimary = Manset.ink;
+  static final Color textPrimaryDark = Manset.ink;
+  static final Color textSecondaryDark = Manset.muted;
 }
 
-/// Uygulama dark mode kullanıyor mu (tek tema tercihi)
-bool get useDarkTheme => true;
+/// Koyu tema kapalı: Manşet açık tema tek tema.
+bool get useDarkTheme => false;
 
 /// Mockup’larla uyumlu tek tip değerler (kart, boşluk, radius)
 class MockupDesign {
   MockupDesign._();
-  // Renkler (dark) – logo mavisi vurgu
-  static const Color background = Color(0xFF1C1C1E);
-  static const Color card = Color(0xFF252530);
-  static const Color cardBorder = Color(0xFF2C2C38);
-  static const Color accentOrange = Color(0xFFFFA400);
-  static const Color accentCyan = Color(0xFF00E5FF);
-  static const Color accentLogoBlue = Color(0xFF2563EB);
-  static const Color textPrimary = Color(0xFFE8E8ED);
-  static const Color textSecondary = Color(0xFFA0A0B0);
+  // Renkler (Manşet)
+  static const Color background = Manset.paper;
+  static const Color card = Manset.paper;
+  static const Color cardBorder = Manset.rule;
+  static const Color accentOrange = Manset.no;
+  static const Color accentCyan = Manset.yes;
+  static const Color accentLogoBlue = Manset.yes;
+  static const Color textPrimary = Manset.ink;
+  static const Color textSecondary = Manset.muted;
   // Ölçüler
   static const double cardRadius = 16.0;
   static const double cardPadding = 16.0;
   static const double screenPadding = 16.0;
   static const double avatarBorderWidth = 2.0;
-  static List<BoxShadow> get cardShadow => [
-        BoxShadow(
-          color: Colors.black.withOpacity(0.2),
-          blurRadius: 8,
-          offset: Offset(0, 2),
-          spreadRadius: 0,
-        ),
-      ];
+  /// Manşet gölgesiz; ayrım ince çizgilerle yapılır.
+  static List<BoxShadow> get cardShadow => const <BoxShadow>[];
 }
 
 class AppTheme {
   static ThemeData get apptheme => useDarkTheme ? _darkTheme : _lightTheme;
 
+  /// Manşet açık tema.
   static final ThemeData _lightTheme = ThemeData(
-    primarySwatch: Colors.orange,
-    scaffoldBackgroundColor: ToldyaColor.white,
-    primaryColor: AppColor.primary,
-    cardColor: Colors.white,
-    unselectedWidgetColor: Colors.grey,
-    bottomSheetTheme: BottomSheetThemeData(backgroundColor: AppColor.white),
+    brightness: Brightness.light,
+    scaffoldBackgroundColor: Manset.paper,
+    canvasColor: Manset.paper,
+    primaryColor: Manset.ink,
+    cardColor: Manset.paper,
+    dividerColor: Manset.rule,
+    unselectedWidgetColor: Manset.muted,
+    dividerTheme: DividerThemeData(color: Manset.rule, thickness: 1, space: 1),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: Manset.surface,
+      modalBackgroundColor: Manset.surface,
+      surfaceTintColor: Colors.transparent,
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: Manset.surface,
+      surfaceTintColor: Colors.transparent,
+    ),
     appBarTheme: AppBarTheme(
-      backgroundColor: ToldyaColor.white,
-      foregroundColor: Colors.black,
-      iconTheme: IconThemeData(color: ToldyaColor.dodgetBlue),
+      backgroundColor: Manset.paper,
+      foregroundColor: Manset.ink,
+      surfaceTintColor: Colors.transparent,
+      iconTheme: IconThemeData(color: Manset.ink, size: 24),
       elevation: 0,
-      titleTextStyle: TextStyle(
-        color: Colors.black,
-        fontSize: 26,
-        fontStyle: FontStyle.normal,
+      scrolledUnderElevation: 0,
+      titleTextStyle: GoogleFonts.fraunces(
+        color: Manset.ink,
+        fontSize: 22,
+        fontWeight: FontWeight.w700,
+      ),
+    ),
+    iconTheme: IconThemeData(color: Manset.ink),
+    iconButtonTheme: IconButtonThemeData(
+      style: IconButton.styleFrom(
+        minimumSize: Size(44, 44),
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
       ),
     ),
     tabBarTheme: TabBarThemeData(
-      labelStyle: titleStyle.copyWith(color: ToldyaColor.dodgetBlue),
-      unselectedLabelColor: AppColor.darkGrey,
-      unselectedLabelStyle: titleStyle.copyWith(color: AppColor.darkGrey),
-      labelColor: ToldyaColor.dodgetBlue,
-      labelPadding: EdgeInsets.symmetric(vertical: 12),
+      labelStyle: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700),
+      unselectedLabelStyle:
+          GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w500),
+      labelColor: Manset.ink,
+      unselectedLabelColor: Manset.muted,
+      labelPadding: EdgeInsets.symmetric(vertical: 12, horizontal: 4),
+      indicatorColor: Manset.ink,
+      indicatorSize: TabBarIndicatorSize.label,
+      dividerColor: Manset.rule,
     ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(
-      backgroundColor: ToldyaColor.dodgetBlue,
+      backgroundColor: Manset.ink,
+      foregroundColor: Manset.paper,
+      elevation: 0,
+      shape: CircleBorder(),
+    ),
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: Manset.ink,
+        foregroundColor: Manset.paper,
+        elevation: 0,
+        minimumSize: Size(44, 48),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+        textStyle: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700),
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        foregroundColor: Manset.ink,
+        side: BorderSide(color: Manset.ruleStrong),
+        minimumSize: Size(44, 44),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+      ),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(foregroundColor: Manset.yes),
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: Manset.surface,
+      hintStyle: TextStyle(color: Manset.muted),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(6),
+        borderSide: BorderSide(color: Manset.ruleStrong),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(6),
+        borderSide: BorderSide(color: Manset.ruleStrong),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(6),
+        borderSide: BorderSide(color: Manset.ink, width: 1.5),
+      ),
+    ),
+    chipTheme: ChipThemeData(
+      backgroundColor: Manset.paper,
+      selectedColor: Manset.ink,
+      side: BorderSide(color: Manset.ruleStrong),
+      shape: StadiumBorder(),
+      labelStyle: GoogleFonts.inter(fontSize: 13, color: Manset.ink),
+    ),
+    snackBarTheme: SnackBarThemeData(
+      backgroundColor: Manset.ink,
+      contentTextStyle: GoogleFonts.inter(color: Manset.paper),
+      behavior: SnackBarBehavior.floating,
+    ),
+    progressIndicatorTheme: ProgressIndicatorThemeData(color: Manset.ink),
+    switchTheme: SwitchThemeData(
+      thumbColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? Manset.paper : Manset.muted),
+      trackColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? Manset.yes : Manset.tint),
     ),
     colorScheme: ColorScheme.light(
-      primary: ToldyaColor.dodgetBlue,
-      secondary: AppColor.secondary,
-      surface: Colors.white,
-      error: Colors.red,
-      onPrimary: Colors.white,
+      primary: Manset.ink,
+      onPrimary: Manset.paper,
+      secondary: Manset.yes,
       onSecondary: Colors.white,
-      onSurface: Colors.black,
+      tertiary: Manset.no,
+      onTertiary: Colors.white,
+      surface: Manset.paper,
+      onSurface: Manset.ink,
+      onSurfaceVariant: Manset.muted,
+      surfaceContainerHighest: Manset.tint,
+      outline: Manset.ruleStrong,
+      outlineVariant: Manset.rule,
+      error: Manset.danger,
       onError: Colors.white,
     ),
   );

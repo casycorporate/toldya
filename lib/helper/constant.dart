@@ -46,8 +46,9 @@ List<String> dummyProfilePicList = [
 /// Evet / Hayır tahmin (token) seçim butonları (sabit renkler)
 class ToldyaStakeButtonPalette {
   ToldyaStakeButtonPalette._();
-  static const Color yes = Color(0xFF2ED573);
-  static const Color no = Color(0xFFFF4757);
+  // Manşet: Evet mavi, Hayır turuncu (renk körlüğünde de ayrışır).
+  static const Color yes = Color(0xFF1F4FD1);
+  static const Color no = Color(0xFFC2410C);
 }
 
 class ToldyaBranding {

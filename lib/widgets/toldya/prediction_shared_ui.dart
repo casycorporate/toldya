@@ -129,7 +129,7 @@ class _TooltipInfo extends StatelessWidget {
           decoration: BoxDecoration(
             color: MockupDesign.background,
             borderRadius: BorderRadius.circular(radiusSmall),
-            border: Border.all(color: Colors.white.withOpacity(0.06), width: 1),
+            border: Border.all(color: Manset.rule, width: 1),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -142,7 +142,7 @@ class _TooltipInfo extends StatelessWidget {
                   Text(
                     'EVET',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: Manset.ink,
                       fontSize: 12,
                       fontWeight: FontWeight.w400,
                     ),
@@ -157,7 +157,7 @@ class _TooltipInfo extends StatelessWidget {
                   Text(
                     'HAYIR',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: Manset.ink,
                       fontSize: 12,
                       fontWeight: FontWeight.w400,
                     ),
@@ -168,7 +168,7 @@ class _TooltipInfo extends StatelessWidget {
               Text(
                 AppLocalizations.of(context)!.totalStakedPointsLabel(k_m_b_generator(totalStaked)),
                 style: TextStyle(
-                  color: Colors.white,
+                  color: Manset.ink,
                   fontSize: 11,
                   fontWeight: FontWeight.w400,
                 ),
@@ -207,13 +207,13 @@ class _TooltipArrowPainter extends CustomPainter {
     canvas.drawPath(
       path,
       Paint()
-        ..color = Color(0xFF1C1C1E)
+        ..color = Manset.paper
         ..style = PaintingStyle.fill,
     );
     canvas.drawPath(
       path,
       Paint()
-        ..color = Colors.white.withOpacity(0.08)
+        ..color = Manset.rule
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1,
     );
@@ -251,7 +251,7 @@ class _DonutChartPainter extends CustomPainter {
     canvas.drawArc(Rect.fromCircle(center: center, radius: radius), -pi / 2, sweepYes, false, paintYes);
     canvas.drawArc(Rect.fromCircle(center: center, radius: radius), -pi / 2 + sweepYes, sweepNo, false, paintNo);
     final outlinePaint = Paint()
-      ..color = Colors.white.withOpacity(0.12)
+      ..color = Manset.rule
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1;
     canvas.drawCircle(center, radius, outlinePaint);
@@ -273,8 +273,8 @@ class CountdownWithCircle extends StatelessWidget {
     required this.progress,
   }) : super(key: key);
 
-  static const Color _countdownRed = Color(0xFFE53935);
-  static const Color _countdownGlow = Color(0xFFFF1744);
+  static const Color _countdownRed = Manset.danger;
+  static const Color _countdownGlow = Manset.no;
 
   @override
   Widget build(BuildContext context) {

@@ -90,7 +90,7 @@ class AppleLoginButton extends StatelessWidget {
             const SizedBox(width: 12),
             Text(
               AppLocalizations.of(context)!.appleSignInButton,
-              style: GoogleFonts.sawarabiMincho(
+              style: GoogleFonts.fraunces(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
                 color: textColor,

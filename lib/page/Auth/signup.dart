@@ -159,7 +159,7 @@ class _SignupState extends State<Signup> {
           children: <Widget>[
             Text(
               AppLocalizations.of(context)!.alreadyHaveAccount,
-              style: GoogleFonts.sawarabiMincho(
+              style: GoogleFonts.fraunces(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
                 color: theme.colorScheme.onSurface.withOpacity(0.85),
@@ -168,7 +168,7 @@ class _SignupState extends State<Signup> {
             SizedBox(width: 10),
             Text(
               AppLocalizations.of(context)!.signIn,
-              style: GoogleFonts.sawarabiMincho(
+              style: GoogleFonts.fraunces(
                 color: theme.colorScheme.primary,
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -198,7 +198,7 @@ class _SignupState extends State<Signup> {
           ),
           Text(
             'veya',
-            style: GoogleFonts.sawarabiMincho(
+            style: GoogleFonts.fraunces(
               fontSize: 14,
               color: theme.colorScheme.onSurface.withOpacity(0.6),
             ),
@@ -226,7 +226,7 @@ class _SignupState extends State<Signup> {
       textAlign: TextAlign.center,
       text: TextSpan(
         text: 't',
-        style: GoogleFonts.portLligatSans(
+        style: GoogleFonts.fraunces(
           fontSize: 30,
           fontWeight: FontWeight.w700,
           color: onSurface,
@@ -256,7 +256,7 @@ class _SignupState extends State<Signup> {
             ),
             Text(
               AppLocalizations.of(context)!.back,
-              style: GoogleFonts.sawarabiMincho(
+              style: GoogleFonts.fraunces(
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
                 color: theme.colorScheme.onSurface,
@@ -286,7 +286,7 @@ class _SignupState extends State<Signup> {
       child: TextField(
         controller: controller,
         keyboardType: isEmail ? TextInputType.emailAddress : TextInputType.text,
-        style: GoogleFonts.sawarabiMincho(
+        style: GoogleFonts.fraunces(
           fontSize: 16,
           color: theme.colorScheme.onSurface,
         ),
@@ -333,7 +333,7 @@ class _SignupState extends State<Signup> {
           ),
           child: Text(
             AppLocalizations.of(context)!.signUpNow,
-            style: GoogleFonts.sawarabiMincho(
+            style: GoogleFonts.fraunces(
               fontSize: 20,
               fontWeight: FontWeight.w700,
               color: theme.colorScheme.onPrimary,

@@ -65,9 +65,7 @@ class _BottomMenubarState extends State<BottomMenubar>  with TickerProviderState
       l10n.bottomNavProfile,
     ];
     var state = Provider.of<AppState>(context);
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final barColor = isDark ? AppColor.surfaceDark : theme.cardColor;
+    final barColor = Manset.paper;
     return BottomAppBar(
       shape: const CircularNotchedRectangle(),
       notchMargin: 10,
@@ -78,10 +76,7 @@ class _BottomMenubarState extends State<BottomMenubar>  with TickerProviderState
         height: 56,
         decoration: BoxDecoration(
           border: Border(
-            top: BorderSide(
-              color: theme.dividerColor.withOpacity(isDark ? 0.25 : 0.2),
-              width: 1,
-            ),
+            top: BorderSide(color: Manset.ink, width: 1),
           ),
         ),
         child: Row(
@@ -111,10 +106,8 @@ class _BottomMenubarState extends State<BottomMenubar>  with TickerProviderState
 
   Widget _navIcon(BuildContext context, AppState state, int index, List<String> labels) {
     final isActive = state.pageIndex == index;
-    final theme = Theme.of(context);
-    final Color activeColor = Colors.white;
-    final Color inactiveColor =
-        theme.colorScheme.onSurface.withOpacity(0.6);
+    final Color activeColor = Manset.ink;
+    final Color inactiveColor = Manset.muted;
     final color = isActive ? activeColor : inactiveColor;
     final content = Column(
       mainAxisSize: MainAxisSize.min,
@@ -129,7 +122,7 @@ class _BottomMenubarState extends State<BottomMenubar>  with TickerProviderState
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: 11,
-            fontWeight: FontWeight.w500,
+            fontWeight: isActive ? FontWeight.w700 : FontWeight.w500,
             height: 1.2,
             color: color,
           ),

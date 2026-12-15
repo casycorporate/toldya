@@ -42,7 +42,7 @@ class _SidebarMenuState extends State<SidebarMenu> {
               child: Text(
                 l10n.signInToContinue,
                 style: TextStyle(
-                  color: Colors.white,
+                  color: Manset.ink,
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
                 ),
@@ -68,7 +68,7 @@ class _SidebarMenuState extends State<SidebarMenu> {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: Colors.white,
+                      color: Manset.ink,
                       width: _avatarRingWidth,
                     ),
                     boxShadow: [
@@ -104,7 +104,7 @@ class _SidebarMenuState extends State<SidebarMenu> {
                       UrlText(
                         text: state.userModel?.displayName ?? '',
                         style: TextStyle(
-                          color: Colors.white,
+                          color: Manset.ink,
                           fontSize: 18,
                           fontWeight: FontWeight.w600,
                         ),
@@ -113,7 +113,7 @@ class _SidebarMenuState extends State<SidebarMenu> {
                       Text(
                         state.userModel?.userName ?? '',
                         style: TextStyle(
-                          color: Colors.grey.shade400,
+                          color: Manset.muted,
                           fontSize: 14,
                           fontWeight: FontWeight.w400,
                         ),
@@ -131,7 +131,7 @@ class _SidebarMenuState extends State<SidebarMenu> {
                 ),
                 Icon(
                   Icons.chevron_right,
-                  color: Colors.grey.shade500,
+                  color: Manset.muted,
                   size: 24,
                 ),
               ],
@@ -178,7 +178,7 @@ class _SidebarMenuState extends State<SidebarMenu> {
                   ? Icon(
                       icon,
                       size: 22,
-                      color: isEnable ? AppNeon.cyan : Colors.grey.shade500,
+                      color: isEnable ? Manset.ink : Manset.muted,
                     )
                   : null,
               title: Text(
@@ -186,13 +186,13 @@ class _SidebarMenuState extends State<SidebarMenu> {
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
-                  color: isEnable ? Colors.white : Colors.grey.shade500,
+                  color: isEnable ? Manset.ink : Manset.muted,
                 ),
               ),
               trailing: Icon(
                 Icons.chevron_right,
                 size: 20,
-                color: Colors.grey.shade600,
+                color: Manset.muted,
               ),
               tileColor: Colors.transparent,
             ),
@@ -298,7 +298,7 @@ class _SidebarMenuState extends State<SidebarMenu> {
               ),
               child: const Icon(
                 Icons.account_balance_wallet_rounded,
-                color: Colors.white,
+                color: Manset.ink,
                 size: 22,
               ),
             ),
@@ -345,7 +345,7 @@ class _SidebarMenuState extends State<SidebarMenu> {
 
   Widget _systemFooter() {
     final l10n = AppLocalizations.of(context)!;
-    const logoutRed = Color(0xFFFF4757);
+    const logoutRed = Manset.danger;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
       child: Column(
