@@ -1,6 +1,5 @@
 plugins {
     id "com.android.application"
-    id "kotlin-android"
     id "dev.flutter.flutter-gradle-plugin"
     id "com.google.gms.google-services"
     id "com.google.firebase.crashlytics"
@@ -15,29 +14,27 @@ if (keystorePropertiesFile.exists()) {
 // Sürüm: her zaman pubspec.yaml ile aynı olsun (local.properties fallback'ı
 // "1.0" kullanıyordu → RC'de 1.0.0 varken sürüm eşleşmiyor, güncelle ekranı).
 android {
-    namespace "com.casycorporate.toldya"
-    compileSdkVersion 36
+    namespace = "com.casycorporate.toldya"
+    // flutter_local_notifications 23 compileSdk 37 istiyor; targetSdk 36 kalıyor.
+    compileSdk = 37
 
     lint {
         disable 'InvalidPackage'
     }
 
     compileOptions {
-        coreLibraryDesugaringEnabled true
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
-    }
-    kotlinOptions {
-        jvmTarget = '1.8'
+        coreLibraryDesugaringEnabled = true
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
     defaultConfig {
-        applicationId "com.casycorporate.toldya"
-        minSdkVersion flutter.minSdkVersion
-        targetSdkVersion 36
-        versionCode flutter.versionCode
-        versionName flutter.versionName
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-        multiDexEnabled true
+        applicationId = "com.casycorporate.toldya"
+        minSdk = flutter.minSdkVersion
+        targetSdk = 36
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        multiDexEnabled = true
     }
 
     signingConfigs {
@@ -46,20 +43,20 @@ android {
         }
         release {
             if (keystorePropertiesFile.exists()) {
-                keyAlias keystoreProperties["keyAlias"]
-                keyPassword keystoreProperties["keyPassword"]
-                storeFile file(keystoreProperties["storeFile"])
-                storePassword keystoreProperties["storePassword"]
+                keyAlias = keystoreProperties["keyAlias"]
+                keyPassword = keystoreProperties["keyPassword"]
+                storeFile = file(keystoreProperties["storeFile"])
+                storePassword = keystoreProperties["storePassword"]
             }
         }
     }
 
     buildTypes {
         release {
-            shrinkResources false
-            minifyEnabled false
+            shrinkResources = false
+            minifyEnabled = false
             // key.properties varsa gerçek upload keystore; yoksa debug (yerel test).
-            signingConfig keystorePropertiesFile.exists()
+            signingConfig = keystorePropertiesFile.exists()
                     ? signingConfigs.release
                     : signingConfigs.debug
         }
@@ -67,7 +64,7 @@ android {
 }
 
 flutter {
-    source '../..'
+    source = '../..'
 }
 
 dependencies {
