@@ -4,8 +4,9 @@ const { computeDistribution, involvedUserIds, sumPeg } = require("../payout");
 
 const NOW = "2026-12-15T12:00:00.000Z";
 
+// Testte artışları düz sayı olarak görmek için kimlik fonksiyonu.
 function run(toldya, profiles, config) {
-  return computeDistribution({ key: "t1", toldya, profiles, nowIso: NOW, config });
+  return computeDistribution({ key: "t1", toldya, profiles, nowIso: NOW, config, increment: (n) => n });
 }
 
 test("sumPeg ignores bad entries", () => {
@@ -33,12 +34,14 @@ test("winners split the pool minus 5% commission, 70/30 spendable/stash", () => 
   assert.equal(r.updates["profile/a/pegCount"], 167);
   assert.equal(r.updates["profile/a/stashCount"], 71);
   // b: 950 * 300/400 = 712.5 -> 713; 70% = 499, stash 214
-  assert.equal(r.updates["profile/b/pegCount"], 50 + 499);
-  assert.equal(r.updates["profile/b/stashCount"], 10 + 214);
+  assert.equal(r.updates["profile/b/pegCount"], 499);
+  assert.equal(r.updates["profile/b/stashCount"], 214);
+  assert.equal(r.updates["profile/a/rank"], 25 + 3);
+  assert.equal(r.updates["profile/b/rank"], 75 + 3);
   assert.equal(r.updates["profile/a/currentStreak"], 1);
   assert.equal(r.updates["profile/c/currentStreak"], 0);
   assert.equal(r.updates["profile/c/pegCount"], undefined);
-  assert.equal(r.updates["profile/creator/predictorScore"], 3);
+  assert.equal(r.updates["profile/creator/predictorScore"], 1);
   assert.equal(r.updates["toldya/t1/distributionDone"], true);
 });
 
@@ -91,4 +94,16 @@ test("legacy string entries in the losing list still reset streaks", () => {
 test("involvedUserIds covers both sides and the creator", () => {
   const ids = involvedUserIds({ userId: "c", likeList: [{ userId: "a" }], unlikeList: [{ userId: "b" }, "a"] });
   assert.deepEqual(ids.sort(), ["a", "b", "c"]);
+});
+
+test("default output uses RTDB server increments for balances and scores", () => {
+  const r = computeDistribution({
+    key: "t1",
+    nowIso: NOW,
+    toldya: { userId: "c", feedResult: 1, likeList: [{ userId: "a", pegCount: 10 }], unlikeList: [] },
+    profiles: { a: {}, c: {} },
+  });
+  assert.deepEqual(r.updates["profile/a/pegCount"], { ".sv": { increment: 7 } });
+  assert.deepEqual(r.updates["profile/c/predictorScore"], { ".sv": { increment: 1 } });
+  assert.equal(r.updates["profile/a/currentStreak"], 1);
 });

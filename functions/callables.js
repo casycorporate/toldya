@@ -19,6 +19,30 @@ const {
 } = require("./shared");
 const { distributeWinningsForToldyaIdLogic, readCurrentWeekId } = require("./tokenomics");
 const { XP_RULES, xpUpdates } = require("./xp");
+const { resolutionFields, buildDispute, buildReviewDecision } = require("./disputes");
+
+/** disputes.js hata kodlarını kullanıcıya gösterilecek HttpsError'a çevirir. */
+function disputeError(functions, err) {
+  const map = {
+    note_too_short: ["invalid-argument", "Sonuç gerekçesi en az 10 karakter olmalı."],
+    note_too_long: ["invalid-argument", "Sonuç gerekçesi en fazla 500 karakter olabilir."],
+    source_invalid: ["invalid-argument", "Kaynak linki geçerli bir http(s) adresi olmalı."],
+    source_too_long: ["invalid-argument", "Kaynak linki çok uzun."],
+    reason_too_short: ["invalid-argument", "İtiraz gerekçesi en az 5 karakter olmalı."],
+    reason_too_long: ["invalid-argument", "İtiraz gerekçesi en fazla 300 karakter olabilir."],
+    not_resolved: ["failed-precondition", "Bu tahmin henüz sonuçlanmadı."],
+    already_distributed: ["failed-precondition", "Puanlar dağıtıldı; itiraz süresi bitti."],
+    window_closed: ["failed-precondition", "İtiraz süresi bitti."],
+    not_participant: ["permission-denied", "Yalnızca bu tahmine katılanlar itiraz edebilir."],
+    is_owner: ["permission-denied", "Kendi tahmininize itiraz edemezsiniz."],
+    already_disputed: ["already-exists", "Bu tahmine zaten itiraz ettiniz."],
+    not_under_review: ["failed-precondition", "Bu tahmin incelemede değil."],
+    invalid_decision: ["invalid-argument", "decision uphold|overturn olmalı."],
+  };
+  const hit = map[err && err.message];
+  if (hit) return new functions.https.HttpsError(hit[0], hit[1]);
+  return err;
+}
 
 function registerCallables(functions) {
   // enforceAppCheck: false → App Check zorunluluğu kapalı (cihaz/GMS hatası geçene kadar)
@@ -86,24 +110,50 @@ function registerCallables(functions) {
 
       // Pool-size based cap temporarily disabled.
 
-      const listKey = side === FEED_RESULT_LIKE ? "likeList" : "unlikeList";
-      const rawList = Array.isArray(tweet[listKey]) ? tweet[listKey].slice() : [];
-      const list = rawList.map((e) => ({ userId: safeString(e.userId || e || "").trim() || String(e.userId || e), pegCount: e.pegCount || 0 }));
-      const idx = list.findIndex((e) => e.userId === userId);
-      const newPeg = (idx >= 0 ? list[idx].pegCount : 0) + amount;
-      if (idx >= 0) list[idx] = { userId: safeString(userId).trim() || userId, pegCount: newPeg };
-      else list.push({ userId: safeString(userId).trim() || userId, pegCount: newPeg });
+      // 1) Bakiyeyi transaction ile düş: aynı anda gelen iki katılım aynı bakiyeyi iki kez harcayamaz.
+      const balanceTx = await getDb().ref(`profile/${userId}/pegCount`).transaction((cur) => {
+        // İlk çağrı önbelleksiz (null) gelebilir; null yazmak denemesi sunucu değeri farklıysa yeniden çalıştırır.
+        if (cur === null) return null;
+        const bal = Number(cur) || 0;
+        if (amount > Math.floor(bal * 0.75) || amount > bal) return; // iptal
+        return bal - amount;
+      });
+      if (!balanceTx.committed || balanceTx.snapshot.val() === null) {
+        throw new functions.https.HttpsError("resource-exhausted", "Yetersiz bakiye.");
+      }
+      const newBalance = balanceTx.snapshot.val();
 
-      const newBalance = spendableBalance - amount;
+      // 2) Katılım listesini transaction ile güncelle (eşzamanlı katılımlar birbirini ezmesin).
+      const listKey = side === FEED_RESULT_LIKE ? "likeList" : "unlikeList";
+      const cleanUserId = safeString(userId).trim() || userId;
+      let isFirstEntry = false;
+      let listTx;
+      try {
+        listTx = await getDb().ref(`toldya/${toldyaId}/${listKey}`).transaction((cur) => {
+          const rawList = Array.isArray(cur) ? cur : (cur && typeof cur === "object" ? Object.values(cur) : []);
+          const list = rawList
+            .filter((e) => e != null)
+            .map((e) => ({ userId: safeString(e.userId || e || "").trim() || String(e.userId || e), pegCount: e.pegCount || 0 }));
+          const idx = list.findIndex((e) => e.userId === cleanUserId);
+          isFirstEntry = idx < 0;
+          if (idx >= 0) list[idx] = { userId: cleanUserId, pegCount: list[idx].pegCount + amount };
+          else list.push({ userId: cleanUserId, pegCount: amount });
+          return list;
+        });
+      } catch (e) {
+        listTx = { committed: false, error: e };
+      }
+      if (!listTx.committed) {
+        await getDb().ref(`profile/${userId}/pegCount`).set(admin.database.ServerValue.increment(amount));
+        log.error("submitStake list transaction failed; refunded", { toldyaId, userId, err: listTx.error && listTx.error.message });
+        throw new functions.https.HttpsError("aborted", "Katılım kaydedilemedi, puanınız iade edildi. Tekrar deneyin.");
+      }
+
       const notifUserId = safeString(tweet.userId || "").trim() || "unknown";
-      const updates = {
-        [`profile/${userId}/pegCount`]: newBalance,
-        [`toldya/${toldyaId}/${listKey}`]: list,
-      };
-      const likeCount = side === FEED_RESULT_LIKE ? (tweet.likeCount || 0) + (idx >= 0 ? 0 : 1) : (tweet.likeCount || 0);
-      const unlikeCount = side === FEED_RESULT_UNLIKE ? (tweet.unlikeCount || 0) + (idx >= 0 ? 0 : 1) : (tweet.unlikeCount || 0);
-      if (listKey === "likeList") updates[`toldya/${toldyaId}/likeCount`] = likeCount;
-      else updates[`toldya/${toldyaId}/unlikeCount`] = unlikeCount;
+      const updates = {};
+      if (isFirstEntry) {
+        updates[`toldya/${toldyaId}/${listKey === "likeList" ? "likeCount" : "unlikeCount"}`] = admin.database.ServerValue.increment(1);
+      }
 
       // Bildirim: sadece başkası katılım gösterdiğinde yaz
       if (userId !== notifUserId) {
@@ -114,7 +164,7 @@ function registerCallables(functions) {
       }
 
       // İlk katılım XP kazandırır (aynı tarafa ekleme yapmak yeniden XP vermez).
-      if (idx < 0) {
+      if (isFirstEntry) {
         Object.assign(updates, xpUpdates({
           userId,
           profile,
@@ -129,7 +179,7 @@ function registerCallables(functions) {
         const cleanPath = safeString(String(path)).trim() || path;
         safeUpdates[cleanPath] = deepSanitize(val);
       }
-      await getDb().ref().update(safeUpdates);
+      if (Object.keys(safeUpdates).length > 0) await getDb().ref().update(safeUpdates);
 
       const newStashBalance = profile.stashCount || 0;
       return { ok: true, newBalance, newStashBalance, message: "Tahmin katılımı kabul edildi." };
@@ -506,13 +556,24 @@ function registerCallables(functions) {
       throw new functions.https.HttpsError("failed-precondition", "Tahmin sonuçlandırma için uygun değil.");
     }
 
-    const nowIso = new Date().toISOString();
+    const nowMs = Date.now();
+    let extra;
+    try {
+      extra = resolutionFields({
+        note: data?.resolutionNote,
+        sourceUrl: data?.resolutionSourceUrl,
+        nowMs,
+      });
+    } catch (e) {
+      throw disputeError(functions, e);
+    }
     await toldyaRef.update(deepSanitize({
       feedResult,
       statu: STATU_OK,
       resolutionSource: "manual_admin",
       resolutionBy: uid,
-      resolvedAt: nowIso,
+      resolvedAt: new Date(nowMs).toISOString(),
+      ...extra,
     }));
 
     return { ok: true, toldyaId, feedResult, statu: STATU_OK };
@@ -531,7 +592,69 @@ function registerCallables(functions) {
     return { ok: true, toldyaId, ...deepSanitize(result) };
   });
 
-  return { submitStake, claimDailyBonus, deleteAccount, moderateToldya, adminResolveToldya, adminDistributeWinningsForToldya };
+  /** Katılımcının sonuca itirazı (gerekçeli, tahmin başına bir kez, pencere açıkken). */
+  const disputeToldya = functions.runWith({ enforceAppCheck: false }).https.onCall(async (data, context) => {
+    if (!context?.auth) throw new functions.https.HttpsError("unauthenticated", "Oturum açmanız gerekir.");
+    const uid = safeString(context.auth.uid).trim() || context.auth.uid;
+    const toldyaId = safeString(String(data?.toldyaId || "")).trim();
+    if (!toldyaId) throw new functions.https.HttpsError("invalid-argument", "toldyaId zorunludur.");
+
+    const snap = await getDb().ref(`toldya/${toldyaId}`).once("value");
+    const toldya = snap.val();
+    if (!toldya || toldya.parentkey) throw new functions.https.HttpsError("not-found", "Tahmin bulunamadı.");
+
+    let result;
+    try {
+      result = buildDispute({ key: toldyaId, toldya, userId: uid, reason: data?.reason, nowMs: Date.now(), statuOk: STATU_OK });
+    } catch (e) {
+      throw disputeError(functions, e);
+    }
+    await getDb().ref().update(deepSanitize(result.updates));
+    if (result.triggersReview) log.info("[disputes] review started", { toldyaId, count: result.disputeCount });
+    return { ok: true, disputeCount: result.disputeCount, threshold: result.threshold, underReview: result.triggersReview };
+  });
+
+  /** Admin: incelemedeki tahmin için sonucu onayla ya da tersine çevir. */
+  const adminReviewDispute = functions.runWith({ enforceAppCheck: false }).https.onCall(async (data, context) => {
+    if (!context?.auth) throw new functions.https.HttpsError("unauthenticated", "Oturum açmanız gerekir.");
+    const uid = safeString(context.auth.uid).trim() || context.auth.uid;
+    await _requireAdmin(uid);
+    const toldyaId = safeString(String(data?.toldyaId || "")).trim();
+    if (!toldyaId) throw new functions.https.HttpsError("invalid-argument", "toldyaId zorunludur.");
+
+    const snap = await getDb().ref(`toldya/${toldyaId}`).once("value");
+    const toldya = snap.val();
+    if (!toldya) throw new functions.https.HttpsError("not-found", "Tahmin bulunamadı.");
+
+    let updates;
+    try {
+      updates = buildReviewDecision({
+        key: toldyaId,
+        toldya,
+        decision: data?.decision,
+        note: data?.note,
+        adminId: uid,
+        nowMs: Date.now(),
+        like: FEED_RESULT_LIKE,
+        unlike: FEED_RESULT_UNLIKE,
+      });
+    } catch (e) {
+      throw disputeError(functions, e);
+    }
+    await getDb().ref().update(deepSanitize(updates));
+    return { ok: true, toldyaId, decision: data?.decision };
+  });
+
+  return {
+    submitStake,
+    claimDailyBonus,
+    deleteAccount,
+    moderateToldya,
+    adminResolveToldya,
+    adminDistributeWinningsForToldya,
+    disputeToldya,
+    adminReviewDispute,
+  };
 }
 
 module.exports = { registerCallables };

@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
 import 'package:toldya/helper/theme.dart';
+import 'package:toldya/page/admin/admin_dispute_review_section.dart';
 
 enum _AdminSegment { moderation, resolve, quickFix }
 
@@ -41,6 +42,13 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
   bool _quickFixOnlyEndPassed = false;
 
   final Map<String, int> _manualResolveSelection = <String, int>{};
+  // U2: sonuç gerekçesi (zorunlu) ve kaynak linki, aday başına
+  final Map<String, TextEditingController> _resolveNoteCtrls = <String, TextEditingController>{};
+  final Map<String, TextEditingController> _resolveSourceCtrls = <String, TextEditingController>{};
+  TextEditingController _noteCtrl(String id) =>
+      _resolveNoteCtrls.putIfAbsent(id, () => TextEditingController());
+  TextEditingController _sourceCtrl(String id) =>
+      _resolveSourceCtrls.putIfAbsent(id, () => TextEditingController());
   final Set<String> _busyResolveIds = <String>{};
   final Set<String> _busyQuickFixIds = <String>{};
 
@@ -53,6 +61,12 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
 
   @override
   void dispose() {
+    for (final c in _resolveNoteCtrls.values) {
+      c.dispose();
+    }
+    for (final c in _resolveSourceCtrls.values) {
+      c.dispose();
+    }
     super.dispose();
   }
 
@@ -500,19 +514,18 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
     });
     try {
       final resolveCallable = FirebaseFunctions.instance.httpsCallable('adminResolveToldya');
-      await resolveCallable.call(<String, dynamic>{'toldyaId': toldyaId, 'feedResult': feedResult});
-
-      // Resolve başarılı ise aynı anda dağıtımı da tetikle.
-      final distributeCallable = FirebaseFunctions.instance.httpsCallable('adminDistributeWinningsForToldya');
-      final res = await distributeCallable.call(<String, dynamic>{'toldyaId': toldyaId});
-      final data = (res.data is Map) ? Map<String, dynamic>.from(res.data as Map) : const <String, dynamic>{};
-      final distributed = data['distributed'];
-      final did = (distributed is num) ? distributed.toInt() : int.tryParse(distributed?.toString() ?? '') ?? 0;
+      await resolveCallable.call(<String, dynamic>{
+        'toldyaId': toldyaId,
+        'feedResult': feedResult,
+        'resolutionNote': _noteCtrl(toldyaId).text.trim(),
+        'resolutionSourceUrl': _sourceCtrl(toldyaId).text.trim(),
+      });
+      // Dağıtım artık hemen yapılmıyor: 24 saatlik itiraz penceresinden sonra zamanlanmış iş dağıtır.
 
       setState(() {
         _lockedCandidates = _lockedCandidates.where((c) => c.id != toldyaId).toList(growable: false);
         _manualResolveSelection.remove(toldyaId);
-        _jobInlineSuccess = did > 0 ? l10n.adminDistributeManualSuccess : l10n.adminDistributeManualNoop;
+        _jobInlineSuccess = l10n.adminResolveSavedWindow;
       });
     } on FirebaseFunctionsException catch (e) {
       setState(() => _jobInlineError = l10n.adminJobErrorWithMessage(e.message ?? e.code));
@@ -943,8 +956,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
     );
   }
 
-  // NOTE: Distribution işlemleri artık sonuçlandırma (_resolveManually) içinde
-  // otomatik olarak tetikleniyor. Ayrı bir dağıtım önizleme/paneli yok.
+  // NOTE: Dağıtım, sonuçlandırmadan 24 saat sonra (itiraz penceresi) zamanlanmış işle yapılır.
 
   Widget _resolvePanel({required AppLocalizations l10n}) {
     if (!_resolveInitialLoaded && !_busyPreviewLocked) {
@@ -985,6 +997,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
           const SizedBox(height: 12),
           if (_jobInlineError != null) _inlineBanner(_jobInlineError!, isError: true),
           if (_jobInlineSuccess != null) _inlineBanner(_jobInlineSuccess!, isError: false),
+          const AdminDisputeReviewSection(),
 
           if (_busyPreviewLocked && loadedCount == 0) ...[
             const SizedBox(height: 20),
@@ -1263,6 +1276,19 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
             ),
           ),
           const SizedBox(height: 10),
+          _adminTextField(
+            controller: _noteCtrl(c.id),
+            hint: l10n.adminResolveNoteHint,
+            maxLines: 3,
+            onChanged: (_) => setState(() {}),
+          ),
+          const SizedBox(height: 8),
+          _adminTextField(
+            controller: _sourceCtrl(c.id),
+            hint: l10n.adminResolveSourceHint,
+            keyboardType: TextInputType.url,
+          ),
+          const SizedBox(height: 10),
           SizedBox(
             width: double.infinity,
             child: ElevatedButton.icon(
@@ -1274,7 +1300,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
               ),
-              onPressed: (selected == null || busy)
+              onPressed: (selected == null || busy || _noteCtrl(c.id).text.trim().length < 10)
                   ? null
                   : () => _resolveManually(l10n: l10n, toldyaId: c.id, feedResult: selected),
               icon: busy
@@ -1284,6 +1310,38 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _adminTextField({
+    required TextEditingController controller,
+    required String hint,
+    int maxLines = 1,
+    TextInputType? keyboardType,
+    ValueChanged<String>? onChanged,
+  }) {
+    return TextField(
+      controller: controller,
+      maxLines: maxLines,
+      minLines: 1,
+      keyboardType: keyboardType,
+      onChanged: onChanged,
+      style: const TextStyle(color: Colors.white, fontSize: 13),
+      decoration: InputDecoration(
+        hintText: hint,
+        hintStyle: TextStyle(color: Colors.white.withOpacity(0.5), fontSize: 12),
+        isDense: true,
+        filled: true,
+        fillColor: Colors.white.withOpacity(0.04),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: Colors.white.withOpacity(0.10)),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: _success),
+        ),
       ),
     );
   }

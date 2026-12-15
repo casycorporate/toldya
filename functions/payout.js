@@ -24,6 +24,11 @@ function entryPeg(el) {
   return el && typeof el === "object" && Number.isFinite(el.pegCount) ? el.pegCount : 0;
 }
 
+/** RTDB sunucu tarafı artırma işareti (admin.database.ServerValue.increment ile aynı biçim). */
+function serverIncrement(n) {
+  return { ".sv": { increment: n } };
+}
+
 function sumPeg(list) {
   return (Array.isArray(list) ? list : []).reduce((s, e) => s + Math.max(0, entryPeg(e)), 0);
 }
@@ -37,10 +42,12 @@ function sumPeg(list) {
  * @param {object} params.profiles   userId -> profil (yalnızca okunan alanlar: pegCount, stashCount, currentStreak, predictorScore)
  * @param {string} params.nowIso     zaman damgası
  * @param {object} [params.config]   sabitler (varsayılan: DEFAULTS)
+ * @param {(n:number)=>any} [params.increment]  bakiye/skor alanları için atomik artış (varsayılan: serverIncrement).
+ *   Mutlak değer yazmak, aynı anda yapılan bir katılımın bakiye düşüşünü ezebilirdi.
  * @returns {{updates: object, xpAwards: object, totalPool: number, distributablePool: number, paidOut: number}}
  *   xpAwards: userId -> kazanılan XP (yazımı xp.js yapar; artış atomik olmalı)
  */
-function computeDistribution({ key, toldya, profiles, nowIso, config = {} }) {
+function computeDistribution({ key, toldya, profiles, nowIso, config = {}, increment = serverIncrement }) {
   const c = { ...DEFAULTS, ...config };
   const likeList = Array.isArray(toldya.likeList) ? toldya.likeList : [];
   const unlikeList = Array.isArray(toldya.unlikeList) ? toldya.unlikeList : [];
@@ -79,8 +86,10 @@ function computeDistribution({ key, toldya, profiles, nowIso, config = {} }) {
       const multipliedPayout = Math.round(payout * multiplier);
       const toSpendable = Math.round(multipliedPayout * (1 - c.STASH_PAYOUT_RATIO));
       const toStash = multipliedPayout - toSpendable;
-      updates[`profile/${userId}/pegCount`] = (user.pegCount || 0) + toSpendable;
-      updates[`profile/${userId}/stashCount`] = (user.stashCount || 0) + toStash;
+      updates[`profile/${userId}/pegCount`] = increment(toSpendable);
+      updates[`profile/${userId}/stashCount`] = increment(toStash);
+      // Katılım skoru: kazanan taraftaki payına göre (eski istemci kodundaki formül).
+      updates[`profile/${userId}/rank`] = increment(Math.round((stake / winningTotal) * 100) + 3);
       updates[`profile/${userId}/currentStreak`] = newStreak;
       updates[`profile/${userId}/lastStreakUpdatedAt`] = nowIso;
       paidOut += multipliedPayout;
@@ -98,7 +107,7 @@ function computeDistribution({ key, toldya, profiles, nowIso, config = {} }) {
 
   const creatorId = entryUserId(toldya.userId);
   if (creatorId && profiles[creatorId]) {
-    updates[`profile/${creatorId}/predictorScore`] = (profiles[creatorId].predictorScore || 0) + 1;
+    updates[`profile/${creatorId}/predictorScore`] = increment(1);
     addXp(creatorId, c.XP_CREATOR_RESOLVED);
   }
 
@@ -118,4 +127,4 @@ function involvedUserIds(toldya) {
   return [...ids];
 }
 
-module.exports = { computeDistribution, involvedUserIds, sumPeg, DEFAULTS };
+module.exports = { computeDistribution, involvedUserIds, sumPeg, serverIncrement, DEFAULTS };

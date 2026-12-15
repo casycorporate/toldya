@@ -1,4 +1,3 @@
-import 'package:toldya/model/userPegModel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -112,78 +111,6 @@ class ToldyaBottomSheet {
         ),
       ),
     );
-  }
-
-  void _addReportList(BuildContext context, FeedModel model, int statu,
-      ConfirmWinner selectedRadio, GlobalKey<ScaffoldState> scaffoldKey) {
-    var state = Provider.of<FeedState>(context, listen: false);
-    var authState = Provider.of<AuthState>(context, listen: false);
-    state.addReportToToldya(model, authState.userId ?? '');
-    if (Navigator.canPop(context)) Navigator.of(context).pop();
-  }
-
-  Future<void> _sendApproval(BuildContext context, FeedModel model, int statu,
-      ConfirmWinner selectedRadio, GlobalKey<ScaffoldState> scaffoldKey) async {
-    var state = Provider.of<FeedState>(context, listen: false);
-    var authState = Provider.of<AuthState>(context, listen: false);
-    model.feedResult = selectedRadio.index;
-    model.statu = statu;
-    if (statu == Statu.statusOk) {
-      await state.distributeWinnings(model, authState);
-      if (ConfirmWinner.Like == selectedRadio) {
-        model.likeList?.forEach((element) {
-          authState.getuserDetail(element.userId ?? '').then((user) {
-            if (user != null) {
-              user.rank = (user.rank ?? 0) + calculateRank(model.likeList ?? [], element.pegCount ?? 0);
-              authState.createUser(user);
-            }
-          });
-        });
-      } else {
-        model.unlikeList?.forEach((element) {
-          authState.getuserDetail(element.userId ?? '').then((user) {
-            if (user != null) {
-              user.rank = (user.rank ?? 0) + calculateRank(model.unlikeList ?? [], element.pegCount ?? 0);
-              authState.createUser(user);
-            }
-          });
-        });
-      }
-    }
-    state.updateToldya(model);
-    if (context.mounted && Navigator.canPop(context)) if (Navigator.canPop(context)) Navigator.of(context).pop();
-
-    customSnackBar(
-        scaffoldKey,
-        statu == Statu.statusPending
-            ? AppLocalizations.of(context)!.approvalPendingStatus
-            : AppLocalizations.of(context)!.approvalSelectedForPost(
-                selectedRadio.toString().split('.').last));
-  }
-
-  bool _shouldShowDispute(FeedModel model, bool isMyToldya, bool isAdmin) {
-    if (isMyToldya || isAdmin) return false;
-    return model.statu == Statu.statusPending || model.statu == Statu.statusOk;
-  }
-
-  bool _hasDisputed(FeedModel model, String? userId) {
-    if (userId == null || userId.isEmpty) return false;
-    return model.disputeUserIds?.contains(userId) ?? false;
-  }
-
-  void _addDispute(BuildContext context, FeedModel model,
-      GlobalKey<ScaffoldState> scaffoldKey) {
-    var state = Provider.of<FeedState>(context, listen: false);
-    var authState = Provider.of<AuthState>(context, listen: false);
-    final userId = authState.userId ?? '';
-    if (model.disputeUserIds?.contains(userId) == true) return;
-    state.addDisputeToToldya(model, userId);
-    customSnackBar(scaffoldKey, AppLocalizations.of(context)!.disputeRecorded);
-    if (Navigator.canPop(context)) Navigator.of(context).pop();
-  }
-
-  int calculateRank(List<UserPegModel> list, int userPeg) {
-    return ((userPeg / sumOfVote(list)) * 100).round() + 3;
   }
 
   void _deleteToldya(BuildContext context, ToldyaType type, String toldyaId,

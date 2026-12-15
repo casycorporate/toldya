@@ -35,6 +35,21 @@ class FeedModel {
   List<String>? disputeUserIds;
   /// Dağıtım yapıldı mı (Pari-Mutuel ödeme tamamlandı mı)
   bool? distributionDone;
+  /// Tahmin sahibinin açarken yazdığı sonuçlandırma kriteri ve kaynağı (isteğe bağlı)
+  String? resolutionCriteria;
+  String? resolutionCriteriaSourceUrl;
+  /// Sunucu (adminResolveToldya) yazar: sonuç gerekçesi, kaynağı ve zamanı
+  String? resolutionNote;
+  String? resolutionSourceUrl;
+  String? resolvedAt;
+  /// İtiraz penceresinin bittiği an; bu ana kadar puan dağıtılmaz
+  String? disputeWindowEndsAt;
+  /// null | review | upheld | overturned
+  String? disputeStatus;
+  String? disputeReviewNote;
+  int? disputeCount;
+  /// disputes/{userId} anahtarları: itiraz edenler
+  List<String>? disputedByUserIds;
   /// Yorum oylama: Katılıyorum sayısı (sadece reply için)
   int? upvoteCount;
   /// Yorum oylama: Katılmıyorum sayısı (sadece reply için)
@@ -72,6 +87,8 @@ class FeedModel {
     this.collateralAmount,
     this.disputeUserIds,
     this.distributionDone,
+    this.resolutionCriteria,
+    this.resolutionCriteriaSourceUrl,
     this.upvoteCount,
     this.downvoteCount,
     this.upvoteUserIds,
@@ -108,6 +125,18 @@ class FeedModel {
         map['manualModerationReason'] ?? map['aiModerationReason'];
     collateralAmount = map['collateralAmount'];
     distributionDone = map['distributionDone'] ?? false;
+    resolutionCriteria = map['resolutionCriteria']?.toString();
+    resolutionCriteriaSourceUrl = map['resolutionCriteriaSourceUrl']?.toString();
+    resolutionNote = map['resolutionNote']?.toString();
+    resolutionSourceUrl = map['resolutionSourceUrl']?.toString();
+    resolvedAt = map['resolvedAt']?.toString();
+    disputeWindowEndsAt = map['disputeWindowEndsAt']?.toString();
+    disputeStatus = map['disputeStatus']?.toString();
+    disputeReviewNote = map['disputeReviewNote']?.toString();
+    disputeCount = map['disputeCount'] is num ? (map['disputeCount'] as num).toInt() : null;
+    disputedByUserIds = map['disputes'] is Map
+        ? (map['disputes'] as Map).keys.map((k) => k.toString()).toList()
+        : <String>[];
     upvoteCount = map['upvoteCount'] ?? 0;
     downvoteCount = map['downvoteCount'] ?? 0;
     if (map['upvoteUserIds'] != null) {
@@ -271,6 +300,27 @@ class FeedModel {
     return false;
   }
 
+  /// Sonuç girilmiş ve itiraz penceresi hâlâ açık mı?
+  bool isDisputeWindowOpen([DateTime? now]) {
+    if (distributionDone == true || disputeWindowEndsAt == null) return false;
+    if (disputeStatus == 'upheld' || disputeStatus == 'overturned') return false;
+    final end = DateTime.tryParse(disputeWindowEndsAt!);
+    if (end == null) return false;
+    return (now ?? DateTime.now()).toUtc().isBefore(end.toUtc());
+  }
+
+  bool isParticipant(String userId) =>
+      userId.isNotEmpty &&
+      ((likeList ?? []).any((e) => e.userId == userId) ||
+          (unlikeList ?? []).any((e) => e.userId == userId));
+
+  /// Kullanıcı bu tahmine itiraz edebilir mi? (Sunucu da aynı kuralları uygular.)
+  bool canDispute(String userId, [DateTime? now]) =>
+      isDisputeWindowOpen(now) &&
+      ownerId != userId &&
+      isParticipant(userId) &&
+      !(disputedByUserIds ?? const []).contains(userId);
+
   toJson() {
     _normalizeOwnerFields();
     return {
@@ -300,6 +350,8 @@ class FeedModel {
       "collateralAmount": collateralAmount,
       "disputeUserIds": disputeUserIds,
       "distributionDone": distributionDone ?? false,
+      "resolutionCriteria": resolutionCriteria,
+      "resolutionCriteriaSourceUrl": resolutionCriteriaSourceUrl,
       "upvoteCount": upvoteCount ?? 0,
       "downvoteCount": downvoteCount ?? 0,
       "upvoteUserIds": upvoteUserIds ?? [],

@@ -1,5 +1,6 @@
 const { computeDistribution, involvedUserIds } = require("./payout");
 const { XP_RULES, xpUpdatesForAwards } = require("./xp");
+const { disputeHoldReason } = require("./disputes");
 const {
   admin,
   getDb,
@@ -18,10 +19,10 @@ const log = require("./logger");
 function notDistributableReason(tweet) {
   if (!tweet) return "not_found";
   if (tweet.parentkey) return "is_reply";
-  if (tweet.distributionDone) return "already_done";
+  if (tweet.distributionDone || tweet.distributionClaimedAt) return "already_done";
   if (tweet.statu !== STATU_OK) return "wrong_statu";
   if (tweet.feedResult !== FEED_RESULT_LIKE && tweet.feedResult !== FEED_RESULT_UNLIKE) return "wrong_result";
-  return null;
+  return disputeHoldReason(tweet, Date.now());
 }
 
 async function readCurrentWeekId() {
@@ -32,6 +33,12 @@ async function readCurrentWeekId() {
 /** Tek bir sonuçlanmış tahmini dağıtır: ilgili profilleri okur, saf hesabı yapar, tek update ile yazar. */
 async function distributeOne(key, tweet, currentWeekId) {
   const db = getDb();
+  // Zamanlanmış iş ile admin callable'ı aynı anda çalışırsa çift ödeme olmasın: önce transaction ile sahiplen.
+  const claim = await db.ref(`toldya/${key}/distributionClaimedAt`).transaction((cur) => (cur ? undefined : new Date().toISOString()));
+  if (!claim.committed) {
+    log.warn("[tokenomics] distribution already claimed", { key });
+    return null;
+  }
   const profiles = {};
   await Promise.all(involvedUserIds(tweet).map(async (uid) => {
     const snap = await db.ref(`profile/${uid}`).once("value");
@@ -67,8 +74,7 @@ async function runDistributeWinningsLogic() {
   let distributed = 0;
   for (const [key, tweet] of Object.entries(toldyas)) {
     if (notDistributableReason(tweet)) continue;
-    await distributeOne(key, tweet, currentWeekId);
-    distributed++;
+    if (await distributeOne(key, tweet, currentWeekId)) distributed++;
   }
   log.info("[tokenomics] distributeWinnings done", { distributed });
   return { distributed };
@@ -83,7 +89,9 @@ async function distributeWinningsForToldyaIdLogic(toldyaId) {
   const reason = notDistributableReason(tweet);
   if (reason) return { distributed: 0, reason };
 
-  const { totalPool, distributablePool } = await distributeOne(key, tweet, await readCurrentWeekId());
+  const result = await distributeOne(key, tweet, await readCurrentWeekId());
+  if (!result) return { distributed: 0, reason: "already_claimed" };
+  const { totalPool, distributablePool } = result;
   log.info("[tokenomics] distributeWinnings one", { key, totalPool, distributablePool });
   return { distributed: 1 };
 }

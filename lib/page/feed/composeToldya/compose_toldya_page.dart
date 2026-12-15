@@ -49,12 +49,16 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
 
   File? _image;
   late TextEditingController _textEditingController;
+  final TextEditingController _criteriaController = TextEditingController();
+  final TextEditingController _criteriaSourceController = TextEditingController();
   DateTime? _selectedEndDate;
   int? _selectedEndPresetIndex;
   @override
   void dispose() {
     scrollcontroller.dispose();
     _textEditingController.dispose();
+    _criteriaController.dispose();
+    _criteriaSourceController.dispose();
     super.dispose();
   }
 
@@ -182,6 +186,54 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
       _selectedEndPresetIndex = null;
       _selectedEndDate = local.toUtc();
     });
+  }
+
+  static String? _trimOrNull(String text, int max) {
+    final t = text.trim();
+    if (t.isEmpty) return null;
+    return t.length > max ? t.substring(0, max) : t;
+  }
+
+  static String? _httpUrlOrNull(String text) {
+    var t = text.trim();
+    if (t.isEmpty) return null;
+    if (!t.startsWith('http://') && !t.startsWith('https://')) t = 'https://$t';
+    final uri = Uri.tryParse(t);
+    if (uri == null || uri.host.isEmpty || t.length > 500) return null;
+    return uri.toString();
+  }
+
+  /// U2: tahmin sahibinin nasıl sonuçlanacağını ve kaynağını baştan yazması (isteğe bağlı).
+  /// Oluşturulduktan sonra değiştirilemez (updateToldya bu alanları yazmaz).
+  Widget _buildCriteriaSection(BuildContext context) {
+    if (!widget.isToldya || _isEditMode) return SizedBox.shrink();
+    final l10n = AppLocalizations.of(context)!;
+    InputDecoration deco(String hint, IconData icon) => InputDecoration(
+          hintText: hint,
+          prefixIcon: Icon(icon, size: 18),
+          isDense: true,
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+        );
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          TextField(
+            controller: _criteriaController,
+            maxLength: 280,
+            minLines: 1,
+            maxLines: 3,
+            decoration: deco(l10n.composeCriteriaHint, Icons.rule),
+          ),
+          TextField(
+            controller: _criteriaSourceController,
+            keyboardType: TextInputType.url,
+            decoration: deco(l10n.composeCriteriaSourceHint, Icons.link),
+          ),
+        ],
+      ),
+    );
   }
 
   Widget _buildEndDateSection(BuildContext context) {
@@ -380,10 +432,6 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
     var state = Provider.of<FeedState>(context, listen: false);
     var authState = Provider.of<AuthState>(context, listen: false);
     final userModel = authState.userModel!;
-    if (!widget.isToldya) {
-      userModel.rank = (userModel.rank ?? 0) + 2;
-    }
-    authState.createUser(userModel);
     var myUser = userModel;
     final ownerId = (myUser.userId ?? authState.userId).trim();
     if (ownerId.isEmpty) {
@@ -409,6 +457,9 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
         user: commentedUser,
         createdAt: nowUtc.toIso8601String(),
         endDate: endDateIso,
+        resolutionCriteria: widget.isToldya ? _trimOrNull(_criteriaController.text, 280) : null,
+        resolutionCriteriaSourceUrl:
+            widget.isToldya ? _httpUrlOrNull(_criteriaSourceController.text) : null,
         collateralAmount: null,
         tags: tags,
         parentkey: null,
@@ -820,6 +871,7 @@ class _ComposeToldya
             const SizedBox(height: 10),
             textEditor,
             viewState._buildEndDateSection(context),
+            viewState._buildCriteriaSection(context),
           ],
         ),
       );
