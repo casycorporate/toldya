@@ -23,6 +23,7 @@ import 'package:path/path.dart' as Path;
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'dart:developer' as developer;
 import 'package:toldya/helper/analytics_events.dart';
+import 'package:firebase_app_check/firebase_app_check.dart';
 
 class FeedState extends AppState {
   static const int kFeedPageSize = 10;
@@ -835,6 +836,12 @@ class FeedState extends AppState {
       }
 
       final uri = Uri.parse('${AppIcon.cloudFunctionsBaseUrl}/submitStake');
+      // App Check zorunlu hale getirildiğinde (K5) bu ham HTTP çağrısı da token taşımalı;
+      // httpsCallable bunu kendisi ekler, burada elle ekliyoruz. Token alınamazsa istek yine gider.
+      String? appCheckToken;
+      try {
+        appCheckToken = await FirebaseAppCheck.instance.getToken();
+      } catch (_) {}
 
       final response = await http
           .post(
@@ -842,6 +849,8 @@ class FeedState extends AppState {
             headers: {
               'Authorization': 'Bearer $idToken',
               'Content-Type': 'application/json',
+              if (appCheckToken != null && appCheckToken.isNotEmpty)
+                'X-Firebase-AppCheck': appCheckToken,
             },
             body: jsonEncode({
               'data': {
