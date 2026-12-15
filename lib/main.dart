@@ -2,6 +2,7 @@ import 'package:toldya/page/feed/composeToldya/state/compose_toldya_state.dart';
 import 'package:toldya/services/app_link_service.dart';
 import 'package:toldya/services/notification_service.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
@@ -49,9 +50,25 @@ Future<void> _configureFirebaseRemoteConfig() async {
   }
 }
 
+/// K9: Çökmeleri Crashlytics'e gönder. Debug derlemelerde toplama kapalı (geliştirici çökmeleri karışmasın).
+void _configureCrashlytics() {
+  if (kIsWeb) return;
+  try {
+    FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(!kDebugMode);
+    FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+    PlatformDispatcher.instance.onError = (error, stack) {
+      FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+      return true;
+    };
+  } catch (e, st) {
+    debugPrint('[Crashlytics] setup failed: $e\n$st');
+  }
+}
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
+  _configureCrashlytics();
   await _configureFirebaseRemoteConfig();
 
   // Realtime Database: enable disk persistence for offline/cached data (Android/iOS only; no-op on web).

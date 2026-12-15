@@ -24,6 +24,7 @@ import 'package:path/path.dart' as Path;
 import 'appState.dart';
 import 'package:firebase_database/firebase_database.dart' as dabase;
 import 'package:cloud_functions/cloud_functions.dart';
+import 'package:toldya/helper/analytics_events.dart';
 
 /// profile/{uid} altında yalnızca Cloud Functions'ın yazdığı alanlar.
 const List<String> kServerOwnedProfileFields = [
@@ -643,6 +644,7 @@ class AuthState extends AppState {
         _userModel!.lastDailyClaimAt = DateTime.now().toUtc().toIso8601String();
         notifyListeners();
       }
+      AnalyticsEvents.dailyBonusClaimed();
       return data["message"] as String? ??
           AppLocalizations.of(context)!.dailyBonusClaimed;
     } on FirebaseFunctionsException catch (e) {

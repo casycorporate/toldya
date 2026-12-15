@@ -22,6 +22,7 @@ import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as Path;
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'dart:developer' as developer;
+import 'package:toldya/helper/analytics_events.dart';
 
 class FeedState extends AppState {
   static const int kFeedPageSize = 10;
@@ -612,6 +613,10 @@ class FeedState extends AppState {
     notifyListeners();
     try {
       await kDatabase.child('toldya').push().set(model.toJson());
+      if (model.parentkey == null && model.childRetoldyaKey == null) {
+        AnalyticsEvents.predictionCreated(
+            hasCriteria: (model.resolutionCriteria ?? '').isNotEmpty);
+      }
     } catch (error) {
       cprint(error, errorIn: 'createToldya');
       rethrow;
@@ -883,6 +888,7 @@ class FeedState extends AppState {
       final newBalance = (data['newBalance'] as num?)?.toInt() ?? 0;
       final newStashBalance = (data['newStashBalance'] as num?)?.toInt() ?? 0;
       authState.updateBalanceFromStake(newBalance, newStashBalance);
+      AnalyticsEvents.stakePlaced(isYes: side == 1, amount: amount);
       notifyListeners();
     } on PlatformException catch (e) {
       developer.log(

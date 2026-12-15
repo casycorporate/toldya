@@ -7,6 +7,7 @@ import 'package:toldya/helper/theme.dart';
 import 'package:toldya/model/feedModel.dart';
 import 'package:toldya/state/authState.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:toldya/helper/analytics_events.dart';
 
 /// Tahmin detayında şeffaf sonuçlandırma paneli (U2):
 /// sahibinin yazdığı kriter, admin'in sonucu + gerekçesi + kaynağı, itiraz penceresi ve itiraz butonu.
@@ -218,6 +219,7 @@ class _ResolutionPanelState extends State<ResolutionPanel> {
           .call(<String, dynamic>{'toldyaId': m.key, 'reason': reason});
       if (!mounted) return;
       setState(() => _justDisputed = true);
+      AnalyticsEvents.disputeSubmitted();
       messenger.showSnackBar(SnackBar(content: Text(l10n.disputeRecorded)));
     } on FirebaseFunctionsException catch (e) {
       messenger.showSnackBar(SnackBar(content: Text(e.message ?? e.code)));

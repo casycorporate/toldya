@@ -4,6 +4,7 @@ import 'package:toldya/helper/theme.dart';
 import 'package:toldya/model/league.dart';
 import 'package:toldya/model/user.dart';
 import 'package:toldya/page/profile/leaderboard/leaderboardPage.dart';
+import 'package:toldya/helper/analytics_events.dart';
 
 /// Profilde haftalık lig özeti: lig, grup içi sıra, haftalık XP ve terfi/düşme durumu.
 /// Dokununca liderlik tablosunun "Haftalık lig" sekmesi açılır.
@@ -70,9 +71,12 @@ class _ProfileLeagueCardState extends State<ProfileLeagueCard> {
           color: Colors.transparent,
           child: InkWell(
             borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
-            onTap: () => Navigator.of(context).push(MaterialPageRoute(
-              builder: (_) => const LeaderboardPage(initialTab: 2),
-            )),
+            onTap: () {
+              AnalyticsEvents.leagueCardOpened();
+              Navigator.of(context).push(MaterialPageRoute(
+                builder: (_) => const LeaderboardPage(initialTab: 2),
+              ));
+            },
             child: Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
