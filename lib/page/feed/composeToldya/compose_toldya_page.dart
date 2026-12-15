@@ -125,12 +125,6 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
     });
   }
 
-  void _onImageIconSelcted(File file) {
-    setState(() {
-      _image = file;
-    });
-  }
-
   void _onEndPresetSelected(int index) {
     HapticFeedback.selectionClick();
     final now = DateTime.now().toUtc();

@@ -36,7 +36,6 @@ class _FeedPage extends State<FeedPage> {
   late List<bool> _scrollListenerAttached;
   Timer? _idleShowBarTimer;
   static const Duration _idleShowBarDelay = Duration(seconds: 2);
-  double? _lastScrollPixels;
 
   @override
   void initState() {
@@ -65,21 +64,6 @@ class _FeedPage extends State<FeedPage> {
     }
     textController.dispose();
     super.dispose();
-  }
-
-  Widget _floatingActionButton(BuildContext context) {
-    return FloatingActionButton(
-      onPressed: () {
-        Navigator.of(context).pushNamed('/CreateFeedPage/toldya');
-      },
-      child: customIcon(
-        context,
-        icon: AppIcon.fabToldya,
-        istwitterIcon: true,
-        iconColor: Theme.of(context).colorScheme.onPrimary,
-        size: 25,
-      ),
-    );
   }
 
   // Widget _getUserAvatar(BuildContext context) {

@@ -126,9 +126,6 @@ class SearchState extends AppState {
             (y.isVerified ?? false).toString().compareTo((x.isVerified ?? false).toString()));
         notifyListeners();
         return "verifiedUserFirst";
-
-      default:
-        return "unknown";
     }
   }
 

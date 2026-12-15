@@ -125,60 +125,6 @@ class ToldyaIconsRow extends StatelessWidget {
     );
   }
 
-  Widget _iconWidget(BuildContext context,
-      {String? textB,
-      IconData? icon,
-      VoidCallback? onPressed,
-      IconData? sysIcon,
-      Color? iconColor,
-      double size = 20,
-      int flex = 1}) {
-    return Expanded(
-      flex: flex,
-      child: SizedBox(
-        height: 30,
-        child: InkWell(
-          onTap: onPressed,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: <Widget>[
-              customText(
-                textB ?? '',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  color: iconColor,
-                  fontSize: size - 5,
-                ),
-                context: context,
-              ),
-              IconButton(
-                onPressed: onPressed,
-                icon: sysIcon != null
-                    ? Icon(sysIcon, color: iconColor ?? Colors.grey, size: size)
-                    : customIcon(
-                        context,
-                        size: size,
-                        icon: icon ?? Icons.help_outline,
-                        istwitterIcon: true,
-                        iconColor: iconColor ?? Colors.grey,
-                      ),
-              ),
-              // customText(
-              //   text,
-              //   style: TextStyle(
-              //     fontWeight: FontWeight.bold,
-              //     color: iconColor,
-              //     fontSize: size - 5,
-              //   ),
-              //   context: context,
-              // ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
   Widget _timeWidget(BuildContext context) {
     return Column(
       children: <Widget>[

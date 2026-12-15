@@ -40,7 +40,6 @@ class ToldyaBottomSheet {
         ));
   }
 
-  static const Color _destructiveColor = Color(0xFFFF6B6B);
   static const Color _sheetBackground = _kToldyaSheetBackground;
 
   void _openbottomSheet(BuildContext context,
@@ -70,91 +69,6 @@ class ToldyaBottomSheet {
         );
       },
     );
-  }
-
-  Widget _actionRow(BuildContext context,
-      {required IconData icon,
-        required String label,
-        required bool isDestructive,
-        required VoidCallback? onTap,
-        bool isBusy = false}) {
-    final color = isDestructive ? _destructiveColor : AppColor.textPrimaryDark;
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: isBusy ? null : onTap,
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-          child: Row(
-            children: <Widget>[
-              Icon(icon, size: 24, color: color),
-              SizedBox(width: 16),
-              Expanded(
-                child: Text(
-                  label,
-                  style: TextStyle(
-                    color: color,
-                    fontSize: 16,
-                    fontWeight: isDestructive ? FontWeight.w500 : FontWeight.w400,
-                  ),
-                ),
-              ),
-              if (isBusy)
-                SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(strokeWidth: 2, color: color),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  void _deleteToldya(BuildContext context, ToldyaType type, String toldyaId,
-      {String? parentkey}) async {
-    var state = Provider.of<FeedState>(context, listen: false);
-    if (Navigator.canPop(context)) Navigator.of(context).pop();
-    try {
-      await state.deleteToldya(toldyaId, type, parentkey: parentkey);
-      if (type == ToldyaType.Detail && context.mounted) {
-        if (Navigator.canPop(context)) Navigator.of(context).pop();
-        state.removeLastToldyaDetail(toldyaId);
-      }
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(AppLocalizations.of(context)!.predictionDeleted)),
-        );
-      }
-    } catch (_) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(AppLocalizations.of(context)!.errorDeleteFailed),
-            backgroundColor: Colors.red,
-          ),
-        );
-      }
-    }
-  }
-
-  void _addBlackList(BuildContext context, ToldyaType type, String userId) {
-    var authState = Provider.of<AuthState>(context, listen: false);
-    try {
-      authState.addBlackList(userId);
-      if (Navigator.canPop(context)) Navigator.of(context).pop();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context)!.userBlocked)),
-      );
-    } catch (_) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context)!.errorGeneric),
-          backgroundColor: Colors.red,
-        ),
-      );
-    }
   }
 
   void openRetoldyabottomSheet(int commentFlag, BuildContext context,

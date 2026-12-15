@@ -92,7 +92,6 @@ class FeedState extends AppState {
   }
 
   List<FeedModel>? _feedlist;
-  List<FeedModel>? _filterfeedlist;
   dabase.Query? _feedQuery;
   String? _feedError;
 

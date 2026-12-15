@@ -25,7 +25,6 @@ class _ImageGridItemState extends State<ImageGridItem> {
     if (!requestedIndex.contains(widget.index)) {
       //when requested index does not cotain in the list
 
-      int MAX_SIZE = 7 * 1024 * 1024; //maximum file size for an image
       //firebase storage reference
       var photosReference =
       FirebaseStorage.instance.ref().child("ortak").child("profil").child(type ==0 ?"profilePic": "banner");

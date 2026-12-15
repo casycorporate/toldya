@@ -22,7 +22,6 @@ import 'package:toldya/widgets/toldya/widgets/yes_no_stake_buttons_row.dart';
 import 'package:toldya/page/profile/token_earn_page.dart';
 import 'package:toldya/page/profile/leaderboard/profile_league_card.dart';
 import 'package:provider/provider.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 
 bool _profileListStatuIsActiveParticipation(int? s) {
   if (s == null) return false;
@@ -124,21 +123,6 @@ class _ProfilePageState extends State<ProfilePage>
     );
   }
 
-  Widget _floatingActionButton() {
-    return FloatingActionButton(
-      onPressed: () {
-        Navigator.of(context).pushNamed('/CreateFeedPage');
-      },
-      child: customIcon(
-        context,
-        icon: AppIcon.fabToldya,
-        istwitterIcon: true,
-        iconColor: Theme.of(context).colorScheme.onPrimary,
-        size: 25,
-      ),
-    );
-  }
-
   Widget _emptyBox() {
     return SliverToBoxAdapter(child: SizedBox.shrink());
   }
@@ -202,10 +186,6 @@ class _ProfilePageState extends State<ProfilePage>
         ? false
         : (widget.profileId == null ||
             authstate.profileUserModel!.userId == widget.profileId);
-    final showHeader = !authstate.isbusy &&
-        !isBlackList() &&
-        authstate.profileUserModel != null &&
-        profileMatchesPage;
 
     if (id.isNotEmpty &&
         profileMatchesPage &&
@@ -733,26 +713,6 @@ class _ProfilePageState extends State<ProfilePage>
     );
   }
 
-  Widget _profileBannerImage(BuildContext context,
-      {required String? bannerImage, required String userId}) {
-    final defaultAsset = DefaultBanners.assetForUser(userId);
-
-    if (bannerImage == null || bannerImage.isEmpty) {
-      return Image.asset(defaultAsset, fit: BoxFit.fill);
-    }
-    final assetPath = DefaultBanners.assetForKey(bannerImage);
-    if (assetPath != null) {
-      return Image.asset(assetPath, fit: BoxFit.fill);
-    }
-    return CachedNetworkImage(
-      imageUrl: bannerImage,
-      fit: BoxFit.fill,
-      placeholder: (context, url) => Image.asset(defaultAsset, fit: BoxFit.fill),
-      errorWidget: (context, url, error) =>
-          Image.asset(defaultAsset, fit: BoxFit.fill),
-    );
-  }
-
   String _emptyListTitle({
     required bool isreply,
     required bool isMedia,
@@ -1139,27 +1099,6 @@ class UserNameRowWidget extends StatelessWidget {
     }
   }
 
-  Widget _tappbleText(
-      BuildContext context, String count, String text, String navigateTo) {
-    return InkWell(
-      onTap: () {
-        Navigator.pushNamed(context, '/$navigateTo');
-      },
-      child: Row(
-        children: <Widget>[
-          customText(
-            '$count ',
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
-          ),
-          customText(
-            text,
-            style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.8), fontSize: 17),
-          ),
-        ],
-      ),
-    );
-  }
-
   Widget _statCard({
     required BuildContext context,
     required IconData icon,
@@ -1400,14 +1339,6 @@ class Choice {
   final IconData icon;
   final String title;
 }
-
-List<Choice> _shareChoices(BuildContext context) => [
-  Choice(title: AppLocalizations.of(context)!.share, icon: Icons.directions_car),
-  // const Choice(title: 'Draft', icon: Icons.directions_bike),
-  // const Choice(title: 'View Lists', icon: Icons.directions_boat),
-  // const Choice(title: 'View Moments', icon: Icons.directions_bus),
-  // const Choice(title: 'QR code', icon: Icons.directions_railway),
-];
 
 class ChoiceCard extends StatelessWidget {
   const ChoiceCard({super.key, required this.choice});

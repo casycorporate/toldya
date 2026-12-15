@@ -223,44 +223,6 @@ class _TooltipArrowPainter extends CustomPainter {
       oldDelegate.arrowPosition != arrowPosition;
 }
 
-class _DonutChartPainter extends CustomPainter {
-  final double yesPercent;
-  final Color yesColor;
-  final Color noColor;
-
-  _DonutChartPainter({required this.yesPercent, required this.yesColor, required this.noColor});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width / 2, size.height / 2);
-    final radius = size.width / 2 - 2;
-    const pi = 3.14159265359;
-    final sweepYes = 2 * pi * yesPercent;
-    final sweepNo = 2 * pi * (1 - yesPercent);
-    final paintYes = Paint()
-      ..color = yesColor
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 4
-      ..strokeCap = StrokeCap.round;
-    final paintNo = Paint()
-      ..color = noColor
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 4
-      ..strokeCap = StrokeCap.round;
-    canvas.drawArc(Rect.fromCircle(center: center, radius: radius), -pi / 2, sweepYes, false, paintYes);
-    canvas.drawArc(Rect.fromCircle(center: center, radius: radius), -pi / 2 + sweepYes, sweepNo, false, paintNo);
-    final outlinePaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.12)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1;
-    canvas.drawCircle(center, radius, outlinePaint);
-  }
-
-  @override
-  bool shouldRepaint(covariant _DonutChartPainter oldDelegate) =>
-      oldDelegate.yesPercent != yesPercent;
-}
-
 /// Kalan süre: daire göstergesi + kırmızı metin
 class CountdownWithCircle extends StatelessWidget {
   final String countdownText;

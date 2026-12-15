@@ -68,8 +68,6 @@ class _SearchPageState extends State<SearchPage> {
   bool get _isActiveSearch =>
       !_searchSubmitted && (_searchController.text.isNotEmpty || _focusNode.hasFocus);
 
-  bool get _isResults => _searchSubmitted;
-
   void _submitSearch() {
     final query = _searchController.text.trim();
     if (query.isNotEmpty) {

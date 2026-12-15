@@ -16,14 +16,9 @@ class ImageViewPge extends StatefulWidget {
 class _ImageViewPgeState extends State<ImageViewPge> {
   bool isToolAvailable = true;
 
-  late FocusNode _focusNode;
-  late TextEditingController _textEditingController;
-
   @override
   void initState() {
     super.initState();
-    _focusNode = FocusNode();
-    _textEditingController = TextEditingController();
   }
 
   Widget _body() {
@@ -105,8 +100,6 @@ class _ImageViewPgeState extends State<ImageViewPge> {
                         ),
           );
   }
-
-  void _submitButton() async {}
 
   @override
   Widget build(BuildContext context) {

@@ -200,20 +200,6 @@ class _ToldyaBody extends StatelessWidget {
   Widget build(BuildContext context) {
     var authstate = Provider.of<AuthState>(context, listen: false);
 
-    void addFavToldya(BuildContext context) {
-      var state = Provider.of<FeedState>(context, listen: false);
-      // var authState = Provider.of<AuthState>(context, listen: false);
-      state.addFavToToldya(model, authstate.userId);
-    }
-
-    void shareToldya(BuildContext context) async {
-      Utility.createLinkToShare(
-        context,
-        "toldya/${model.key}",
-        text: model.description,
-      );
-    }
-
     Widget userAvater(String userId) {
       return FutureBuilder<UserModel?>(
         future: authstate.getuserDetail(userId),
@@ -670,44 +656,6 @@ class _ToldyaDetailBody extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-/// Belirgin geri sayım chip'i (acil hissi, okunaklı)
-class _CountdownChip extends StatelessWidget {
-  final String? endDate;
-
-  const _CountdownChip() : endDate = null;
-
-  @override
-  Widget build(BuildContext context) {
-    final text = getEndTime(endDate ?? '');
-    if (text.isEmpty) return SizedBox.shrink();
-    final isUrgent = text == 'bitti' || text.contains('sn') || text.contains('dk');
-    final color = isUrgent ? AppNeon.red : Theme.of(context).primaryColor;
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.withValues(alpha: 0.5), width: 1),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.schedule, size: 12, color: color),
-          SizedBox(width: 4),
-          Text(
-            text,
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
-              color: color,
-            ),
-          ),
-        ],
-      ),
     );
   }
 }
