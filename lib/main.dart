@@ -11,7 +11,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/theme.dart';
 import 'package:toldya/state/searchState.dart';
-import 'package:flutter_picker/flutter_picker.dart';
 import 'helper/routes.dart';
 import 'state/appState.dart';
 import 'package:provider/provider.dart';
@@ -164,7 +163,7 @@ class _MyAppState extends State<MyApp> {
             onGenerateRoute: (settings) => Routes.onGenerateRoute(settings),
             onUnknownRoute: (settings) => Routes.onUnknownRoute(settings),
             initialRoute: "SplashPage",
-            // material_ui'ye geçmemiş paketler (flutter_picker, sign_in_with_apple,
+            // material_ui'ye geçmemiş paketler (sign_in_with_apple,
             // google_sign_in...) eski Theme/MaterialLocalizations'ı okur; köprü
             // bunları uygulamanın temasıyla besler.
             // Köprü bilerek deprecated (geçici geçiş aracı); bağımlılıklar
@@ -175,7 +174,6 @@ class _MyAppState extends State<MyApp> {
             localizationsDelegates: const [
               AppLocalizations.delegate,
               ...GlobalMaterialLocalizations.delegates,
-              PickerLocalizationsDelegate.delegate,
             ],
             supportedLocales: AppLocalizations.supportedLocales,
             locale: appState.locale,
