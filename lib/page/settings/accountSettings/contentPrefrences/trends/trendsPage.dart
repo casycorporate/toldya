@@ -9,6 +9,8 @@ import 'package:toldya/widgets/customWidgets.dart';
 import 'package:toldya/widgets/newWidget/title_text.dart';
 import 'package:provider/provider.dart';
 
+// TODO(K7): sortBy alanı build sonrası atanıyor; StatefulWidget olmalı.
+// ignore: must_be_immutable
 class TrendsPage extends StatelessWidget {
   String sortBy = "";
 
