@@ -6,7 +6,7 @@ import 'package:toldya/model/feedModel.dart';
 import 'package:toldya/widgets/newWidget/customLoader.dart';
 
 class UnavailableToldya extends StatelessWidget {
-  const UnavailableToldya({Key? key, required this.snapshot, required this.type}) : super(key: key);
+  const UnavailableToldya({super.key, required this.snapshot, required this.type});
 
   final AsyncSnapshot<FeedModel?> snapshot;
   final ToldyaType type;

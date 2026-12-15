@@ -1,11 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:toldya/helper/theme.dart';
 import 'package:toldya/widgets/newWidget/customUrlText.dart';
 
 class HeaderWidget extends StatelessWidget {
   final String title;
   final bool secondHeader;
-  const HeaderWidget(this.title,{Key? key, this.secondHeader = false}) : super(key: key);
+  const HeaderWidget(this.title,{super.key, this.secondHeader = false});
 
   @override
   Widget build(BuildContext context) {

@@ -29,7 +29,7 @@ class ComposeToldyaState extends ChangeNotifier {
   /// First is value of `status` should be true
   /// Second value of  `hideUserList` should be false
   bool get displayUserList {
-    RegExp regExp = new RegExp(usernameRegex);
+    RegExp regExp = RegExp(usernameRegex);
     var status = regExp.hasMatch(description);
     if (status && !hideUserList) {
       return true;
@@ -71,13 +71,13 @@ class ComposeToldyaState extends ChangeNotifier {
       return;
     }
 
-    var last = text.length > 0 ? text.substring(text.length - 1, text.length) : '';
+    var last = text.isNotEmpty ? text.substring(text.length - 1, text.length) : '';
 
-    RegExp regExp = new RegExp(usernameRegex);
+    RegExp regExp = RegExp(usernameRegex);
     var status = regExp.hasMatch(text);
     if (status) {
-      Iterable<Match> _matches = regExp.allMatches(text);
-      var name = text.substring(_matches.last.start, _matches.last.end);
+      Iterable<Match> matches = regExp.allMatches(text);
+      var name = text.substring(matches.last.start, matches.last.end);
 
       if (last == "@") {
         searchState.filterByUsername("");
@@ -101,9 +101,9 @@ class ComposeToldyaState extends ChangeNotifier {
 
   /// When user select user from userlist it will add username in description
   String getDescription(String username) {
-    RegExp regExp = new RegExp(usernameRegex);
-    Iterable<Match> _matches = regExp.allMatches(description);
-    var name = description.substring(0, _matches.last.start);
+    RegExp regExp = RegExp(usernameRegex);
+    Iterable<Match> matches = regExp.allMatches(description);
+    var name = description.substring(0, matches.last.start);
     description = '$name $username';
     return description;
   }

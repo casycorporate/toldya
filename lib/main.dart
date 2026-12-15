@@ -82,7 +82,7 @@ void main() async {
 }
 
 class MyApp extends StatefulWidget {
-  const MyApp({Key? key, required this.initialLocale}) : super(key: key);
+  const MyApp({super.key, required this.initialLocale});
   final Locale initialLocale;
 
   @override

@@ -1,7 +1,5 @@
 import 'package:toldya/model/userPegModel.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart';
-import 'package:toldya/widgets/animated_bounce_button.dart';
 import 'package:toldya/helper/constant.dart';
 import 'package:toldya/helper/customRoute.dart';
 import 'package:toldya/helper/enum.dart';
@@ -14,12 +12,10 @@ import 'package:toldya/state/authState.dart';
 import 'package:toldya/state/feedState.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/widgets/customWidgets.dart';
-import 'package:toldya/widgets/toldya/widgets/toldya_bottom_sheet.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 import 'package:toldya/widgets/toldya/widgets/yes_no_stake_buttons_row.dart';
 
-import '../../../model/user.dart';
 
 class ToldyaIconsRow extends StatelessWidget {
   final FeedModel model;
@@ -31,15 +27,14 @@ class ToldyaIconsRow extends StatelessWidget {
   final GlobalKey<ScaffoldState> scaffoldKey;
 
   const ToldyaIconsRow(
-      {Key? key,
+      {super.key,
       required this.model,
       required this.iconColor,
       required this.iconEnableColor,
       required this.size,
       this.isToldyaDetail = false,
       required this.type,
-      required this.scaffoldKey})
-      : super(key: key);
+      required this.scaffoldKey});
 
   Widget _likeCommentsIcons(BuildContext context, FeedModel model) {
     double getPercent(){
@@ -79,7 +74,7 @@ class ToldyaIconsRow extends StatelessWidget {
                   '💰 ${AppLocalizations.of(context)!.amountPlayed(k_m_b_generator(totalPool))}',
                   style: TextStyle(
                     fontSize: 12,
-                    color: Colors.white.withOpacity(0.5),
+                    color: Colors.white.withValues(alpha: 0.5),
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -112,7 +107,7 @@ class ToldyaIconsRow extends StatelessWidget {
           Flexible(
             child: Text(
               '${AppLocalizations.of(context)!.liveLabel} • ${AppLocalizations.of(context)!.timeLeftLabel}: $countdownLong',
-              style: TextStyle(fontSize: 12, color: Colors.white.withOpacity(0.7)),
+              style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: 0.7)),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.right,
@@ -123,7 +118,7 @@ class ToldyaIconsRow extends StatelessWidget {
     }
     return Text(
       AppLocalizations.of(context)!.predictionEnded,
-      style: TextStyle(fontSize: 12, color: Colors.white.withOpacity(0.5)),
+      style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: 0.5)),
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
       textAlign: TextAlign.right,
@@ -132,7 +127,6 @@ class ToldyaIconsRow extends StatelessWidget {
 
   Widget _iconWidget(BuildContext context,
       {String? textB,
-      String? text,
       IconData? icon,
       VoidCallback? onPressed,
       IconData? sysIcon,
@@ -141,7 +135,7 @@ class ToldyaIconsRow extends StatelessWidget {
       int flex = 1}) {
     return Expanded(
       flex: flex,
-      child: Container(
+      child: SizedBox(
         height: 30,
         child: InkWell(
           onTap: onPressed,
@@ -285,14 +279,13 @@ class ToldyaIconsRow extends StatelessWidget {
   }
   @override
   Widget build(BuildContext context) {
-    return Container(
-        child: Column(
-      children: <Widget>[
-        isToldyaDetail ? _timeWidget(context) : SizedBox(),
-        isToldyaDetail ? _likeCommentsIcons(context, model):SizedBox(),
-        isToldyaDetail ? _likeCommentWidget(context) : SizedBox(),
-        isToldyaDetail ? sizedBox() : _likeCommentsIcons(context, model)
-      ],
-    ));
+    return Column(
+          children: <Widget>[
+    isToldyaDetail ? _timeWidget(context) : SizedBox(),
+    isToldyaDetail ? _likeCommentsIcons(context, model):SizedBox(),
+    isToldyaDetail ? _likeCommentWidget(context) : SizedBox(),
+    isToldyaDetail ? sizedBox() : _likeCommentsIcons(context, model)
+          ],
+        );
   }
 }

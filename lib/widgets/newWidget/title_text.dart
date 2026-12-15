@@ -10,13 +10,13 @@ class TitleText extends StatelessWidget {
   final TextOverflow overflow;
   const TitleText(
     this.text, {
-    Key? key,
+    super.key,
     this.fontSize = 18,
     this.color,
     this.fontWeight = FontWeight.w800,
     this.textAlign = TextAlign.left,
     this.overflow = TextOverflow.visible,
-  }) : super(key: key);
+  });
   @override
   Widget build(BuildContext context) {
     final effectiveColor = color ?? Theme.of(context).colorScheme.onSurface;

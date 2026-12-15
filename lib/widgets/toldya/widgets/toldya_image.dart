@@ -7,8 +7,7 @@ import 'package:provider/provider.dart';
 
 class ToldyaImage extends StatelessWidget {
   const ToldyaImage(
-      {Key? key, required this.model, required this.type, this.isNestedRetoldya = false})
-      : super(key: key);
+      {super.key, required this.model, required this.type, this.isNestedRetoldya = false});
 
   final FeedModel model;
   final ToldyaType type;

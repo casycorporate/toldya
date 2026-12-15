@@ -8,7 +8,7 @@ import 'package:toldya/page/settings/widgets/settingsAppbar.dart';
 import 'package:toldya/state/authState.dart';
 
 class NotificationPage extends StatefulWidget {
-  const NotificationPage({Key? key}) : super(key: key);
+  const NotificationPage({super.key});
 
   @override
   State<NotificationPage> createState() => _NotificationPageState();
@@ -103,7 +103,7 @@ class _SwitchRow extends StatelessWidget {
             value: value,
             onChanged: onChanged,
             activeThumbColor: AppNeon.green,
-            activeTrackColor: AppNeon.green.withOpacity(0.25),
+            activeTrackColor: AppNeon.green.withValues(alpha: 0.25),
           ),
         ],
       ),

@@ -18,7 +18,8 @@ import 'package:provider/provider.dart';
 class ChatListPage extends StatefulWidget {
   final GlobalKey<ScaffoldState>? scaffoldKey;
 
-  const ChatListPage({Key? key, this.scaffoldKey}) : super(key: key);
+  const ChatListPage({super.key, this.scaffoldKey});
+  @override
   _ChatListPageState createState() => _ChatListPageState();
 }
 
@@ -116,11 +117,9 @@ class _ChatListPageState extends State<ChatListPage> {
           getLastMessage(lastMessage.message) ?? '@${model.displayName}',
           context: context,
           style: onPrimarySubTitleText.copyWith(
-              color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7)),
+              color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7)),
         ),
-        trailing: lastMessage == null
-            ? SizedBox.shrink()
-            : Text(
+        trailing: Text(
                 getChatTime(lastMessage.createdAt).toString(),
               ),
       ),
@@ -150,7 +149,7 @@ class _ChatListPageState extends State<ChatListPage> {
   String getLastMessage(String message) {
     if (message.isNotEmpty) {
       if (message.length > 100) {
-        return message.substring(0, 80) + '...';
+        return '${message.substring(0, 80)}...';
       }
       return message;
     }

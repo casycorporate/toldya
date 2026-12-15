@@ -1,10 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:toldya/helper/theme.dart';
 import 'package:toldya/widgets/newWidget/title_text.dart';
 import '../customWidgets.dart';
 
 class EmptyList extends StatelessWidget {
-  EmptyList(this.title, {this.subTitle = ''});
+  const EmptyList(this.title, {super.key, this.subTitle = ''});
 
   final String subTitle;
   final String title;
@@ -22,7 +21,7 @@ class EmptyList extends StatelessWidget {
 class NotifyText extends StatelessWidget {
   final String subTitle;
   final String title;
-  const NotifyText({Key? key, this.subTitle = '', this.title = ''}) : super(key: key);
+  const NotifyText({super.key, this.subTitle = '', this.title = ''});
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +37,7 @@ class NotifyText extends StatelessWidget {
             subTitle,
             fontSize: 16,
             fontWeight: FontWeight.w500,
-            color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
+            color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
             textAlign: TextAlign.center,
           ),
         ],

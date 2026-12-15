@@ -35,19 +35,19 @@ String formatHandle(String? userName, [String? displayName]) {
 }
 
 String getPostTime2(String date) {
-  if (date == null || date.isEmpty) {
+  if (date.isEmpty) {
     return '';
   }
   var dt = DateTime.parse(date).toLocal();
   var dat =
-  DateFormat.yMMMEd('tr_TR').format(dt) + ' - ' + DateFormat.jm('tr_TR').format(dt);
+  '${DateFormat.yMMMEd('tr_TR').format(dt)} - ${DateFormat.jm('tr_TR').format(dt)}';
       // DateFormat.jm().format(dt) + ' - ' + DateFormat("dd MMM yy").format(dt);
   return dat;
 }
 
 int sumOfVote(List<UserPegModel> list){
   int sum=0;
-  list.forEach((e) {sum+=e.pegCount;});
+  for (var e in list) {sum+=e.pegCount;}
   return sum;
 
 }
@@ -133,7 +133,7 @@ String k_m_b_generator(num) {
 }
 
 String getdob(String date) {
-  if (date == null || date.isEmpty) {
+  if (date.isEmpty) {
     return '';
   }
   var dt = DateTime.parse(date).toLocal();
@@ -142,7 +142,7 @@ String getdob(String date) {
 }
 
 String getJoiningDate(String date) {
-  if (date == null || date.isEmpty) {
+  if (date.isEmpty) {
     return '';
   }
   var dt = DateTime.parse(date).toLocal();
@@ -151,7 +151,7 @@ String getJoiningDate(String date) {
 }
 
 String getChatTime(String date) {
-  if (date == null || date.isEmpty) {
+  if (date.isEmpty) {
     return '';
   }
   String msg = '';
@@ -178,7 +178,7 @@ String getChatTime(String date) {
 }
 
 String getEndTime(String date) {
-  if (date == null || date.isEmpty) {
+  if (date.isEmpty) {
     return '';
   }
   String msg = '';
@@ -273,8 +273,8 @@ String? getSocialLinks(String? url) {
         ? url
         : url.contains("www") &&
                 (!url.contains('https') && !url.contains('http'))
-            ? 'https://' + url
-            : 'https://www.' + url;
+            ? 'https://$url'
+            : 'https://www.$url';
     return normalized;
   }
   return null;
@@ -348,9 +348,9 @@ void share(String message, {String? subject}) {
 List<String> getHashTags(String text) {
   RegExp reg = RegExp(
       r"([#])\w+|(https?|ftp|file|#)://[-A-Za-z0-9+&@#/%?=~_|!:,.;]+[-A-Za-z0-9+&@#/%=~_|]*");
-  Iterable<Match> _matches = reg.allMatches(text);
+  Iterable<Match> matches = reg.allMatches(text);
   List<String> resultMatches = <String>[];
-  for (Match match in _matches) {
+  for (Match match in matches) {
     final tag = match.group(0);
     if (tag != null && tag.isNotEmpty) {
       resultMatches.add(tag);
@@ -424,22 +424,22 @@ void showLocalizedFirebaseAuthSnackBar(
 }
 
 bool validateCredentials(BuildContext context,
-    GlobalKey<ScaffoldState> _scaffoldKey, String email, String password) {
+    GlobalKey<ScaffoldState> scaffoldKey, String email, String password) {
   final l10n = AppLocalizations.of(context)!;
   if (email.isEmpty) {
-    customSnackBar(_scaffoldKey, l10n.pleaseEnterEmail);
+    customSnackBar(scaffoldKey, l10n.pleaseEnterEmail);
     return false;
   } else if (password.isEmpty) {
-    customSnackBar(_scaffoldKey, l10n.pleaseEnterPassword);
+    customSnackBar(scaffoldKey, l10n.pleaseEnterPassword);
     return false;
   } else if (password.length < kMinPasswordLength) {
-    customSnackBar(_scaffoldKey, l10n.passwordMinLength(kMinPasswordLength));
+    customSnackBar(scaffoldKey, l10n.passwordMinLength(kMinPasswordLength));
     return false;
   }
 
   var status = validateEmal(email);
   if (!status) {
-    customSnackBar(_scaffoldKey, l10n.validEmailRequired);
+    customSnackBar(scaffoldKey, l10n.validEmailRequired);
     return false;
   }
   return true;
@@ -449,7 +449,7 @@ bool validateEmal(String email) {
   String p =
       r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$';
 
-  RegExp regExp = new RegExp(p);
+  RegExp regExp = RegExp(p);
 
   var status = regExp.hasMatch(email);
   return status;
@@ -501,7 +501,7 @@ class HexColor extends Color {
   static int _getColorFromHex(String hexColor) {
     hexColor = hexColor.toUpperCase().replaceAll('#', '');
     if (hexColor.length == 6) {
-      hexColor = 'FF' + hexColor;
+      hexColor = 'FF$hexColor';
     }
     return int.parse(hexColor, radix: 16);
   }

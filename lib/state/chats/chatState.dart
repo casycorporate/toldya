@@ -47,9 +47,7 @@ class ChatState extends AppState {
 
   void databaseInit(String userId, String myId) async {
     _messageList = null;
-    if (_channelName == null) {
-      _channelName = getChannelName(userId, myId);
-    }
+    _channelName ??= getChannelName(userId, myId);
     kDatabase
         .child("chatUsers")
         .child(myId)
@@ -81,16 +79,8 @@ class ChatState extends AppState {
             _chatUserList!.add(model);
           });
           _chatUserList!.sort((x, y) {
-            if (x.createdAt != null && y.createdAt != null) {
-              return DateTime.parse(y.createdAt)
-                  .compareTo(DateTime.parse(x.createdAt));
-            } else {
-              if (x.createdAt != null) {
-                return 0;
-              } else {
-                return 1;
-              }
-            }
+            return DateTime.parse(y.createdAt)
+                .compareTo(DateTime.parse(x.createdAt));
           });
         } else {
           _chatUserList = null;
@@ -168,14 +158,12 @@ class ChatState extends AppState {
 
   /// Method will trigger every time when you send/recieve  from/to someone messgae.
   void _onMessageAdded(DatabaseEvent event) {
-    if (_messageList == null) {
-      _messageList = <ChatMessage>[];
-    }
+    _messageList ??= <ChatMessage>[];
     if (event.snapshot.value != null) {
       final map = Map<String, dynamic>.from(event.snapshot.value as Map);
       var model = ChatMessage.fromJson(map);
       model.key = event.snapshot.key ?? '';
-      if (_messageList!.length > 0 &&
+      if (_messageList!.isNotEmpty &&
           _messageList!.any((x) => x.key == model.key)) {
         return;
       }
@@ -187,14 +175,12 @@ class ChatState extends AppState {
   }
 
   void _onMessageChanged(DatabaseEvent event) {
-    if (_messageList == null) {
-      _messageList = <ChatMessage>[];
-    }
+    _messageList ??= <ChatMessage>[];
     if (event.snapshot.value != null) {
       final map = Map<String, dynamic>.from(event.snapshot.value as Map);
       var model = ChatMessage.fromJson(map);
       model.key = event.snapshot.key ?? '';
-      if (_messageList!.length > 0 &&
+      if (_messageList!.isNotEmpty &&
           _messageList!.any((x) => x.key == model.key)) {
         return;
       }
@@ -206,14 +192,12 @@ class ChatState extends AppState {
   }
 
   void _onChatUserAdded(DatabaseEvent event) {
-    if (_chatUserList == null) {
-      _chatUserList = <ChatMessage>[];
-    }
+    _chatUserList ??= <ChatMessage>[];
     if (event.snapshot.value != null) {
       final map = Map<String, dynamic>.from(event.snapshot.value as Map);
       var model = ChatMessage.fromJson(map);
       model.key = event.snapshot.key ?? '';
-      if (_chatUserList!.length > 0 &&
+      if (_chatUserList!.isNotEmpty &&
           _chatUserList!.any((x) => x.key == model.key)) {
         return;
       }

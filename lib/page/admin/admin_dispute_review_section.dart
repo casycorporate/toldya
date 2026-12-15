@@ -10,7 +10,7 @@ import 'package:toldya/helper/constant.dart';
 /// Not: Sorgu `toldya` altında `disputeStatus` indeksini kullanır; RTDB kurallarına
 /// `".indexOn": ["disputeStatus"]` eklenmezse istemci tüm düğümü indirip filtreler.
 class AdminDisputeReviewSection extends StatefulWidget {
-  const AdminDisputeReviewSection({Key? key}) : super(key: key);
+  const AdminDisputeReviewSection({super.key});
 
   @override
   State<AdminDisputeReviewSection> createState() => _AdminDisputeReviewSectionState();
@@ -80,7 +80,7 @@ class _AdminDisputeReviewSectionState extends State<AdminDisputeReviewSection> {
           decoration: BoxDecoration(
             color: _surface,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: items.isEmpty ? _border : _danger.withOpacity(0.6)),
+            border: Border.all(color: items.isEmpty ? _border : _danger.withValues(alpha: 0.6)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -91,12 +91,12 @@ class _AdminDisputeReviewSectionState extends State<AdminDisputeReviewSection> {
               ),
               if (_message != null) ...[
                 const SizedBox(height: 6),
-                Text(_message!, style: TextStyle(color: Colors.white.withOpacity(0.8), fontSize: 12)),
+                Text(_message!, style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 12)),
               ],
               const SizedBox(height: 8),
               if (items.isEmpty)
                 Text(l10n.adminDisputeReviewEmpty,
-                    style: TextStyle(color: Colors.white.withOpacity(0.6), fontSize: 12))
+                    style: TextStyle(color: Colors.white.withValues(alpha: 0.6), fontSize: 12))
               else
                 ...items.map((e) => _tile(e.key, e.value, l10n)),
             ],
@@ -111,12 +111,12 @@ class _AdminDisputeReviewSectionState extends State<AdminDisputeReviewSection> {
     final disputes = t['disputes'] is Map ? (t['disputes'] as Map) : const {};
     final busy = _busy.contains(id);
     final canSubmit = !busy && _note(id).text.trim().length >= 10;
-    final muted = TextStyle(color: Colors.white.withOpacity(0.7), fontSize: 12, height: 1.3);
+    final muted = TextStyle(color: Colors.white.withValues(alpha: 0.7), fontSize: 12, height: 1.3);
     return Container(
       margin: const EdgeInsets.only(top: 8),
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.04),
+        color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
@@ -145,7 +145,7 @@ class _AdminDisputeReviewSectionState extends State<AdminDisputeReviewSection> {
             style: const TextStyle(color: Colors.white, fontSize: 13),
             decoration: InputDecoration(
               hintText: l10n.adminDisputeReviewNoteHint,
-              hintStyle: TextStyle(color: Colors.white.withOpacity(0.5), fontSize: 12),
+              hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.5), fontSize: 12),
               isDense: true,
               border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
             ),

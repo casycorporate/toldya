@@ -14,7 +14,6 @@ import 'package:toldya/state/authState.dart';
 import 'package:toldya/state/feedState.dart';
 import 'package:toldya/widgets/customWidgets.dart';
 import 'package:toldya/widgets/newWidget/customUrlText.dart';
-import 'package:toldya/widgets/toldya/prediction_shared_ui.dart';
 import 'package:toldya/widgets/toldya/widgets/toldya_bottom_sheet.dart';
 import 'package:toldya/helper/toldya_stake_flow.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -28,10 +27,10 @@ class PredictionCardMockup extends StatelessWidget {
   final GlobalKey<ScaffoldState> scaffoldKey;
 
   const PredictionCardMockup({
-    Key? key,
+    super.key,
     required this.model,
     required this.scaffoldKey,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -103,7 +102,7 @@ class PredictionCardMockup extends StatelessWidget {
                                 topicLabel,
                                 style: TextStyle(
                                   fontSize: 12,
-                                  color: Colors.white.withOpacity(0.5),
+                                  color: Colors.white.withValues(alpha: 0.5),
                                 ),
                               ),
                             ],
@@ -169,10 +168,10 @@ class PredictionCardMockup extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  '💰 ${AppLocalizations.of(context)!.amountPlayed(k_m_b_generator(total) + ' token')}',
+                  '💰 ${AppLocalizations.of(context)!.amountPlayed('${k_m_b_generator(total)} token')}',
                   style: TextStyle(
                     fontSize: 12,
-                    color: Colors.white.withOpacity(0.5),
+                    color: Colors.white.withValues(alpha: 0.5),
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -196,7 +195,7 @@ class PredictionCardMockup extends StatelessWidget {
                                 '${AppLocalizations.of(context)!.liveLabel} • ${AppLocalizations.of(context)!.timeLeftLabel}: $countdownLong',
                                 style: TextStyle(
                                   fontSize: 12,
-                                  color: Colors.white.withOpacity(0.7),
+                                  color: Colors.white.withValues(alpha: 0.7),
                                 ),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
@@ -211,7 +210,7 @@ class PredictionCardMockup extends StatelessWidget {
                               : AppLocalizations.of(context)!.predictionEnded,
                           style: TextStyle(
                             fontSize: 12,
-                            color: Colors.white.withOpacity(0.5),
+                            color: Colors.white.withValues(alpha: 0.5),
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -230,9 +229,9 @@ class PredictionCardMockup extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 6, vertical: 3),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.25),
+        color: color.withValues(alpha: 0.25),
         borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: color.withOpacity(0.7)),
+        border: Border.all(color: color.withValues(alpha: 0.7)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -257,10 +256,10 @@ class PredictionCardMockup extends StatelessWidget {
         padding: EdgeInsets.all(2),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          border: Border.all(color: AppNeon.orange.withOpacity(0.8), width: 1.5),
+          border: Border.all(color: AppNeon.orange.withValues(alpha: 0.8), width: 1.5),
           boxShadow: [
             BoxShadow(
-              color: AppNeon.orange.withOpacity(0.2),
+              color: AppNeon.orange.withValues(alpha: 0.2),
               blurRadius: 6,
             ),
           ],
@@ -284,9 +283,9 @@ class PredictionCardMockup extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.15),
+        color: color.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.withOpacity(0.5), width: 1),
+        border: Border.all(color: color.withValues(alpha: 0.5), width: 1),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -322,7 +321,7 @@ class PredictionCardMockup extends StatelessWidget {
     return AnimatedBounceButton(
       enabled: !closed,
       child: Material(
-        color: color.withOpacity(0.15),
+        color: color.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(12),
         child: InkWell(
           onTap: () {
@@ -334,7 +333,7 @@ class PredictionCardMockup extends StatelessWidget {
             padding: EdgeInsets.symmetric(vertical: 12),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: color.withOpacity(0.4), width: 1),
+              border: Border.all(color: color.withValues(alpha: 0.4), width: 1),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,

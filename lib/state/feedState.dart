@@ -15,7 +15,6 @@ import 'package:toldya/model/user.dart';
 import 'package:toldya/state/appState.dart';
 import 'package:toldya/state/authState.dart';
 import 'package:cloud_functions/cloud_functions.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:http/http.dart' as http;
@@ -258,9 +257,7 @@ class FeedState extends AppState {
   /// Add Tweet detail is added in _toldyaDetailModelList
   /// It makes `Fwitter` to view nested Tweets
   set setFeedModel(FeedModel model) {
-    if (_toldyaDetailModelList == null) {
-      _toldyaDetailModelList = [];
-    }
+    _toldyaDetailModelList ??= [];
 
     /// [Skip if any duplicate tweet already present]
     if (_toldyaDetailModelList!.length >= 0) {
@@ -276,7 +273,7 @@ class FeedState extends AppState {
   /// `_toldyaDetailModelList` is map which contain lists of commment Tweet list
   /// After removing Tweet from Tweet detail Page stack its commnets tweet is also removed from `_toldyaDetailModelList`
   void removeLastToldyaDetail(String toldyaKey) {
-    if (_toldyaDetailModelList != null && _toldyaDetailModelList!.length > 0) {
+    if (_toldyaDetailModelList != null && _toldyaDetailModelList!.isNotEmpty) {
       FeedModel removeToldya =
           _toldyaDetailModelList!.lastWhere((x) => x.key == toldyaKey);
       _toldyaDetailModelList!.remove(removeToldya);
@@ -407,7 +404,7 @@ class FeedState extends AppState {
     }).catchError((error) {
       if (_feedDebug) debugPrint("[FeedDebug] getDataFromDatabase: CATCHERROR error=$error");
       if (error != null && error is Error) {
-        if (_feedDebug) debugPrint("[FeedDebug] getDataFromDatabase: stackTrace=${(error as Error).stackTrace}");
+        if (_feedDebug) debugPrint("[FeedDebug] getDataFromDatabase: stackTrace=${error.stackTrace}");
       }
       final msg = error?.toString().toLowerCase() ?? '';
       if (msg.contains('permission')) {
@@ -558,10 +555,10 @@ class FeedState extends AppState {
   /// After getting tweet detail fetch tweet coments from firebase
   void getpostDetailFromDatabase(String postID, {FeedModel? model}) async {
     try {
-      FeedModel? _toldyaDetail;
+      FeedModel? toldyaDetail;
       if (model != null) {
-        _toldyaDetail = model;
-        setFeedModel = _toldyaDetail;
+        toldyaDetail = model;
+        setFeedModel = toldyaDetail;
       } else {
         await kDatabase
             .child('toldya')
@@ -570,15 +567,15 @@ class FeedState extends AppState {
             .then((snapshot) {
           if (snapshot.snapshot.value != null) {
             final map = Map<String, dynamic>.from(snapshot.snapshot.value as Map);
-            _toldyaDetail = FeedModel.fromJson(map);
-            _toldyaDetail!.key = snapshot.snapshot.key ?? '';
-            _toldyaDetail!.normalizeOwnershipForWrite();
-            setFeedModel = _toldyaDetail!;
+            toldyaDetail = FeedModel.fromJson(map);
+            toldyaDetail!.key = snapshot.snapshot.key ?? '';
+            toldyaDetail!.normalizeOwnershipForWrite();
+            setFeedModel = toldyaDetail!;
           }
         });
       }
 
-      if (_toldyaDetail != null) {
+      if (toldyaDetail != null) {
         notifyListeners();
       }
     } catch (error) {
@@ -589,23 +586,23 @@ class FeedState extends AppState {
   /// Fetch `Retweet` model from firebase realtime kDatabase.
   /// Retweet itself  is a type of `Tweet`
   Future<FeedModel?> fetchToldya(String postID) async {
-    FeedModel? _toldyaDetail;
+    FeedModel? toldyaDetail;
 
     if (feedlist != null && feedlist!.any((x) => x.key == postID)) {
-      _toldyaDetail = feedlist!.firstWhere((x) => x.key == postID);
+      toldyaDetail = feedlist!.firstWhere((x) => x.key == postID);
     } else {
-      cprint("Fetched from DB: " + postID);
+      cprint("Fetched from DB: $postID");
       final snapshot = await kDatabase.child('toldya').child(postID).once();
       if (snapshot.snapshot.value != null) {
         final map = Map<String, dynamic>.from(snapshot.snapshot.value as Map);
-        _toldyaDetail = FeedModel.fromJson(map);
-        _toldyaDetail!.key = snapshot.snapshot.key ?? '';
-        _toldyaDetail!.normalizeOwnershipForWrite();
+        toldyaDetail = FeedModel.fromJson(map);
+        toldyaDetail.key = snapshot.snapshot.key ?? '';
+        toldyaDetail.normalizeOwnershipForWrite();
       } else {
         cprint("Fetched null value from  DB");
       }
     }
-    return _toldyaDetail;
+    return toldyaDetail;
   }
 
   /// create [New Tweet]
@@ -653,7 +650,7 @@ class FeedState extends AppState {
       await kDatabase.child('toldya').child(toldyaId).remove();
       if (type == ToldyaType.Detail &&
           _toldyaDetailModelList != null &&
-          _toldyaDetailModelList!.length > 0) {
+          _toldyaDetailModelList!.isNotEmpty) {
         _toldyaDetailModelList!.removeWhere((x) => x.key == toldyaId);
         if (_toldyaDetailModelList!.isEmpty) {
           _toldyaDetailModelList = null;
@@ -688,10 +685,10 @@ class FeedState extends AppState {
   Future<void> deleteFile(String url, String baseUrl) async {
     try {
       var filePath = url.split(".com/o/")[1];
-      filePath = filePath.replaceAll(new RegExp(r'%2F'), '/');
-      filePath = filePath.replaceAll(new RegExp(r'(\?alt).*'), '');
+      filePath = filePath.replaceAll(RegExp(r'%2F'), '/');
+      filePath = filePath.replaceAll(RegExp(r'(\?alt).*'), '');
       //  filePath = filePath.replaceAll('tweetImage/', '');
-      cprint('[Path]' + filePath);
+      cprint('[Path]$filePath');
       var storageReference = FirebaseStorage.instance.ref();
       await storageReference.child(filePath).delete().catchError((val) {
         cprint('[Error]' + val);
@@ -863,7 +860,7 @@ class FeedState extends AppState {
           .timeout(
             const Duration(seconds: 30),
             onTimeout: () {
-              final l10n = context != null ? AppLocalizations.of(context!) : null;
+              final l10n = context != null ? AppLocalizations.of(context) : null;
               throw FirebaseFunctionsException(
                 code: "deadline-exceeded",
                 message: l10n?.stakeErrorDeadlineExceeded ??
@@ -876,7 +873,7 @@ class FeedState extends AppState {
       if (body.containsKey('error')) {
         final err = body['error'] as Map<String, dynamic>? ?? {};
         final code = (err['status'] as String?)?.toLowerCase().replaceAll('_', '-') ?? 'unknown';
-        final l10n = context != null ? AppLocalizations.of(context!) : null;
+        final l10n = context != null ? AppLocalizations.of(context) : null;
         final message = err['message'] as String? ?? l10n?.stakeErrorGeneric ?? 'Tahmin gönderilemedi.';
         throw FirebaseFunctionsException(
           code: code,
@@ -887,7 +884,7 @@ class FeedState extends AppState {
       final result = body['result'] as Map<String, dynamic>?;
       final data = result;
       if (data == null || data['ok'] != true) {
-        final l10n = context != null ? AppLocalizations.of(context!) : null;
+        final l10n = context != null ? AppLocalizations.of(context) : null;
         throw FirebaseFunctionsException(
           code: "unknown",
           message: l10n?.stakeErrorGeneric ?? "Tahmin gönderilemedi.",
@@ -916,7 +913,7 @@ class FeedState extends AppState {
         stackTrace: StackTrace.current,
       );
       _rollbackStake(authState, model, previousPegCount, previousStashCount, previousLikeList, previousUnlikeList);
-      final l10n = context != null ? AppLocalizations.of(context!) : null;
+      final l10n = context != null ? AppLocalizations.of(context) : null;
       if (l10n == null) rethrow;
       final code = e.code;
       final msg = _mapStakeError(l10n, code, e.message);

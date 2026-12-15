@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
-import 'package:toldya/helper/theme.dart';
 import 'package:toldya/helper/utility.dart';
 import 'package:toldya/page/profile/profilePage.dart';
 import 'package:toldya/state/authState.dart';
@@ -10,7 +9,7 @@ import 'package:toldya/widgets/toldya_logo.dart';
 import 'package:provider/provider.dart';
 
 class ProfileImageView extends StatelessWidget {
-  const ProfileImageView({Key? key}) : super(key: key);
+  const ProfileImageView({super.key});
 
   @override
   Widget build(BuildContext context) {

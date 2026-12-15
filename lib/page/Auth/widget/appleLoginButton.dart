@@ -59,7 +59,7 @@ class AppleLoginButton extends StatelessWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final bgColor = isDark ? theme.colorScheme.surface : Colors.white;
-    final textColor = theme.colorScheme.onSurface.withOpacity(0.9);
+    final textColor = theme.colorScheme.onSurface.withValues(alpha: 0.9);
 
     return RippleButton(
       onPressed: () => _appleLogin(context),
@@ -70,7 +70,7 @@ class AppleLoginButton extends StatelessWidget {
           color: bgColor,
           borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
           border: Border.all(
-            color: theme.colorScheme.outline.withOpacity(0.4),
+            color: theme.colorScheme.outline.withValues(alpha: 0.4),
             width: 1,
           ),
           boxShadow: isDark

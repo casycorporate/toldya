@@ -9,14 +9,14 @@ import 'package:toldya/widgets/newWidget/emptyList.dart';
 import 'package:provider/provider.dart';
 
 class UsersListPage extends StatelessWidget {
-  UsersListPage({
-    Key? key,
+  const UsersListPage({
+    super.key,
     this.pageTitle = "",
     this.appBarIcon = Icons.person,
     this.emptyScreenText = '',
     this.emptyScreenSubTileText = '',
     this.userIdsList = const [],
-  }) : super(key: key);
+  });
 
   final String pageTitle;
   final String emptyScreenText;

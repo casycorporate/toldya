@@ -5,13 +5,13 @@ import 'package:toldya/helper/theme.dart';
 /// Ortak boş durum içeriği: minimalist dark arka plan, ikon, başlık, alt yazı.
 class EmptyStateContent extends StatelessWidget {
   const EmptyStateContent({
-    Key? key,
+    super.key,
     this.title,
     this.subtitle,
     this.icon,
     this.ctaLabel,
     this.onCtaPressed,
-  }) : super(key: key);
+  });
 
   final String? title;
   final String? subtitle;
@@ -36,7 +36,7 @@ class EmptyStateContent extends StatelessWidget {
               Icon(
                 displayIcon,
                 size: 100,
-                color: Colors.white.withOpacity(0.2),
+                color: Colors.white.withValues(alpha: 0.2),
               ),
               SizedBox(height: 32),
               Text(
@@ -86,7 +86,7 @@ class EmptyStateContent extends StatelessWidget {
 /// Dark mode, readable, with FAB and BottomAppBar.
 class EmptyStateScreen extends StatelessWidget {
   const EmptyStateScreen({
-    Key? key,
+    super.key,
     this.onMenuPressed,
     this.onHistoryPressed,
     this.onFabPressed,
@@ -94,7 +94,7 @@ class EmptyStateScreen extends StatelessWidget {
     this.onSearchPressed,
     this.onNotificationsPressed,
     this.onProfilePressed,
-  }) : super(key: key);
+  });
 
   final VoidCallback? onMenuPressed;
   final VoidCallback? onHistoryPressed;
@@ -128,7 +128,7 @@ class EmptyStateScreen extends StatelessWidget {
         ),
         actions: [
           IconButton(
-            icon: Icon(Icons.history, color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7)),
+            icon: Icon(Icons.history, color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7)),
             onPressed: onHistoryPressed ?? () {},
           ),
         ],

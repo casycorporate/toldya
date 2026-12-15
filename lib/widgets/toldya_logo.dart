@@ -6,13 +6,13 @@ import 'package:toldya/helper/theme.dart';
 /// Toldya logosu (SVG) – mavi veya dark tema varyantı.
 class ToldyaLogo extends StatelessWidget {
   const ToldyaLogo({
-    Key? key,
+    super.key,
     this.width,
     this.height,
     this.fit = BoxFit.contain,
     /// true ise dark tema logosu (koyu arka plan) kullanılır.
     this.useDarkVariant = false,
-  }) : super(key: key);
+  });
 
   final double? width;
   final double? height;

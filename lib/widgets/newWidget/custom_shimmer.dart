@@ -5,11 +5,11 @@ import 'package:toldya/helper/theme.dart';
 /// Reusable shimmer wrapper using app dark theme colors.
 class CustomShimmer extends StatelessWidget {
   const CustomShimmer({
-    Key? key,
+    super.key,
     required this.child,
     this.baseColor,
     this.highlightColor,
-  }) : super(key: key);
+  });
 
   final Widget child;
   final Color? baseColor;
@@ -30,7 +30,7 @@ class CustomShimmer extends StatelessWidget {
 
 /// Skeleton placeholder for one feed card (avatar + lines + block).
 class FeedShimmerCard extends StatelessWidget {
-  const FeedShimmerCard({Key? key}) : super(key: key);
+  const FeedShimmerCard({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -140,7 +140,7 @@ class FeedShimmerCard extends StatelessWidget {
 
 /// List of feed card placeholders for first-load shimmer.
 class FeedShimmer extends StatelessWidget {
-  const FeedShimmer({Key? key, this.itemCount = 5}) : super(key: key);
+  const FeedShimmer({super.key, this.itemCount = 5});
   final int itemCount;
 
   @override
@@ -161,7 +161,7 @@ class FeedShimmer extends StatelessWidget {
 
 /// Skeleton for profile header: avatar + lines.
 class ProfileShimmer extends StatelessWidget {
-  const ProfileShimmer({Key? key}) : super(key: key);
+  const ProfileShimmer({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -227,7 +227,7 @@ class ProfileShimmer extends StatelessWidget {
 
 /// Skeleton for league tab: 6–8 rows matching leader tile (rank, avatar, name/handle, score pill).
 class LeagueShimmer extends StatelessWidget {
-  const LeagueShimmer({Key? key, this.itemCount = 8}) : super(key: key);
+  const LeagueShimmer({super.key, this.itemCount = 8});
   final int itemCount;
 
   @override

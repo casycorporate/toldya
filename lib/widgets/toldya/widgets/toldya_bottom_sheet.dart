@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:toldya/widgets/animated_bounce_button.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
 import 'package:toldya/helper/enum.dart';
@@ -140,8 +139,7 @@ class ToldyaBottomSheet {
     }
   }
 
-  void _addBlackList(BuildContext context, ToldyaType type, String userId,
-      {String? parentkey}) {
+  void _addBlackList(BuildContext context, ToldyaType type, String userId) {
     var authState = Provider.of<AuthState>(context, listen: false);
     try {
       authState.addBlackList(userId);
@@ -586,14 +584,13 @@ class SliderInNavigationBar extends StatefulWidget {
   final int yesPercent;
   final int noPercent;
 
-  SliderInNavigationBar({
-    Key? key,
+  const SliderInNavigationBar({
+    super.key,
     required this.model,
     this.commentFlag = 0,
     required this.yesPercent,
     required this.noPercent,
-  })
-      : super(key: key);
+  });
 
   @override
   _SliderInNavigationBarScreenState createState() =>
@@ -684,11 +681,9 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
         final totalPool = sumOfVote(widget.model.likeList ?? []) +
             sumOfVote(widget.model.unlikeList ?? []);
         final maxVal = _maxVal(bal.peg, bal.xp, totalPool);
-        final canYes = userId == null ||
-            !userAlreadyStakedOtherSide(
+        final canYes = !userAlreadyStakedOtherSide(
                 widget.model, userId, AppIcon.evetCommentFlag);
-        final canNo = userId == null ||
-            !userAlreadyStakedOtherSide(
+        final canNo = !userAlreadyStakedOtherSide(
                 widget.model, userId, AppIcon.hayirCommentFlag);
 
         if (!canYes && _side == _StakeSide.yes && canNo) {
@@ -777,7 +772,7 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
         final stake = _parseAmount();
         final est = _estimateReturn(stake, _side, widget.model);
         final estRounded =
-            est != null ? est.round().clamp(0, 999999999).toString() : null;
+            est?.round().clamp(0, 999999999).toString();
         final busy = _isPlacingStake || stakeInFlight;
         final textSecondary = AppColor.textSecondaryDark;
         final surfaceColor = MockupDesign.card;
@@ -809,7 +804,7 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                     : [
                         BoxShadow(
                           color: (_side == _StakeSide.yes ? _neonYes : _neonNo)
-                              .withOpacity(0.45),
+                              .withValues(alpha: 0.45),
                           blurRadius: 16,
                           spreadRadius: 0,
                           offset: const Offset(0, 4),
@@ -931,7 +926,7 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
-                        color: textSecondary.withOpacity(0.85),
+                        color: textSecondary.withValues(alpha: 0.85),
                         letterSpacing: 0.5,
                       ),
                     ),
@@ -956,7 +951,7 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                         border: InputBorder.none,
                         hintText: '0',
                         hintStyle: TextStyle(
-                          color: Colors.white.withOpacity(0.2),
+                          color: Colors.white.withValues(alpha: 0.2),
                           fontSize: 48,
                           fontWeight: FontWeight.w800,
                         ),
@@ -1048,11 +1043,11 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 18, vertical: 12),
                               decoration: BoxDecoration(
-                                color: MockupDesign.accentCyan.withOpacity(0.12),
+                                color: MockupDesign.accentCyan.withValues(alpha: 0.12),
                                 borderRadius: BorderRadius.circular(10),
                                 border: Border.all(
                                   color:
-                                      MockupDesign.accentCyan.withOpacity(0.5),
+                                      MockupDesign.accentCyan.withValues(alpha: 0.5),
                                 ),
                               ),
                               child: Text(
@@ -1088,7 +1083,7 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                         l10n.potentialReturnDisclaimer,
                         style: TextStyle(
                           fontSize: 10,
-                          color: textSecondary.withOpacity(0.8),
+                          color: textSecondary.withValues(alpha: 0.8),
                         ),
                         textAlign: TextAlign.center,
                       ),
@@ -1125,19 +1120,19 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: active && enabled
-                ? neon.withOpacity(0.22)
+                ? neon.withValues(alpha: 0.22)
                 : MockupDesign.card,
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
               color: active && enabled
                   ? neon
-                  : Colors.white.withOpacity(enabled ? 0.12 : 0.06),
+                  : Colors.white.withValues(alpha: enabled ? 0.12 : 0.06),
               width: active && enabled ? 2 : 1,
             ),
             boxShadow: active && enabled
                 ? [
                     BoxShadow(
-                      color: neon.withOpacity(0.5),
+                      color: neon.withValues(alpha: 0.5),
                       blurRadius: 14,
                       spreadRadius: 0,
                       offset: const Offset(0, 2),
@@ -1154,10 +1149,10 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                   fontSize: 16,
                   fontWeight: FontWeight.w800,
                   color: !enabled
-                      ? Colors.white.withOpacity(0.25)
+                      ? Colors.white.withValues(alpha: 0.25)
                       : (active
                           ? Colors.white
-                          : Colors.white.withOpacity(0.45)),
+                          : Colors.white.withValues(alpha: 0.45)),
                 ),
               ),
               const SizedBox(height: 2),
@@ -1167,10 +1162,10 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                   color: !enabled
-                      ? Colors.white.withOpacity(0.18)
+                      ? Colors.white.withValues(alpha: 0.18)
                       : (active
-                          ? Colors.white.withOpacity(0.95)
-                          : Colors.white.withOpacity(0.28)),
+                          ? Colors.white.withValues(alpha: 0.95)
+                          : Colors.white.withValues(alpha: 0.28)),
                 ),
               ),
             ],

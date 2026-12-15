@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
-import 'package:toldya/helper/theme.dart';
 
 class RankBadgeWidget extends StatelessWidget {
   final int xp;
@@ -9,11 +8,11 @@ class RankBadgeWidget extends StatelessWidget {
   final bool compact;
 
   const RankBadgeWidget({
-    Key? key,
+    super.key,
     required this.xp,
     this.height,
     this.compact = false,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -37,13 +36,13 @@ class RankBadgeWidget extends StatelessWidget {
           : const BoxConstraints(),
       padding: padding,
       decoration: BoxDecoration(
-        color: baseColor.withOpacity(0.20),
+        color: baseColor.withValues(alpha: 0.20),
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: baseColor.withOpacity(0.70), width: 1),
+        border: Border.all(color: baseColor.withValues(alpha: 0.70), width: 1),
         boxShadow: visual.showGlow
             ? [
                 BoxShadow(
-                  color: baseColor.withOpacity(0.45),
+                  color: baseColor.withValues(alpha: 0.45),
                   blurRadius: 14,
                   spreadRadius: 1,
                   offset: const Offset(0, 4),

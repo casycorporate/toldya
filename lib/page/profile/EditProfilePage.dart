@@ -8,10 +8,10 @@ import 'package:toldya/state/authState.dart';
 import 'package:toldya/widgets/customWidgets.dart';
 import 'package:toldya/widgets/keyboard_aware_bar.dart';
 import 'package:provider/provider.dart';
-import 'package:firebase_database/firebase_database.dart';
 
 class EditProfilePage extends StatefulWidget {
-  EditProfilePage({Key? key}) : super(key: key);
+  const EditProfilePage({super.key});
+  @override
   _EditProfilePageState createState() => _EditProfilePageState();
 }
 
@@ -53,6 +53,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
     _banner = state.userModel?.bannerImage ?? '';
   }
 
+  @override
   void dispose() {
     _name.dispose();
     _userName.dispose();
@@ -69,7 +70,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Container(
+          SizedBox(
             height: 200,
             child: Stack(
               children: <Widget>[
@@ -226,7 +227,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
     } else {
       imageWidget = Container(color: Theme.of(context).colorScheme.surfaceContainerHighest);
     }
-    return Container(
+    return SizedBox(
       height: 180,
       child: Stack(
         fit: StackFit.expand,
@@ -234,7 +235,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           imageWidget,
           Container(
             decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.scrim.withOpacity(0.5),
+              color: Theme.of(context).colorScheme.scrim.withValues(alpha: 0.5),
             ),
           ),
           Align(
@@ -262,14 +263,14 @@ class _EditProfilePageState extends State<EditProfilePage> {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               decoration: BoxDecoration(
-                color: Colors.black.withOpacity(0.35),
+                color: Colors.black.withValues(alpha: 0.35),
                 borderRadius: BorderRadius.circular(999),
-                border: Border.all(color: Colors.white.withOpacity(0.12)),
+                border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
               ),
               child: Icon(
                 Icons.palette_outlined,
                 size: 18,
-                color: Colors.white.withOpacity(0.9),
+                color: Colors.white.withValues(alpha: 0.9),
               ),
             ),
           ),
@@ -362,7 +363,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           title,
           context: context,
           style: TextStyle(
-            color: theme.colorScheme.onSurface.withOpacity(0.7),
+            color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
           ),
         ),
         const SizedBox(height: 8),
@@ -377,11 +378,11 @@ class _EditProfilePageState extends State<EditProfilePage> {
           ),
           decoration: InputDecoration(
             filled: true,
-            fillColor: Colors.white.withOpacity(0.05),
+            fillColor: Colors.white.withValues(alpha: 0.05),
             contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
             hintText: hint,
             hintStyle: TextStyle(
-              color: theme.colorScheme.onSurface.withOpacity(0.5),
+              color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
             ),
             border: OutlineInputBorder(
               borderSide: BorderSide.none,
@@ -399,7 +400,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 ? null
                 : Icon(
                     suffixIcon,
-                    color: Colors.white.withOpacity(0.5),
+                    color: Colors.white.withValues(alpha: 0.5),
                     size: 20,
                   ),
           ),

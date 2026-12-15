@@ -1,12 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:toldya/helper/constant.dart';
 import 'package:toldya/helper/theme.dart';
-import 'package:toldya/helper/utility.dart';
 import 'package:toldya/model/league.dart';
 import 'package:toldya/model/user.dart';
 import 'package:toldya/state/authState.dart';
 import 'package:toldya/state/searchState.dart';
-import 'package:toldya/widgets/customAppBar.dart';
 import 'package:toldya/widgets/customWidgets.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/widgets/newWidget/emptyList.dart';
@@ -16,7 +13,7 @@ import 'package:toldya/page/profile/leaderboard/active_league_view.dart';
 import 'package:provider/provider.dart';
 
 class LeaderboardPage extends StatefulWidget {
-  const LeaderboardPage({Key? key, this.initialTab = 0}) : super(key: key);
+  const LeaderboardPage({super.key, this.initialTab = 0});
 
   /// 0: Tahminciler, 1: Katılımcılar, 2: Haftalık lig
   final int initialTab;
@@ -75,7 +72,7 @@ class _LeaderboardPageState extends State<LeaderboardPage>
         bottom: TabBar(
           controller: _tabController,
           labelColor: AppNeon.green,
-          unselectedLabelColor: theme.colorScheme.onSurface.withOpacity(0.6),
+          unselectedLabelColor: theme.colorScheme.onSurface.withValues(alpha: 0.6),
           indicatorColor: AppNeon.green,
           indicatorWeight: 3,
           labelStyle: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
@@ -176,7 +173,7 @@ class _LeagueTab extends StatelessWidget {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const LeagueShimmer(itemCount: 8);
         }
-        final results = snapshot.data as List<dynamic>?;
+        final results = snapshot.data;
         final entries = results != null && results.isNotEmpty
             ? results[0] as List<LeagueEntry>
             : <LeagueEntry>[];
@@ -269,9 +266,9 @@ class _LeaderTile extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: MockupDesign.screenPadding, vertical: 12),
           margin: EdgeInsets.symmetric(horizontal: MockupDesign.screenPadding, vertical: 4),
           decoration: BoxDecoration(
-            color: MockupDesign.card.withOpacity(0.6),
+            color: MockupDesign.card.withValues(alpha: 0.6),
             borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
-            border: Border.all(color: MockupDesign.cardBorder.withOpacity(0.5), width: 1),
+            border: Border.all(color: MockupDesign.cardBorder.withValues(alpha: 0.5), width: 1),
           ),
           child: Row(
             children: [
@@ -282,7 +279,7 @@ class _LeaderTile extends StatelessWidget {
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 15,
-                    color: rank <= 3 ? scoreColor : theme.colorScheme.onSurface.withOpacity(0.7),
+                    color: rank <= 3 ? scoreColor : theme.colorScheme.onSurface.withValues(alpha: 0.7),
                   ),
                 ),
               ),
@@ -339,9 +336,9 @@ class _LeaderTile extends StatelessWidget {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 decoration: BoxDecoration(
-                  color: scoreColor.withOpacity(0.18),
+                  color: scoreColor.withValues(alpha: 0.18),
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: scoreColor.withOpacity(0.4), width: 1),
+                  border: Border.all(color: scoreColor.withValues(alpha: 0.4), width: 1),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,

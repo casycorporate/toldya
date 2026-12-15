@@ -12,7 +12,7 @@ import 'package:toldya/helper/analytics_events.dart';
 /// Tahmin detayında şeffaf sonuçlandırma paneli (U2):
 /// sahibinin yazdığı kriter, admin'in sonucu + gerekçesi + kaynağı, itiraz penceresi ve itiraz butonu.
 class ResolutionPanel extends StatefulWidget {
-  const ResolutionPanel({Key? key, required this.model}) : super(key: key);
+  const ResolutionPanel({super.key, required this.model});
 
   final FeedModel model;
 
@@ -94,9 +94,9 @@ class _ResolutionPanelState extends State<ResolutionPanel> {
       margin: const EdgeInsets.only(bottom: 20),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: MockupDesign.card.withOpacity(0.6),
+        color: MockupDesign.card.withValues(alpha: 0.6),
         borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
-        border: Border.all(color: MockupDesign.cardBorder.withOpacity(0.5)),
+        border: Border.all(color: MockupDesign.cardBorder.withValues(alpha: 0.5)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -158,7 +158,7 @@ class _ResolutionPanelState extends State<ResolutionPanel> {
           label: Text(l10n.dispute),
           style: OutlinedButton.styleFrom(
             foregroundColor: AppNeon.orange,
-            side: BorderSide(color: AppNeon.orange.withOpacity(0.6)),
+            side: BorderSide(color: AppNeon.orange.withValues(alpha: 0.6)),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
           ),
         ),

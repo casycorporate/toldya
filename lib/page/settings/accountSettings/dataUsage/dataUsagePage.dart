@@ -8,7 +8,7 @@ import 'package:toldya/widgets/customWidgets.dart';
 import 'package:toldya/widgets/newWidget/title_text.dart';
 
 class DataUsagePage extends StatelessWidget {
-  const DataUsagePage({Key? key}) : super(key: key);
+  const DataUsagePage({super.key});
 
   void openBottomSheet(
     BuildContext context,

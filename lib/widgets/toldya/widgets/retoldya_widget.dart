@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
 import 'package:toldya/helper/enum.dart';
 import 'package:toldya/helper/theme.dart';
@@ -18,8 +17,7 @@ import 'package:provider/provider.dart';
 
 class RetoldyaWidget extends StatelessWidget {
   const RetoldyaWidget(
-      {Key? key, required this.childRetoldyaKey, required this.type, this.isImageAvailable = false})
-      : super(key: key);
+      {super.key, required this.childRetoldyaKey, required this.type, this.isImageAvailable = false});
 
   final String childRetoldyaKey;
   final bool isImageAvailable;
@@ -42,7 +40,7 @@ class RetoldyaWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 mainAxisSize: MainAxisSize.max,
                 children: <Widget>[
-                  Container(
+                  SizedBox(
                     width: 25,
                     height: 25,
                     child: customProfileImage(context, author?.profilePic, userId: author?.userId),
@@ -136,7 +134,7 @@ class RetoldyaWidget extends StatelessWidget {
                 }
                 feedstate.getpostDetailFromDatabase(data.key ?? '', model: data);
                 Navigator.of(context)
-                    .pushNamed('/FeedPostDetail/' + (data.key ?? ''));
+                    .pushNamed('/FeedPostDetail/${data.key ?? ''}');
               },
               child: ClipRRect(
                 borderRadius: BorderRadius.all(Radius.circular(15)),

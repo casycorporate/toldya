@@ -8,7 +8,7 @@ import 'package:toldya/widgets/customWidgets.dart';
 import 'package:toldya/widgets/newWidget/title_text.dart';
 
 class AccessibilityPage extends StatelessWidget {
-  const AccessibilityPage({Key? key}) : super(key: key);
+  const AccessibilityPage({super.key});
 
   void openBottomSheet(
     BuildContext context,

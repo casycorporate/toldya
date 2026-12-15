@@ -392,7 +392,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
           return Center(
             child: Text(
               l10n.adminModerationQueueEmpty,
-              style: TextStyle(color: Colors.white.withOpacity(0.7)),
+              style: TextStyle(color: Colors.white.withValues(alpha: 0.7)),
             ),
           );
         }
@@ -407,7 +407,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
           return Center(
             child: Text(
               l10n.adminModerationQueueEmpty,
-              style: TextStyle(color: Colors.white.withOpacity(0.7)),
+              style: TextStyle(color: Colors.white.withValues(alpha: 0.7)),
             ),
           );
         }
@@ -806,13 +806,13 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
                           width: 44,
                           height: 4,
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.18),
+                            color: Colors.white.withValues(alpha: 0.18),
                             borderRadius: BorderRadius.circular(999),
                           ),
                         ),
                       ),
                       const SizedBox(height: 12),
-                      Text(c.id, style: TextStyle(color: Colors.white.withOpacity(0.8), fontSize: 12, fontWeight: FontWeight.w800)),
+                      Text(c.id, style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 12, fontWeight: FontWeight.w800)),
                       const SizedBox(height: 6),
                       Text(
                         c.description.isEmpty ? '-' : c.description,
@@ -830,7 +830,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
                         padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
                         child: Text(
                           l10n.adminQuickFixWarningPublish,
-                          style: TextStyle(color: Colors.white.withOpacity(0.78), fontSize: 12, height: 1.25),
+                          style: TextStyle(color: Colors.white.withValues(alpha: 0.78), fontSize: 12, height: 1.25),
                         ),
                       ),
                       const SizedBox(height: 12),
@@ -857,7 +857,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(l10n.adminQuickFixEndDateLabel, style: TextStyle(color: Colors.white.withOpacity(0.7), fontSize: 12, fontWeight: FontWeight.w700)),
+                              Text(l10n.adminQuickFixEndDateLabel, style: TextStyle(color: Colors.white.withValues(alpha: 0.7), fontSize: 12, fontWeight: FontWeight.w700)),
                               const SizedBox(height: 6),
                               Text(endTxt, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
                             ],
@@ -909,7 +909,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
                         activeColor: _success,
                         title: Text(
                           l10n.adminQuickFixConfirmPublish,
-                          style: TextStyle(color: Colors.white.withOpacity(0.9), fontSize: 13, fontWeight: FontWeight.w700),
+                          style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 13, fontWeight: FontWeight.w700),
                         ),
                         controlAffinity: ListTileControlAffinity.leading,
                       ),
@@ -1054,7 +1054,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
             style: const TextStyle(color: Colors.white),
             decoration: InputDecoration(
               hintText: l10n.adminQuickFixSearchHint,
-              hintStyle: TextStyle(color: Colors.white.withOpacity(0.5)),
+              hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.5)),
               filled: true,
               fillColor: _surface,
               contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
@@ -1084,7 +1084,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
             activeColor: _success,
             title: Text(
               l10n.adminQuickFixFilterEndDatePassed,
-              style: TextStyle(color: Colors.white.withOpacity(0.9), fontWeight: FontWeight.w800),
+              style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontWeight: FontWeight.w800),
             ),
           ),
           const SizedBox(height: 10),
@@ -1133,7 +1133,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
                 Expanded(
                   child: Text(
                     c.id,
-                    style: TextStyle(color: Colors.white.withOpacity(0.75), fontSize: 11, fontWeight: FontWeight.w700),
+                    style: TextStyle(color: Colors.white.withValues(alpha: 0.75), fontSize: 11, fontWeight: FontWeight.w700),
                   ),
                 ),
                 if (_busyQuickFixIds.contains(c.id))
@@ -1151,7 +1151,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
               const SizedBox(height: 6),
               Text(
                 l10n.adminQuickFixCreatedAt(_fmtShort(c.createdAtIso)),
-                style: TextStyle(color: Colors.white.withOpacity(0.65), fontSize: 11, fontWeight: FontWeight.w700),
+                style: TextStyle(color: Colors.white.withValues(alpha: 0.65), fontSize: 11, fontWeight: FontWeight.w700),
               ),
             ],
             const SizedBox(height: 8),
@@ -1176,15 +1176,15 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
         children: [
           Text(title, style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900)),
           const SizedBox(height: 6),
-          Text(desc, style: TextStyle(color: Colors.white.withOpacity(0.7), height: 1.25)),
+          Text(desc, style: TextStyle(color: Colors.white.withValues(alpha: 0.7), height: 1.25)),
         ],
       ),
     );
   }
 
   Widget _inlineBanner(String text, {required bool isError, bool subtle = false}) {
-    final bg = isError ? _danger.withOpacity(0.12) : _success.withOpacity(subtle ? 0.10 : 0.14);
-    final border = isError ? _danger.withOpacity(0.35) : _success.withOpacity(0.35);
+    final bg = isError ? _danger.withValues(alpha: 0.12) : _success.withValues(alpha: subtle ? 0.10 : 0.14);
+    final border = isError ? _danger.withValues(alpha: 0.35) : _success.withValues(alpha: 0.35);
     final fg = isError ? _danger : _success;
     return Container(
       decoration: BoxDecoration(
@@ -1217,7 +1217,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
         children: [
           Text(
             c.id,
-            style: TextStyle(color: Colors.white.withOpacity(0.75), fontSize: 11, fontWeight: FontWeight.w700),
+            style: TextStyle(color: Colors.white.withValues(alpha: 0.75), fontSize: 11, fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 6),
           Text(
@@ -1265,14 +1265,14 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
                   },
             style: ButtonStyle(
               backgroundColor: WidgetStateProperty.resolveWith((states) {
-                if (states.contains(WidgetState.selected)) return Colors.white.withOpacity(0.10);
-                return Colors.white.withOpacity(0.04);
+                if (states.contains(WidgetState.selected)) return Colors.white.withValues(alpha: 0.10);
+                return Colors.white.withValues(alpha: 0.04);
               }),
               foregroundColor: WidgetStateProperty.resolveWith((states) {
                 if (states.contains(WidgetState.selected)) return Colors.white;
-                return Colors.white.withOpacity(0.85);
+                return Colors.white.withValues(alpha: 0.85);
               }),
-              side: WidgetStatePropertyAll(BorderSide(color: Colors.white.withOpacity(0.10))),
+              side: WidgetStatePropertyAll(BorderSide(color: Colors.white.withValues(alpha: 0.10))),
             ),
           ),
           const SizedBox(height: 10),
@@ -1330,13 +1330,13 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
       style: const TextStyle(color: Colors.white, fontSize: 13),
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: TextStyle(color: Colors.white.withOpacity(0.5), fontSize: 12),
+        hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.5), fontSize: 12),
         isDense: true,
         filled: true,
-        fillColor: Colors.white.withOpacity(0.04),
+        fillColor: Colors.white.withValues(alpha: 0.04),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Colors.white.withOpacity(0.10)),
+          borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.10)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -1350,9 +1350,9 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.06),
+        color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: Colors.white.withOpacity(0.08)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
       ),
       child: Text(
         text,
@@ -1361,7 +1361,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
         style: TextStyle(
           fontSize: 11,
           fontWeight: FontWeight.w600,
-          color: Colors.white.withOpacity(0.75),
+          color: Colors.white.withValues(alpha: 0.75),
         ),
       ),
     );

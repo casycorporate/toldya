@@ -1,12 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:toldya/helper/theme.dart';
 import 'package:toldya/widgets/newWidget/customCheckBox.dart';
 import 'package:toldya/widgets/newWidget/customUrlText.dart';
 
 class SettingRowWidget extends StatelessWidget {
   const SettingRowWidget(
     this.title, {
-    Key? key,
+    super.key,
     this.navigateTo,
     this.subtitle,
     this.textColor,
@@ -15,7 +14,7 @@ class SettingRowWidget extends StatelessWidget {
     this.showDivider = true,
     this.visibleSwitch ,
     this.showCheckBox ,
-  }) : super(key: key);
+  });
   final bool? visibleSwitch;
   final bool showDivider;
   final bool? showCheckBox;
@@ -44,9 +43,7 @@ class SettingRowWidget extends StatelessWidget {
                   if (navigateTo == null) return;
                   Navigator.pushNamed(context, '/$navigateTo');
                 },
-          title: title == null
-              ? null
-              : UrlText(
+          title: UrlText(
                   text: title ?? '',
                   style: TextStyle(
                       fontSize: 16,
@@ -54,7 +51,7 @@ class SettingRowWidget extends StatelessWidget {
                         Theme.of(context)
                             .colorScheme
                             .onSurface
-                            .withOpacity(isInteractive ? 1 : 0.55)),
+                            .withValues(alpha: isInteractive ? 1 : 0.55)),
                 ),
           subtitle: subtitle == null
               ? null
@@ -64,7 +61,7 @@ class SettingRowWidget extends StatelessWidget {
                       color: Theme.of(context)
                           .colorScheme
                           .onSurface
-                          .withOpacity(isInteractive ? 0.7 : 0.45),
+                          .withValues(alpha: isInteractive ? 0.7 : 0.45),
                       fontWeight: FontWeight.w400),
                 ),
           trailing: CustomCheckBox(

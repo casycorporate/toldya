@@ -15,11 +15,12 @@ import 'package:toldya/widgets/newWidget/emptyList.dart';
 import 'package:provider/provider.dart';
 
 class NotificationPage extends StatefulWidget {
-  NotificationPage({Key? key, this.scaffoldKey}) : super(key: key);
+  const NotificationPage({super.key, this.scaffoldKey});
 
   /// scaffoldKey used to open sidebaar drawer
   final GlobalKey<ScaffoldState>? scaffoldKey;
 
+  @override
   _NotificationPageState createState() => _NotificationPageState();
 }
 
@@ -78,7 +79,7 @@ class _NotificationPageState extends State<NotificationPage> {
 }
 
 class NotificationPageBody extends StatelessWidget {
-  const NotificationPageBody({Key? key}) : super(key: key);
+  const NotificationPageBody({super.key});
 
   Widget _notificationRow(BuildContext context, NotificationModel model) {
     var state = Provider.of<NotificationState>(context);
@@ -186,11 +187,11 @@ class NotificationTile extends StatelessWidget {
   final String? notificationType;
 
   const NotificationTile({
-    Key? key,
+    super.key,
     required this.model,
     required this.postId,
     this.notificationType,
-  }) : super(key: key);
+  });
 
   static const double _avatarSize = 32.0;
   static const double _overlap = 10.0; // ~30% overlap
@@ -242,7 +243,7 @@ class NotificationTile extends StatelessWidget {
               top: (_avatarSize - 22) / 2,
               child: Container(
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.06),
+                  color: Colors.white.withValues(alpha: 0.06),
                   shape: BoxShape.circle,
                 ),
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
@@ -270,7 +271,7 @@ class NotificationTile extends StatelessWidget {
                 color: Theme.of(context).scaffoldBackgroundColor,
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: Colors.white.withOpacity(0.08),
+                  color: Colors.white.withValues(alpha: 0.08),
                   width: 0.5,
                 ),
               ),
@@ -364,15 +365,15 @@ class NotificationTile extends StatelessWidget {
         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
-          color: Theme.of(context).cardColor.withOpacity(0.9),
+          color: Theme.of(context).cardColor.withValues(alpha: 0.9),
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
-            color: Colors.white.withOpacity(0.06),
+            color: Colors.white.withValues(alpha: 0.06),
             width: 1,
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.35),
+              color: Colors.black.withValues(alpha: 0.35),
               offset: const Offset(0, 10),
               blurRadius: 24,
               spreadRadius: -8,

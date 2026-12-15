@@ -2,9 +2,7 @@ import 'dart:io';
 
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:toldya/helper/constant.dart';
 import 'package:toldya/widgets/toldya_logo.dart';
-import 'package:toldya/helper/theme.dart';
 import 'package:toldya/widgets/customWidgets.dart';
 
 class CustomLoader {
@@ -28,7 +26,7 @@ class CustomLoader {
   _buildLoader() {
     _overlayEntry = OverlayEntry(
       builder: (context) {
-        return Container(
+        return SizedBox(
             height: fullHeight(context),
             width: fullWidth(context),
             child: buildLoader(context));
@@ -55,8 +53,8 @@ class CustomLoader {
     final theme = Theme.of(context);
     final bg = backgroundColor ??
         (theme.brightness == Brightness.dark
-            ? Colors.black.withOpacity(0.75)
-            : const Color(0xffa8a8a8).withOpacity(0.5));
+            ? Colors.black.withValues(alpha: 0.75)
+            : const Color(0xffa8a8a8).withValues(alpha: 0.5));
     var height = 150.0;
     return CustomScreenLoader(
       height: height,
@@ -71,11 +69,11 @@ class CustomScreenLoader extends StatelessWidget {
   final double height;
   final double width;
   const CustomScreenLoader({
-    Key? key,
+    super.key,
     this.backgroundColor = const Color(0xfff8f8f8),
     this.height = 30,
     this.width = 30,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -100,7 +98,7 @@ class CustomScreenLoader extends StatelessWidget {
                     strokeWidth: 2,
                     color: indicatorColor,
                     backgroundColor: isDark
-                        ? theme.colorScheme.onSurface.withOpacity(0.12)
+                        ? theme.colorScheme.onSurface.withValues(alpha: 0.12)
                         : null,
                   ),
             ToldyaLogo(

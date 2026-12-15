@@ -1,25 +1,18 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/theme.dart';
 import 'package:toldya/helper/constant.dart';
-import 'package:toldya/helper/enum.dart';
-import 'package:toldya/helper/theme.dart';
-import 'package:toldya/helper/utility.dart';
 import 'package:toldya/helper/topicMap.dart';
-import 'package:toldya/model/feedModel.dart';
 import 'package:toldya/state/appState.dart';
 import 'package:toldya/state/authState.dart';
 import 'package:toldya/state/feedState.dart';
 import 'package:toldya/state/notificationState.dart';
 import 'package:toldya/state/searchState.dart';
 import 'package:toldya/widgets/customWidgets.dart';
-import 'package:toldya/widgets/newWidget/customLoader.dart';
 import 'package:toldya/widgets/newWidget/custom_shimmer.dart';
-import 'package:toldya/widgets/newWidget/emptyList.dart';
 import 'package:toldya/widgets/newWidget/empty_state_screen.dart';
 import 'package:toldya/widgets/toldya/prediction_card_mockup.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -29,8 +22,7 @@ class FeedPage extends StatefulWidget {
   final GlobalKey<ScaffoldState>? scaffoldKey;
   final GlobalKey<RefreshIndicatorState>? refreshIndicatorKey;
 
-  const FeedPage({Key? key, this.scaffoldKey, this.refreshIndicatorKey})
-      : super(key: key);
+  const FeedPage({super.key, this.scaffoldKey, this.refreshIndicatorKey});
 
   @override
   State<StatefulWidget> createState() => _FeedPage();
@@ -161,14 +153,14 @@ class _FeedPage extends State<FeedPage> {
         );
       }
       // Feature flag: kategori tabları şimdilik kapalı (sadece akış).
-      final List<String> _tabValues = [topic.gundem];
+      final List<String> tabValues = [topic.gundem];
       final l10n = AppLocalizations.of(context)!;
-      final _tabLabels = _tabValues.map((String val) {
+      final tabLabels = tabValues.map((String val) {
         if (val == topic.gundem) return l10n.categoryFlow;
         return val;
       }).toList();
       final feedStateForScroll = Provider.of<FeedState>(context, listen: false);
-      for (var i = 0; i < _tabValues.length && i < _scrollControllers.length; i++) {
+      for (var i = 0; i < tabValues.length && i < _scrollControllers.length; i++) {
         if (!_scrollListenerAttached[i]) {
           _scrollListenerAttached[i] = true;
           final c = _scrollControllers[i];
@@ -187,7 +179,7 @@ class _FeedPage extends State<FeedPage> {
         }
       }
       return DefaultTabController(
-      length: _tabValues.length,
+      length: tabValues.length,
       child: Scaffold(
         backgroundColor: Theme.of(context).brightness == Brightness.dark
             ? MockupDesign.background
@@ -226,7 +218,7 @@ class _FeedPage extends State<FeedPage> {
                   height: 38,
                   margin: EdgeInsets.only(right: 8),
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.08),
+                    color: Colors.white.withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: TextField(
@@ -240,7 +232,7 @@ class _FeedPage extends State<FeedPage> {
                       prefixIcon: Icon(
                         Icons.search_rounded,
                         size: 22,
-                        color: Colors.white.withOpacity(0.6),
+                        color: Colors.white.withValues(alpha: 0.6),
                       ),
                       contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                       isDense: true,
@@ -363,14 +355,14 @@ class _FeedPage extends State<FeedPage> {
                     ),
                     isScrollable: true,
                     labelPadding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 12),
-                    tabs: _tabLabels.map((String label) => Tab(text: label)).toList(),
+                    tabs: tabLabels.map((String label) => Tab(text: label)).toList(),
                   ),
                 ),
               ),
             ];
           },
           body: TabBarView(
-          children: _tabValues.asMap().entries.map((entry) {
+          children: tabValues.asMap().entries.map((entry) {
             final tabIndex = entry.key;
             final name = entry.value;
             return Consumer<FeedState>(builder: (context, state, child) {
@@ -496,7 +488,7 @@ class _FeedPage extends State<FeedPage> {
                                     Text(
                                       l10n.loading,
                                       style: TextStyle(
-                                        color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
+                                        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
                                         fontSize: 14,
                                       ),
                                     ),
@@ -510,7 +502,7 @@ class _FeedPage extends State<FeedPage> {
                                       child: Text(
                                         l10n.endOfResults,
                                         style: TextStyle(
-                                          color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5),
+                                          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
                                           fontSize: 13,
                                         ),
                                       ),
@@ -556,7 +548,7 @@ class _SliverTabBarDelegate extends SliverPersistentHeaderDelegate {
       decoration: BoxDecoration(
         border: Border(
           bottom: BorderSide(
-            color: Theme.of(context).dividerColor.withOpacity(0.3),
+            color: Theme.of(context).dividerColor.withValues(alpha: 0.3),
             width: 1,
           ),
         ),

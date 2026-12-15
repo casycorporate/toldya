@@ -6,7 +6,7 @@ import 'package:toldya/helper/theme.dart';
 /// Pre-sezon / bekleme odası: Lig ataması yapılmadan önce gösterilen boş durum.
 /// Ortada kilit/ödül ikonu, başlık ve alt başlık; hafif animasyon.
 class LeaguePreSeasonEmptyState extends StatelessWidget {
-  const LeaguePreSeasonEmptyState({Key? key}) : super(key: key);
+  const LeaguePreSeasonEmptyState({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +22,7 @@ class LeaguePreSeasonEmptyState extends StatelessWidget {
               Icon(
                 Icons.emoji_events_outlined,
                 size: 80,
-                color: MockupDesign.textSecondary.withOpacity(0.4),
+                color: MockupDesign.textSecondary.withValues(alpha: 0.4),
               )
                   .animate(onPlay: (c) => c.repeat(reverse: true))
                   .fadeIn(duration: 400.ms)

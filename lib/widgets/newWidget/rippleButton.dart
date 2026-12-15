@@ -1,13 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:toldya/helper/theme.dart';
 
 class RippleButton extends StatelessWidget {
   final Widget? child;
   final VoidCallback? onPressed;
   final BorderRadius borderRadius;
   final Color? splashColor;
-  RippleButton({Key? key, this.child, this.onPressed, this.borderRadius = const BorderRadius.all(Radius.circular(0)), this.splashColor})
-      : super(key: key);
+  const RippleButton({super.key, this.child, this.onPressed, this.borderRadius = const BorderRadius.all(Radius.circular(0)), this.splashColor});
 
   @override
   Widget build(BuildContext context) {

@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
-import 'package:toldya/helper/theme.dart';
 import 'package:toldya/model/user.dart';
 import 'package:toldya/page/settings/widgets/headerWidget.dart';
 import 'package:toldya/page/settings/widgets/settingsAppbar.dart';
@@ -9,7 +8,7 @@ import 'package:toldya/state/authState.dart';
 import 'package:provider/provider.dart';
 
 class DirectMessagesPage extends StatelessWidget {
-  const DirectMessagesPage({Key? key}) : super(key: key);
+  const DirectMessagesPage({super.key});
 
   @override
   Widget build(BuildContext context) {

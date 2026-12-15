@@ -3,8 +3,7 @@ import 'package:material_ui/material_ui.dart';
 class CustomCheckBox extends StatefulWidget {
   final bool? isChecked;
   final bool? visibleSwitch;
-  CustomCheckBox({Key? key, this.isChecked, this.visibleSwitch})
-      : super(key: key);
+  const CustomCheckBox({super.key, this.isChecked, this.visibleSwitch});
 
   @override
   _CustomCheckBoxState createState() => _CustomCheckBoxState();

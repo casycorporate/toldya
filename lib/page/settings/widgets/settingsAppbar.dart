@@ -1,9 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:toldya/helper/theme.dart';
-import 'package:toldya/widgets/customWidgets.dart';
 
 class SettingsAppBar extends StatelessWidget implements PreferredSizeWidget {
-  SettingsAppBar({Key? key, this.title = '', this.subtitle = ''}) : super(key: key);
+  SettingsAppBar({super.key, this.title = '', this.subtitle = ''});
   final String title, subtitle;
   final Size appBarHeight = Size.fromHeight(60.0);
   @override

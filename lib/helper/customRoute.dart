@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:toldya/helper/routes.dart';
 
 class CustomRoute<T> extends MaterialPageRoute<T> {
-  CustomRoute({required WidgetBuilder builder, RouteSettings? settings})
-      : super(builder: builder, settings: settings ?? const RouteSettings());
+  CustomRoute({required super.builder, RouteSettings? settings})
+      : super(settings: settings ?? const RouteSettings());
 
   @override
   Widget buildTransitions(BuildContext context, Animation<double> animation,
@@ -20,8 +20,8 @@ class CustomRoute<T> extends MaterialPageRoute<T> {
 }
 
 class SlideLeftRoute<T> extends MaterialPageRoute<T> {
-  SlideLeftRoute({required WidgetBuilder builder, RouteSettings? settings})
-      : super(builder: builder, settings: settings ?? const RouteSettings());
+  SlideLeftRoute({required super.builder, RouteSettings? settings})
+      : super(settings: settings ?? const RouteSettings());
   @override
   Widget buildTransitions(BuildContext context, Animation<double> animation,
       Animation<double> secondaryAnimation, Widget child) {
@@ -30,7 +30,7 @@ class SlideLeftRoute<T> extends MaterialPageRoute<T> {
       return child;
     }
     return SlideTransition(
-      position: new Tween<Offset>(
+      position: Tween<Offset>(
         begin: const Offset(1.0, 0.0),
         end: Offset.zero,
       ).animate(

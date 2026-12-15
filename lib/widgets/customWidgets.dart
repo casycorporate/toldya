@@ -1,11 +1,6 @@
-import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:firebase_database/firebase_database.dart';
-import 'package:firebase_storage/firebase_storage.dart';
-import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/widgets.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
 import 'package:toldya/helper/theme.dart';
@@ -47,16 +42,14 @@ Widget heading(String heading,
 
 Widget userImage(String path, {double height = 100}) {
   return Container(
-    child: Container(
-      width: height,
-      height: height,
-      alignment: FractionalOffset.topCenter,
-      decoration: BoxDecoration(
-        boxShadow: shadow,
-        border: Border.all(color: Colors.white, width: 1),
-        borderRadius: BorderRadius.circular(height / 2),
-        image: DecorationImage(image: NetworkImage(path)),
-      ),
+    width: height,
+    height: height,
+    alignment: FractionalOffset.topCenter,
+    decoration: BoxDecoration(
+      boxShadow: shadow,
+      border: Border.all(color: Colors.white, width: 1),
+      borderRadius: BorderRadius.circular(height / 2),
+      image: DecorationImage(image: NetworkImage(path)),
     ),
   );
 }
@@ -302,9 +295,7 @@ Widget customNetworkImage(String path, {BoxFit fit = BoxFit.contain}) {
 }
 
 dynamic customAdvanceNetworkImage(String path) {
-  if (path == null) {
-    path = dummyProfilePic;
-  }
+  path ??= dummyProfilePic;
   path = path ?? dummyProfilePic;
   if (path.startsWith('assets/')) {
     return AssetImage(path);
@@ -339,17 +330,17 @@ Widget customAlert(BuildContext context,
     title: Text(AppLocalizations.of(context)!.alert,
         style: TextStyle(
             fontSize: getDimention(context, 25),
-            color: onSurface.withOpacity(0.8))),
+            color: onSurface.withValues(alpha: 0.8))),
     content: customText(title,
         context: context,
-        style: TextStyle(color: onSurface.withOpacity(0.7))),
+        style: TextStyle(color: onSurface.withValues(alpha: 0.7))),
     actions: <Widget>[
       TextButton(
         onPressed: () {
           if (Navigator.canPop(context)) Navigator.pop(context);
         },
         child: Text(cancelText ?? l10n.cancel,
-            style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7))),
+            style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7))),
       ),
       TextButton(
         onPressed: () {
@@ -362,9 +353,9 @@ Widget customAlert(BuildContext context,
   );
 }
 
-void customSnackBar(GlobalKey<ScaffoldState> _scaffoldKey, String msg,
+void customSnackBar(GlobalKey<ScaffoldState> scaffoldKey, String msg,
     {double height = 30, Color backgroundColor = Colors.black}) {
-  final ctx = _scaffoldKey.currentContext;
+  final ctx = scaffoldKey.currentContext;
   if (ctx == null) return;
   ScaffoldMessenger.of(ctx).hideCurrentSnackBar();
   final snackBar = SnackBar(
@@ -452,7 +443,7 @@ Widget customSwitcherWidget(
   return AnimatedSwitcher(
     duration: duraton,
     transitionBuilder: (Widget child, Animation<double> animation) {
-      return ScaleTransition(child: child, scale: animation);
+      return ScaleTransition(scale: animation, child: child);
     },
     child: child,
   );
@@ -484,11 +475,11 @@ Widget customExtendedText(String text, bool isExpanded,
               textAlign: TextAlign.start),
         ),
       ),
-      text != null && text.length > wordLimit
+      text.length > wordLimit
           ? Container(
               alignment: alignment,
               child: InkWell(
-                onTap: onPressed != null ? () => onPressed!() : null,
+                onTap: () => onPressed(),
                 child: Padding(
                   padding: padding,
                   child: Text(
@@ -532,7 +523,7 @@ Widget customListTile(BuildContext context,
           SizedBox(
             width: 10,
           ),
-          Container(
+          SizedBox(
             width: 40,
             height: 40,
             child: leading ?? SizedBox.shrink(),
@@ -540,7 +531,7 @@ Widget customListTile(BuildContext context,
           SizedBox(
             width: 20,
           ),
-          Container(
+          SizedBox(
             width: fullWidth(context) - 80,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

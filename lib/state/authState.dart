@@ -7,7 +7,6 @@ import 'package:crypto/crypto.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:firebase_storage/firebase_storage.dart';
-import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
@@ -103,7 +102,7 @@ class AuthState extends AppState {
   }
 
   UserModel? get profileUserModel {
-    if (_profileUserModelList != null && _profileUserModelList!.length > 0) {
+    if (_profileUserModelList != null && _profileUserModelList!.isNotEmpty) {
       return _profileUserModelList!.last;
     } else {
       return null;
@@ -328,7 +327,7 @@ class AuthState extends AppState {
       user = null;
       authStatus = AuthStatus.NOT_LOGGED_IN;
       cprint(error, errorIn: 'handleGoogleSignIn');
-      throw error;
+      rethrow;
     } on Exception catch (error) {
       user = null;
       authStatus = AuthStatus.NOT_LOGGED_IN;
@@ -347,7 +346,7 @@ class AuthState extends AppState {
   bool _rtdbProfileDataLooksRegistered(dynamic raw) {
     if (raw == null) return false;
     if (raw is! Map) return false;
-    final m = Map<String, dynamic>.from(raw as Map);
+    final m = Map<String, dynamic>.from(raw);
     bool ne(String key) {
       final v = m[key];
       if (v == null) return false;
@@ -650,7 +649,7 @@ class AuthState extends AppState {
           .httpsCallable("claimDailyBonus")
           .call<Map<dynamic, dynamic>>({});
       final data = result.data;
-      if (data == null || data["ok"] != true) return null;
+      if (data["ok"] != true) return null;
       if (_userModel != null) {
         _userModel!.pegCount =
             data["newBalance"] as int? ?? _userModel!.pegCount;
@@ -913,7 +912,7 @@ class AuthState extends AppState {
           userModel.profilePic = await _uploadFileToStorage(image,
               'user/profile/${userModel.userName}/${Path.basename(image.path)}');
           // print(fileURL);
-          var name = userModel?.displayName ?? user?.displayName ?? '';
+          var name = userModel.displayName ?? user?.displayName ?? '';
           _firebaseAuth.currentUser?.updateProfile(
               displayName: name, photoURL: userModel.profilePic);
         }
@@ -925,11 +924,7 @@ class AuthState extends AppState {
               'user/profile/${userModel.userName}/${Path.basename(bannerImage.path)}');
         }
 
-        if (userModel != null) {
-          createUser(userModel);
-        } else if (_userModel != null) {
-          createUser(_userModel!);
-        }
+        createUser(userModel);
       }
 
       logEvent('update_user');
@@ -955,7 +950,7 @@ class AuthState extends AppState {
           /// get image storage path from server
           userModel.profilePic = image;
           // print(fileURL);
-          var name = userModel?.displayName ?? user?.displayName ?? '';
+          var name = userModel.displayName ?? user?.displayName ?? '';
           _firebaseAuth.currentUser?.updateProfile(
               displayName: name, photoURL: userModel.profilePic);
         }
@@ -966,11 +961,7 @@ class AuthState extends AppState {
           userModel.bannerImage = bannerImage;
         }
 
-        if (userModel != null) {
-          createUser(userModel);
-        } else if (_userModel != null) {
-          createUser(_userModel!);
-        }
+        createUser(userModel);
       }
 
       logEvent('update_user');
@@ -1090,9 +1081,7 @@ class AuthState extends AppState {
   getProfileUser({String? userProfileId}) {
     _profileError = null;
     loading = true;
-    if (_profileUserModelList == null) {
-      _profileUserModelList = [];
-    }
+    _profileUserModelList ??= [];
 
     userProfileId = userProfileId ?? user?.uid ?? '';
     _pendingProfileRequestId = userProfileId;
@@ -1146,7 +1135,7 @@ class AuthState extends AppState {
   void updateFCMToken() {
     // Token persistence is owned by NotificationService (single responsibility).
     // Keep this method for backward compatibility with existing call sites.
-    if (user?.uid == null || user!.uid!.isEmpty) return;
+    if (user?.uid == null || user!.uid.isEmpty) return;
     // If profile already has a token, don't spam getToken() / logs at startup.
     if ((_userModel?.fcmToken ?? '').isNotEmpty) return;
     // Fire-and-forget: NotificationService will skip redundant writes.
@@ -1165,7 +1154,7 @@ class AuthState extends AppState {
     }
     try {
       if (currentUser.blackList != null &&
-          currentUser.blackList!.length > 0 &&
+          currentUser.blackList!.isNotEmpty &&
           currentUser.blackList!.any((id) => id == userId)) {
         /// If logged-in user `alredy follow `profile user then
         /// 1.Remove logged-in user from profile user's `follower` list

@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
-import 'package:toldya/helper/theme.dart';
 import 'package:toldya/model/user.dart';
 import 'package:toldya/state/chats/chatState.dart';
 import 'package:toldya/state/searchState.dart';
@@ -11,7 +10,7 @@ import 'package:toldya/widgets/newWidget/title_text.dart';
 import 'package:provider/provider.dart';
 
 class NewMessagePage extends StatefulWidget {
-  const NewMessagePage({Key? key, this.scaffoldKey}) : super(key: key);
+  const NewMessagePage({super.key, this.scaffoldKey});
   final GlobalKey<ScaffoldState>? scaffoldKey;
 
   @override
@@ -97,13 +96,13 @@ class _NewMessagePageState extends State<NewMessagePage> {
                     hintText: AppLocalizations.of(context)!.searchPeopleOrGroupsHint,
                     hintStyle: TextStyle(
                       fontSize: 18,
-                      color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6),
+                      color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
                     ),
                     prefixIcon: customIcon(
                       context,
                       icon: AppIcon.search,
                       istwitterIcon: true,
-                      iconColor: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
+                      iconColor: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
                       size: 25,
                       paddingIcon: 5,
                     ),

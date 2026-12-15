@@ -8,12 +8,12 @@ enum HapticStrength { none, light, medium }
 /// When [enabled] is false, no scale animation. Add haptics inside the child's onTap.
 class AnimatedBounceButton extends StatefulWidget {
   const AnimatedBounceButton({
-    Key? key,
+    super.key,
     required this.child,
     this.enabled = true,
     this.duration = const Duration(milliseconds: 100),
     this.pressScale = 0.96,
-  }) : super(key: key);
+  });
 
   final Widget child;
   final bool enabled;

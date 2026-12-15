@@ -339,7 +339,7 @@ class _SwitchRow extends StatelessWidget {
             value: value,
             onChanged: onChanged,
             activeThumbColor: AppNeon.green,
-            activeTrackColor: AppNeon.green.withOpacity(0.25),
+            activeTrackColor: AppNeon.green.withValues(alpha: 0.25),
           ),
         ],
       ),

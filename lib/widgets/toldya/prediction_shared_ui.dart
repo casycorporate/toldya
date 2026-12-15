@@ -11,12 +11,12 @@ class YesNoProgressWithTooltip extends StatelessWidget {
   final Color noColor;
 
   const YesNoProgressWithTooltip({
-    Key? key,
+    super.key,
     required this.yesPercent,
     required this.totalStaked,
     required this.yesColor,
     required this.noColor,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +55,7 @@ class YesNoProgressWithTooltip extends StatelessWidget {
             borderRadius: BorderRadius.circular(barHeight / 2),
             boxShadow: [
               BoxShadow(
-                color: yesColor.withOpacity(0.3),
+                color: yesColor.withValues(alpha: 0.3),
                 blurRadius: 8,
                 spreadRadius: 0,
                 offset: Offset(0, 0),
@@ -64,7 +64,7 @@ class YesNoProgressWithTooltip extends StatelessWidget {
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(barHeight / 2),
-            child: Container(
+            child: SizedBox(
               height: barHeight,
               child: Row(
                 children: [
@@ -100,12 +100,11 @@ class _TooltipInfo extends StatelessWidget {
   final Color noColor;
 
   const _TooltipInfo({
-    Key? key,
     required this.yesPercent,
     required this.totalStaked,
     required this.yesColor,
     required this.noColor,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -129,7 +128,7 @@ class _TooltipInfo extends StatelessWidget {
           decoration: BoxDecoration(
             color: MockupDesign.background,
             borderRadius: BorderRadius.circular(radiusSmall),
-            border: Border.all(color: Colors.white.withOpacity(0.06), width: 1),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.06), width: 1),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -213,7 +212,7 @@ class _TooltipArrowPainter extends CustomPainter {
     canvas.drawPath(
       path,
       Paint()
-        ..color = Colors.white.withOpacity(0.08)
+        ..color = Colors.white.withValues(alpha: 0.08)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1,
     );
@@ -251,7 +250,7 @@ class _DonutChartPainter extends CustomPainter {
     canvas.drawArc(Rect.fromCircle(center: center, radius: radius), -pi / 2, sweepYes, false, paintYes);
     canvas.drawArc(Rect.fromCircle(center: center, radius: radius), -pi / 2 + sweepYes, sweepNo, false, paintNo);
     final outlinePaint = Paint()
-      ..color = Colors.white.withOpacity(0.12)
+      ..color = Colors.white.withValues(alpha: 0.12)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1;
     canvas.drawCircle(center, radius, outlinePaint);
@@ -268,10 +267,10 @@ class CountdownWithCircle extends StatelessWidget {
   final double progress;
 
   const CountdownWithCircle({
-    Key? key,
+    super.key,
     required this.countdownText,
     required this.progress,
-  }) : super(key: key);
+  });
 
   static const Color _countdownRed = Color(0xFFE53935);
   static const Color _countdownGlow = Color(0xFFFF1744);
@@ -303,12 +302,12 @@ class CountdownWithCircle extends StatelessWidget {
             letterSpacing: 0.8,
             shadows: [
               Shadow(
-                color: _countdownGlow.withOpacity(0.8),
+                color: _countdownGlow.withValues(alpha: 0.8),
                 blurRadius: 8,
                 offset: Offset(0, 0),
               ),
               Shadow(
-                color: _countdownGlow.withOpacity(0.4),
+                color: _countdownGlow.withValues(alpha: 0.4),
                 blurRadius: 14,
                 offset: Offset(0, 0),
               ),
@@ -343,7 +342,7 @@ class _CountdownRingPainter extends CustomPainter {
     final startAngle = -pi / 2 + gapAtTop / 2;
 
     final paintOuter = Paint()
-      ..color = color.withOpacity(0.35)
+      ..color = color.withValues(alpha: 0.35)
       ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth
       ..strokeCap = StrokeCap.round;
@@ -372,7 +371,7 @@ class _CountdownRingPainter extends CustomPainter {
     final innerRadius = outerRadius - 8;
     final innerSweep = sweepAngle * 0.7;
     final paintInner = Paint()
-      ..color = color.withOpacity(0.85)
+      ..color = color.withValues(alpha: 0.85)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2.0
       ..strokeCap = StrokeCap.round;

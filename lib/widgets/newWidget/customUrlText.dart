@@ -7,7 +7,7 @@ class UrlText extends StatelessWidget {
   final TextStyle? urlStyle;
   final Function(String)? onHashTagPressed;
 
-  UrlText({this.text, this.style, this.urlStyle, this.onHashTagPressed});
+  const UrlText({super.key, this.text, this.style, this.urlStyle, this.onHashTagPressed});
 
   List<InlineSpan> getTextSpans(BuildContext context) {
     List<InlineSpan> widgets = <InlineSpan>[];
@@ -15,10 +15,10 @@ class UrlText extends StatelessWidget {
     RegExp reg = RegExp(
         r"([#])\w+| [@]\w+|(https?|ftp|file|#)://[-A-Za-z0-9+&@#/%?=~_|!:,.;]+[-A-Za-z0-9+&@#/%=~_|]*");
     final textStr = text ?? '';
-    Iterable<Match> _matches = reg.allMatches(textStr);
+    Iterable<Match> matches = reg.allMatches(textStr);
     List<_ResultMatch> resultMatches = <_ResultMatch>[];
     int start = 0;
-    for (Match match in _matches) {
+    for (Match match in matches) {
       final g = match.group(0);
       if (g != null && g.isNotEmpty) {
         if (start != match.start) {
@@ -67,15 +67,13 @@ class UrlText extends StatelessWidget {
 
 class _LinkTextSpan extends TextSpan {
   final Function(String)? onHashTagPressed;
-  _LinkTextSpan({TextStyle? style, String? text, this.onHashTagPressed})
+  _LinkTextSpan({super.style, super.text, this.onHashTagPressed})
       : super(
-            style: style,
-            text: text,
             recognizer: TapGestureRecognizer()
               ..onTap = () {
                 final t = text ?? '';
                 if(onHashTagPressed != null && (t.isNotEmpty && (t.substring(0,1).contains("#") || t.substring(0,1).contains("@")))){
-                  onHashTagPressed!(t);
+                  onHashTagPressed(t);
                 }
                 else{
                   launchURL(t);

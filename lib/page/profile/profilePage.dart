@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
@@ -12,12 +11,9 @@ import 'package:toldya/state/appState.dart';
 import 'package:toldya/state/authState.dart';
 import 'package:toldya/state/feedState.dart';
 import 'package:toldya/widgets/customWidgets.dart';
-import 'package:toldya/widgets/newWidget/customLoader.dart';
 import 'package:toldya/widgets/newWidget/custom_shimmer.dart';
 import 'package:toldya/widgets/newWidget/customUrlText.dart';
-import 'package:toldya/widgets/newWidget/emptyList.dart';
 import 'package:toldya/widgets/newWidget/empty_state_screen.dart';
-import 'package:toldya/widgets/newWidget/rippleButton.dart';
 import 'package:toldya/widgets/toldya/widgets/toldya_bottom_sheet.dart';
 import 'package:toldya/helper/toldya_stake_flow.dart';
 import 'package:toldya/widgets/rank/rankBadgeWidget.dart';
@@ -56,8 +52,7 @@ List<FeedModel> _createdToldyasByStatus({
 }
 
 class ProfilePage extends StatefulWidget {
-  ProfilePage({Key? key, this.profileId, this.isTabContent = false, this.parentScaffoldKey})
-      : super(key: key);
+  const ProfilePage({super.key, this.profileId, this.isTabContent = false, this.parentScaffoldKey});
 
   final String? profileId;
   /// True when shown as HomePage bottom bar tab (index 3). Back must not pop; use drawer or no-op.
@@ -65,6 +60,7 @@ class ProfilePage extends StatefulWidget {
   /// When [isTabContent] is true, leading can open this scaffold's drawer (e.g. HomePage).
   final GlobalKey<ScaffoldState>? parentScaffoldKey;
 
+  @override
   _ProfilePageState createState() => _ProfilePageState();
 }
 
@@ -470,7 +466,7 @@ class _ProfilePageState extends State<ProfilePage>
               if (isMyProfile || isBlackList)
                 Center(
                   child: Material(
-                    color: Colors.white.withOpacity(0.06),
+                    color: Colors.white.withValues(alpha: 0.06),
                     borderRadius: BorderRadius.circular(20),
                     child: InkWell(
                       onTap: isBlackList ? null : onEditProfile,
@@ -529,7 +525,7 @@ class _ProfilePageState extends State<ProfilePage>
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
-                color: theme.colorScheme.onSurface.withOpacity(0.8),
+                color: theme.colorScheme.onSurface.withValues(alpha: 0.8),
               ),
             ),
             SizedBox(height: 4),
@@ -567,7 +563,7 @@ class _ProfilePageState extends State<ProfilePage>
               Text(
                 AppLocalizations.of(context)!.levelLabel(user.getLevel().trim()),
                 style: TextStyle(
-                  color: theme.colorScheme.onSurface.withOpacity(0.8),
+                  color: theme.colorScheme.onSurface.withValues(alpha: 0.8),
                   fontWeight: FontWeight.w600,
                   fontSize: 14,
                 ),
@@ -611,9 +607,9 @@ class _ProfilePageState extends State<ProfilePage>
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.04),
+        color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: Colors.white.withOpacity(0.08), width: 1),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.08), width: 1),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -628,7 +624,7 @@ class _ProfilePageState extends State<ProfilePage>
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w500,
-                  color: theme.colorScheme.onSurface.withOpacity(0.8),
+                  color: theme.colorScheme.onSurface.withValues(alpha: 0.8),
                 ),
               ),
             ],
@@ -660,7 +656,7 @@ class _ProfilePageState extends State<ProfilePage>
         margin: EdgeInsets.symmetric(horizontal: 16),
         padding: EdgeInsets.symmetric(horizontal: 18, vertical: 12),
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.05),
+          color: Colors.white.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(20),
         ),
         child: Column(
@@ -1014,11 +1010,10 @@ class _ProfilePredictionCard extends StatelessWidget {
   final Widget trailing;
 
   const _ProfilePredictionCard({
-    Key? key,
     required this.model,
     required this.scaffoldKey,
     required this.trailing,
-  }) : super(key: key);
+  });
 
   void _onCardTap(BuildContext context) {
     if (!kEnablePostDetail) {
@@ -1090,7 +1085,7 @@ class _ProfilePredictionCard extends StatelessWidget {
                             Container(
                               padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                               decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.08),
+                                color: Colors.white.withValues(alpha: 0.08),
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: Text(
@@ -1124,10 +1119,10 @@ class _ProfilePredictionCard extends StatelessWidget {
 
 class UserNameRowWidget extends StatelessWidget {
   const UserNameRowWidget({
-    Key? key,
+    super.key,
     required this.user,
     required this.isMyProfile,
-  }) : super(key: key);
+  });
 
   final bool isMyProfile;
   final UserModel user;
@@ -1157,8 +1152,8 @@ class UserNameRowWidget extends StatelessWidget {
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
           ),
           customText(
-            '$text',
-            style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withOpacity(0.8), fontSize: 17),
+            text,
+            style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.8), fontSize: 17),
           ),
         ],
       ),
@@ -1176,10 +1171,10 @@ class UserNameRowWidget extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.04),
+        color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: Colors.white.withOpacity(0.08),
+          color: Colors.white.withValues(alpha: 0.08),
           width: 1,
         ),
       ),
@@ -1196,7 +1191,7 @@ class UserNameRowWidget extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w500,
-                  color: theme.colorScheme.onSurface.withOpacity(0.8),
+                  color: theme.colorScheme.onSurface.withValues(alpha: 0.8),
                 ),
               ),
             ],
@@ -1273,9 +1268,9 @@ class UserNameRowWidget extends StatelessWidget {
             child: Container(
               padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               decoration: BoxDecoration(
-                color: Theme.of(context).primaryColor.withOpacity(0.1),
+                color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Theme.of(context).primaryColor.withOpacity(0.3)),
+                border: Border.all(color: Theme.of(context).primaryColor.withValues(alpha: 0.3)),
               ),
               child: Row(
                 children: [
@@ -1294,7 +1289,7 @@ class UserNameRowWidget extends StatelessWidget {
                     AppLocalizations.of(context)!.tokenLabel,
                     style: TextStyle(
                       fontSize: 14,
-                      color: Theme.of(context).colorScheme.onSurface.withOpacity(0.8),
+                      color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.8),
                     ),
                   ),
                 ],
@@ -1312,7 +1307,7 @@ class UserNameRowWidget extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: Theme.of(context).colorScheme.onSurface.withOpacity(0.8),
+                      color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.8),
                     ),
                   ),
                   SizedBox(height: 4),
@@ -1356,7 +1351,7 @@ class UserNameRowWidget extends StatelessWidget {
                 customText(
                   AppLocalizations.of(context)!.levelLabel(user.getLevel().trim()),
                   style: TextStyle(
-                    color: Theme.of(context).colorScheme.onSurface.withOpacity(0.8),
+                    color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.8),
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -1415,7 +1410,7 @@ List<Choice> _shareChoices(BuildContext context) => [
 ];
 
 class ChoiceCard extends StatelessWidget {
-  const ChoiceCard({Key? key, required this.choice}) : super(key: key);
+  const ChoiceCard({super.key, required this.choice});
 
   final Choice choice;
 
