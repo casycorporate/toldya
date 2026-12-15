@@ -152,7 +152,7 @@ Widget customImage(
   double height = 50,
   bool isBorder = false,
 }) {
-  final effectivePath = path ?? dummyProfilePic;
+  final effectivePath = path;
   if (effectivePath == kToldyaLogo) {
     return Container(
       width: height,
@@ -264,7 +264,7 @@ SizedBox sizedBox({double height = 5, String? title}) {
 }
 
 Widget customNetworkImage(String path, {BoxFit fit = BoxFit.contain}) {
-  final url = path ?? dummyProfilePic;
+  final url = path;
   if (url == kToldyaLogo) {
     return ToldyaLogo(fit: fit);
   }
@@ -295,8 +295,6 @@ Widget customNetworkImage(String path, {BoxFit fit = BoxFit.contain}) {
 }
 
 dynamic customAdvanceNetworkImage(String path) {
-  path ??= dummyProfilePic;
-  path = path ?? dummyProfilePic;
   if (path.startsWith('assets/')) {
     return AssetImage(path);
   }

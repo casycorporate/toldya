@@ -44,7 +44,7 @@ class SettingRowWidget extends StatelessWidget {
                   Navigator.pushNamed(context, '/$navigateTo');
                 },
           title: UrlText(
-                  text: title ?? '',
+                  text: title,
                   style: TextStyle(
                       fontSize: 16,
                     color: textColor ??

@@ -342,7 +342,7 @@ void debugLog(String log, {dynamic param = ""}) {
 }
 
 void share(String message, {String? subject}) {
-  Share.share(message, subject: subject ?? '');
+  SharePlus.instance.share(ShareParams(text: message, subject: subject ?? ''));
 }
 
 List<String> getHashTags(String text) {

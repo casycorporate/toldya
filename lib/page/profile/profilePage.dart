@@ -196,7 +196,7 @@ class _ProfilePageState extends State<ProfilePage>
       });
     }
     final feedlist = state.feedlist ?? <FeedModel>[];
-    String id = widget.profileId ?? authstate.userId ?? '';
+    String id = widget.profileId ?? authstate.userId;
 
     final profileMatchesPage = authstate.profileUserModel == null
         ? false

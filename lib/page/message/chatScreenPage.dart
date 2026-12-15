@@ -46,9 +46,9 @@ class _ChatScreenPageState extends State<ChatScreenPage> {
     final authState = Provider.of<AuthState>(context, listen: false);
     state = chatState;
     chatState.setIsChatScreenOpen = true;
-    senderId = authState.userId ?? '';
+    senderId = authState.userId;
     userImage = authState.userModel?.profilePic ?? '';
-    chatState.databaseInit(chatState.chatUser.userId ?? '', authState.userId ?? '');
+    chatState.databaseInit(chatState.chatUser.userId ?? '', authState.userId);
     chatState.getchatDetailAsync();
   }
 

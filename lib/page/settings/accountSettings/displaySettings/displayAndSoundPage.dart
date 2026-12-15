@@ -94,12 +94,14 @@ class DisplayAndSoundPage extends StatelessWidget {
   Widget _row(String text) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 0, horizontal: 5),
-      child: RadioListTile(
-        value: false,
+      child: RadioGroup<bool>(
         groupValue: true,
         onChanged: (val) {},
-        title: Text(text),
-        controlAffinity: ListTileControlAffinity.trailing,
+        child: RadioListTile<bool>(
+          value: false,
+          title: Text(text),
+          controlAffinity: ListTileControlAffinity.trailing,
+        ),
       ),
     );
   }

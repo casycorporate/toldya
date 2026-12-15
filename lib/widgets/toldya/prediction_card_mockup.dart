@@ -304,7 +304,7 @@ class PredictionCardMockup extends StatelessWidget {
   Widget _iconBtn(BuildContext context, IconData icon, Color color, VoidCallback onPressed) {
     return CupertinoButton(
       padding: EdgeInsets.all(4),
-      minSize: 0,
+      minimumSize: Size.zero,
       onPressed: onPressed,
       child: Icon(icon, size: 18, color: color),
     );

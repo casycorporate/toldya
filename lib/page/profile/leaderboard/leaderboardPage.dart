@@ -118,7 +118,7 @@ class _LeaderboardPageState extends State<LeaderboardPage>
             ..sort((a, b) => (b.predictorScore ?? 0).compareTo(a.predictorScore ?? 0));
           final topByStakeRank = List<UserModel>.from(list)
             ..sort((a, b) => (b.rank ?? 0).compareTo(a.rank ?? 0));
-          final currentUserId = Provider.of<AuthState>(context, listen: false).userId ?? '';
+          final currentUserId = Provider.of<AuthState>(context, listen: false).userId;
 
           return TabBarView(
             controller: _tabController,

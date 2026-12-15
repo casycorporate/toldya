@@ -126,14 +126,14 @@ class ChatState extends AppState {
     try {
       await kDatabase
           .child('chatUsers')
-          .child(message.senderId ?? '')
-          .child(message.receiverId ?? '')
+          .child(message.senderId)
+          .child(message.receiverId)
           .set(message.toJson());
 
       await kDatabase
           .child('chatUsers')
           .child(chatUser.userId ?? '')
-          .child(message.senderId ?? '')
+          .child(message.senderId)
           .set(message.toJson());
 
       await kDatabase.child('chats').child(_channelName ?? '').push().set(message.toJson());

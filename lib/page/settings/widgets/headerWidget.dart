@@ -13,7 +13,7 @@ class HeaderWidget extends StatelessWidget {
       color: Theme.of(context).colorScheme.surface,
       alignment: Alignment.centerLeft,
       child: UrlText(
-        text: title ?? '',
+        text: title,
         style: TextStyle(
             fontSize: 20,
             color: Theme.of(context).colorScheme.onSurface,

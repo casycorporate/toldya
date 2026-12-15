@@ -114,7 +114,7 @@ class _ChatListPageState extends State<ChatListPage> {
           overflow: TextOverflow.ellipsis,
         ),
         subtitle: customText(
-          getLastMessage(lastMessage.message) ?? '@${model.displayName}',
+          getLastMessage(lastMessage.message),
           context: context,
           style: onPrimarySubTitleText.copyWith(
               color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7)),

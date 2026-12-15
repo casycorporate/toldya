@@ -1014,7 +1014,7 @@ class _UserList extends StatelessWidget {
                   onUserSelected: (user) {
                     textEditingController.text =
                         "${Provider.of<ComposeToldyaState>(context, listen: false)
-                                .getDescription(user.userName ?? '') ?? ''} ";
+                                .getDescription(user.userName ?? '')} ";
                     textEditingController.selection = TextSelection.collapsed(
                         offset: textEditingController.text.length);
                     Provider.of<ComposeToldyaState>(context, listen: false)

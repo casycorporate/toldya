@@ -73,6 +73,7 @@ class PushNotificationService {
 
   /// Return FCM token
   Future<String> getDeviceToken() async {
+    // ignore: deprecated_member_use
     final token = await _firebaseMessaging.getToken();
     return token ?? '';
   }

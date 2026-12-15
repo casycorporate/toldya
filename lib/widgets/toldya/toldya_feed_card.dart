@@ -564,7 +564,7 @@ class _ToldyaDetailBody extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: <Widget>[
                       CupertinoButton(
-                        minSize: double.minPositive,
+                        minimumSize: Size.zero,
                         padding: EdgeInsets.all(5.0),
                         child: Icon(
                             (model.favList ?? [])
@@ -579,7 +579,7 @@ class _ToldyaDetailBody extends StatelessWidget {
                         },
                       ),
                       CupertinoButton(
-                        minSize: double.minPositive,
+                        minimumSize: Size.zero,
                         padding: EdgeInsets.all(5.0),
                         child: Icon(
                             Icons.send_to_mobile,
@@ -590,7 +590,7 @@ class _ToldyaDetailBody extends StatelessWidget {
                           shareToldya(context);
                         },
                       ),
-                      Container(child: trailing ?? SizedBox()),
+                      Container(child: trailing),
                     ],
                   ),
                 ),

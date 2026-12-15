@@ -83,6 +83,10 @@ class NotificationService {
 
   Future<String?> _refreshAndPersistToken() async {
     try {
+      // getToken/onTokenRefresh firebase_messaging 17'de deprecated (yerine FID
+      // tabanlı register/onRegistered). Cloud Functions bildirimleri FCM
+      // token'ına gönderiyor; FID geçişi sunucu tarafıyla birlikte ayrı iş.
+      // ignore: deprecated_member_use
       final token = await _fcm.getToken();
       if (token != null && token.isNotEmpty) {
         // Avoid noisy duplicate logs during startup (same token can be returned multiple times).
@@ -99,6 +103,7 @@ class NotificationService {
   }
 
   void _setupTokenRefreshHandler() {
+    // ignore: deprecated_member_use
     _fcm.onTokenRefresh.listen((token) async {
       if (token.isEmpty) return;
       cprint('FCM token refreshed: $token', event: 'FCM_TOKEN_REFRESH');

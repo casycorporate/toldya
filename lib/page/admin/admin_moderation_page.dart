@@ -195,7 +195,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
               onPrimary: Colors.white,
               onSurface: Colors.white,
             ),
-            dialogBackgroundColor: _bg,
+            dialogTheme: const DialogThemeData(backgroundColor: _bg),
           ),
           child: child ?? const SizedBox.shrink(),
         );
@@ -214,7 +214,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
               onPrimary: Colors.white,
               onSurface: Colors.white,
             ),
-            dialogBackgroundColor: _bg,
+            dialogTheme: const DialogThemeData(backgroundColor: _bg),
           ),
           child: child ?? const SizedBox.shrink(),
         );
@@ -1081,7 +1081,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
               _quickFixOnlyEndPassed = v;
               _quickFixShowCount = 50;
             }),
-            activeColor: _success,
+            activeThumbColor: _success,
             title: Text(
               l10n.adminQuickFixFilterEndDatePassed,
               style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontWeight: FontWeight.w800),

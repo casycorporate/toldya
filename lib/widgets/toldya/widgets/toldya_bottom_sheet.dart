@@ -267,10 +267,10 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
     if (!mounted) return;
     if (Navigator.canPop(context)) Navigator.pop(context);
     final description = widget.model.description?.trim() ?? '';
-    Share.share(
-      description.isEmpty ? uri.toString() : '$description\n$uri',
+    SharePlus.instance.share(ShareParams(
+      text: description.isEmpty ? uri.toString() : '$description\n$uri',
       subject: l10n.appTitle,
-    );
+    ));
   }
 
   Future<void> _handleCopyLink() async {
@@ -327,7 +327,7 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
     final l10n = AppLocalizations.of(context)!;
     final feedState = Provider.of<FeedState>(context, listen: false);
     final authState = Provider.of<AuthState>(context, listen: false);
-    final userId = authState.userId ?? '';
+    final userId = authState.userId;
     if (userId.isEmpty) return;
 
     final reasons = [
@@ -720,7 +720,7 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
             await state.submitStake(
               authState,
               widget.model,
-              authState.userId ?? '',
+              authState.userId,
               amount,
               flag,
               context: context,
@@ -738,7 +738,7 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
               setState(() {
                 _isPlacingStake = false;
                 _inlineError = l10n.gmsError(
-                    e.message ?? e.code ?? l10n.unknownError);
+                    e.message ?? e.code);
               });
             }
           } on FirebaseFunctionsException catch (e) {

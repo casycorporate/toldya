@@ -40,7 +40,7 @@ class _CustomCheckBoxState extends State<CustomCheckBox> {
                 builder: (context, value, child) {
                   return Switch(
                     onChanged: (val) {
-                      visibleSwitch.value = val ?? false;
+                      visibleSwitch.value = val;
                     },
                     value: value,
                   );

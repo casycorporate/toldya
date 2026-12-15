@@ -167,7 +167,10 @@ class _MyAppState extends State<MyApp> {
             // material_ui'ye geçmemiş paketler (flutter_picker, sign_in_with_apple,
             // google_sign_in...) eski Theme/MaterialLocalizations'ı okur; köprü
             // bunları uygulamanın temasıyla besler.
+            // Köprü bilerek deprecated (geçici geçiş aracı); bağımlılıklar
+            // material_ui'ye geçince kaldırılmalı.
             builder: (context, child) =>
+                // ignore: deprecated_member_use
                 MaterialUiCompatibilityBridge(child: child!),
             localizationsDelegates: const [
               AppLocalizations.delegate,

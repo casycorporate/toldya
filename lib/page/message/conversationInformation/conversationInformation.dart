@@ -74,7 +74,7 @@ class ConversationInformation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var user = Provider.of<ChatState>(context).chatUser ?? UserModel();
+    var user = Provider.of<ChatState>(context).chatUser;
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: CustomAppBar(
