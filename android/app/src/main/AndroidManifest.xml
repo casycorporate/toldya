@@ -76,6 +76,17 @@
                     android:host="casy-570c4.web.app"
                     android:pathPrefix="/password-reset-done" />
             </intent-filter>
+            <!-- Paylaşım linkleri (Firebase Dynamic Links yerine): /toldya/{id}, /profile/{id} -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="casy-570c4.web.app" android:pathPrefix="/toldya/" />
+                <data android:scheme="https" android:host="casy-570c4.web.app" android:pathPrefix="/profile/" />
+            </intent-filter>
+            <!-- Deep linkler app_links (AppLinkService) ile işleniyor; Flutter'ın kendi yönlendirmesi
+                 aynı linki ikinci kez açmasın. -->
+            <meta-data android:name="flutter_deeplinking_enabled" android:value="false" />
         </activity>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->

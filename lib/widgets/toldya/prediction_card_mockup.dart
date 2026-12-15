@@ -7,7 +7,6 @@ import 'package:toldya/helper/constant.dart';
 import 'package:toldya/helper/enum.dart';
 import 'package:toldya/helper/theme.dart';
 import 'package:toldya/helper/topicMap.dart';
-import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
 import 'package:toldya/helper/utility.dart';
 import 'package:toldya/model/feedModel.dart';
 import 'package:toldya/model/user.dart';

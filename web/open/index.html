@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1C1C1E">
+  <title>Toldya</title>
+  <meta name="description" content="Toldya'da bir tahmin paylaşıldı. Uygulamayı aç, tarafını seç.">
+  <meta property="og:title" content="Toldya">
+  <meta property="og:description" content="Bir tahmin paylaşıldı. Sen ne düşünüyorsun? Evet mi, Hayır mı?">
+  <meta property="og:type" content="website">
+  <!--
+    Paylaşım linkleri (/toldya/{id}, /profile/{id}) için yedek sayfa.
+    Uygulama yüklüyse Android App Links / iOS Universal Links linki doğrudan uygulamada açar ve
+    bu sayfa hiç görünmez. Yüklü değilse kullanıcıyı mağazaya yönlendirir.
+    Firebase Dynamic Links (page.link) Ağustos 2025'te kapandığı için onun yerine kullanılıyor.
+  -->
+  <style>
+    :root { color-scheme: dark; --bg:#1c1c1e; --border:#2c2c38; --text:#e8e8ed; --muted:#a0a0b0; --blue:#2563eb; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      background: radial-gradient(circle at top, rgba(37, 99, 235, 0.22), transparent 36%), var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .card {
+      width: min(420px, 100%); padding: 28px; border: 1px solid var(--border); border-radius: 28px;
+      background: rgba(37, 37, 48, 0.9); box-shadow: 0 22px 70px rgba(0, 0, 0, 0.35); text-align: center;
+    }
+    h1 { margin: 0 0 10px; font-size: 24px; }
+    p { margin: 0 0 22px; color: var(--muted); line-height: 1.5; }
+    a.btn {
+      display: block; margin-top: 12px; padding: 14px 18px; border-radius: 14px; text-decoration: none;
+      font-weight: 700; color: #fff; background: var(--blue);
+    }
+    a.btn.secondary { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Toldya'da aç</h1>
+    <p id="lead">Bu link Toldya uygulamasında açılır. Uygulama yüklü değilse aşağıdan indirebilirsin.</p>
+    <a id="open-app" class="btn" href="#" hidden>Uygulamada aç</a>
+    <a id="play" class="btn secondary" href="https://play.google.com/store/apps/details?id=com.casycorporate.toldya">Google Play'den indir</a>
+    <a id="appstore" class="btn secondary" href="#" hidden>App Store'dan indir</a>
+  </main>
+  <script>
+    (function () {
+      var APP_PACKAGE = 'com.casycorporate.toldya';
+      var HOST = 'casy-570c4.web.app';
+      var PLAY_URL = 'https://play.google.com/store/apps/details?id=' + APP_PACKAGE;
+      // TODO: App Store uygulama kimliği (örn. https://apps.apple.com/app/id1234567890). Boşsa buton gizli kalır.
+      var APP_STORE_URL = '';
+
+      var ua = navigator.userAgent || '';
+      var isAndroid = /Android/i.test(ua);
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var path = window.location.pathname + window.location.search;
+
+      var appStore = document.getElementById('appstore');
+      if (APP_STORE_URL) {
+        appStore.href = APP_STORE_URL;
+        appStore.hidden = false;
+      }
+
+      if (isAndroid) {
+        // Uygulama yüklüyse açar, değilse Play Store'a düşer.
+        var intentUrl = 'intent://' + HOST + path + '#Intent;scheme=https;package=' + APP_PACKAGE +
+          ';S.browser_fallback_url=' + encodeURIComponent(PLAY_URL) + ';end';
+        var openApp = document.getElementById('open-app');
+        openApp.href = intentUrl;
+        openApp.hidden = false;
+      } else if (isIOS) {
+        document.getElementById('play').hidden = true;
+        if (APP_STORE_URL) {
+          appStore.className = 'btn';
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

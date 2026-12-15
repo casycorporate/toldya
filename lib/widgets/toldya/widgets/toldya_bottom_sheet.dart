@@ -1,6 +1,4 @@
 import 'package:toldya/model/userPegModel.dart';
-import 'package:toldya/page/feed/composeToldya/state/compose_toldya_state.dart';
-import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -337,32 +335,24 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
 
   Future<void> _handleShare() async {
     final l10n = AppLocalizations.of(context)!;
-    final uri = await Utility.createLinkToCopy(
+    final uri = Utility.createLinkToCopy(
       context,
       "toldya/${widget.model.key ?? ''}",
-      socialMetaTagParameters: SocialMetaTagParameters(
-        description: widget.model.description ??
-            l10n.sharedPostDescription(widget.model.user?.displayName ?? ''),
-        title: l10n.postTitle,
-        imageUrl: Uri.parse(
-            "https://play-lh.googleusercontent.com/e66XMuvW5hZ7HnFf8R_lcA3TFgkxm0SuyaMsBs3KENijNHZlogUAjxeu9COqsejV5w=s180-rw")),
     );
     if (!mounted) return;
     if (Navigator.canPop(context)) Navigator.pop(context);
-    Share.share(uri.toString(), subject: l10n.appTitle);
+    final description = widget.model.description?.trim() ?? '';
+    Share.share(
+      description.isEmpty ? uri.toString() : '$description\n$uri',
+      subject: l10n.appTitle,
+    );
   }
 
   Future<void> _handleCopyLink() async {
     final l10n = AppLocalizations.of(context)!;
-    final uri = await Utility.createLinkToCopy(
+    final uri = Utility.createLinkToCopy(
       context,
       "toldya/${widget.model.key ?? ''}",
-      socialMetaTagParameters: SocialMetaTagParameters(
-        description: widget.model.description ??
-            l10n.sharedPostDescription(widget.model.user?.displayName ?? ''),
-        title: l10n.postTitle,
-        imageUrl: Uri.parse(
-            "https://play-lh.googleusercontent.com/e66XMuvW5hZ7HnFf8R_lcA3TFgkxm0SuyaMsBs3KENijNHZlogUAjxeu9COqsejV5w=s180-rw")),
     );
     if (!mounted) return;
     if (Navigator.canPop(context)) Navigator.pop(context);
@@ -813,15 +803,7 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
               flag,
               context: context,
             );
-            authState.getuserDetail(widget.model.userId ?? '').then((user) {
-              final ownUser = authState.userModel;
-              if (user != null && ownUser != null && context.mounted) {
-                Provider.of<ComposeToldyaState>(context, listen: false)
-                    .sendNotificationToFeed(
-                        widget.model, user, ownUser, flag, amount)
-                    .then((_) {});
-              }
-            });
+            // Tahmin sahibine bildirim sunucuda gönderiliyor (functions: onStakeCreated).
             if (context.mounted) {
               setState(() => _showSuccess = true);
               Future.delayed(const Duration(milliseconds: 350), () {

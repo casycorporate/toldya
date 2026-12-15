@@ -1,7 +1,3 @@
-import 'dart:convert';
-import 'package:firebase_remote_config/firebase_remote_config.dart';
-import 'package:toldya/helper/enum.dart';
-import 'package:http/http.dart' as http;
 import 'package:firebase_database/firebase_database.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:toldya/model/chatModel.dart';
@@ -16,7 +12,6 @@ class ChatState extends AppState {
   List<ChatMessage>? _messageList;
   List<ChatMessage>? _chatUserList;
   UserModel _chatUser = UserModel();
-  String serverToken = "<FCM SERVER KEY>";
 
   /// Get FCM server key from firebase project settings
   UserModel get chatUser => _chatUser;
@@ -66,32 +61,6 @@ class ChatState extends AppState {
       messageQuery = kDatabase.child("chats").child(_channelName!);
       messageQuery!.onChildAdded.listen(_onMessageAdded);
       messageQuery!.onChildChanged.listen(_onMessageChanged);
-    }
-  }
-
-  /// Fecth FCM server key from firebase Remote config
-  /// FCM server key is stored in firebase remote config
-  /// you have to add server key in firebase remote config
-  /// To fetch this key go to project setting in firebase
-  /// Click on `cloud messaging` tab
-  /// Copy server key from `Project credentials`
-  /// Now goto `Remote Congig` section in fireabse
-  /// Add [FcmServerKey]  as paramerter key and below json in Default vslue
-  ///  ``` json
-  ///  {
-  ///    "key": "FCM server key here"
-  ///  } ```
-  /// For more detail visit:- https://github.com/orbislas-ai/toldya
-  /// For package detail check:-  https://pub.dev/packages/firebase_remote_config#-readme-tab-
-  void getFCMServerKey() async {
-    final remoteConfig = FirebaseRemoteConfig.instance;
-    await remoteConfig.fetchAndActivate();
-    final String data = remoteConfig.getString('FcmServerKey');
-    if (data.isNotEmpty) {
-      serverToken = jsonDecode(data)["key"] as String? ?? '';
-    } else {
-      cprint("Please configure Remote config in firebase",
-          errorIn: "getFCMServerKey");
     }
   }
 
@@ -178,7 +147,7 @@ class ChatState extends AppState {
           .set(message.toJson());
 
       await kDatabase.child('chats').child(_channelName ?? '').push().set(message.toJson());
-      sendAndRetrieveMessage(message);
+      // Alıcıya push bildirimi sunucuda gönderiliyor (functions: onChatMessageCreated).
       logEvent('send_message');
     } catch (error) {
       cprint(error, errorIn: 'onMessageSubmitted');
@@ -266,51 +235,5 @@ class ChatState extends AppState {
         notifyListeners();
       }
     }
-  }
-
-  /// Push notification will be sent to other user when you send him a message in chat.
-  /// To send push notification make sure you have FCM `serverToken`
-  void sendAndRetrieveMessage(ChatMessage model) async {
-    // await firebaseMessaging.requestNotificationPermissions(
-    //   const IosNotificationSettings(
-    //       sound: true, badge: true, alert: true, provisional: false),
-    // );
-    if (chatUser.fcmToken == null) {
-      return;
-    }
-
-    var body = jsonEncode(<String, dynamic>{
-      'notification': <String, dynamic>{
-        'body': model.message,
-        'title': "Message from ${model.senderName}"
-      },
-      'priority': 'high',
-      'data': <String, dynamic>{
-        'click_action': 'FLUTTER_NOTIFICATION_CLICK',
-        'id': '1',
-        'status': 'done',
-        "type": NotificationType.Message.toString(),
-        "senderId": model.senderId,
-        "receiverId": model.receiverId,
-        "title": "title",
-        "body": model.message,
-      },
-      'to': chatUser.fcmToken
-    });
-    var response =
-    await http.post(Uri.parse('https://fcm.googleapis.com/fcm/send'),
-        headers: <String, String>{
-          'Content-Type': 'application/json',
-          'Authorization': 'key=$serverToken',
-        },
-        body: body);
-    if (response.reasonPhrase?.contains("INVALID_KEY") ?? false) {
-      cprint(
-        "You are using Invalid FCM key",
-        errorIn: "sendAndRetrieveMessage",
-      );
-      return;
-    }
-    cprint(response.body.toString());
   }
 }

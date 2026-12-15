@@ -1,5 +1,7 @@
 import 'package:app_links/app_links.dart';
 
+import 'package:firebase_auth/firebase_auth.dart';
+
 import 'package:flutter/foundation.dart';
 
 import 'package:flutter/material.dart';
@@ -20,7 +22,15 @@ import 'package:toldya/state/authState.dart';
 
 
 
-/// Android App Links + https deep link dinleyicisi.
+/// Android App Links / iOS Universal Links dinleyicisi.
+
+///
+
+/// - E-posta doğrulama ve şifre sıfırlama dönüş linkleri
+
+/// - Paylaşım linkleri: https://casy-570c4.web.app/toldya/{id} ve /profile/{id}
+
+///   (Firebase Dynamic Links'in yerine; bkz. [Utility.buildShareLink]).
 
 class AppLinkService {
 
@@ -170,7 +180,113 @@ class AppLinkService {
 
       }
 
+      return;
+
     }
+
+    final contentRoute = contentRouteFor(uri);
+
+    if (contentRoute != null) {
+
+      _handlingDeepLink = true;
+
+      try {
+
+        await _openContentRoute(contentRoute);
+
+      } finally {
+
+        _handlingDeepLink = false;
+
+      }
+
+    }
+
+  }
+
+
+
+  /// Paylaşım linkini uygulama içi route'a çevirir: `/toldya/{id}` veya `/profile/{id}`.
+
+  /// Desteklenmeyen link için null döner.
+
+  static String? contentRouteFor(Uri uri) {
+
+    if (!_isHostedLink(uri)) return null;
+
+    final segments = uri.pathSegments.where((s) => s.isNotEmpty).toList();
+
+    if (segments.length < 2) return null;
+
+    final type = segments[0];
+
+    final id = segments[1];
+
+    if (id.isEmpty) return null;
+
+    if (type == 'toldya' || type == 'profile') {
+
+      return '/$type/${Uri.encodeComponent(id)}';
+
+    }
+
+    return null;
+
+  }
+
+
+
+  static Future<void> _openContentRoute(String route) async {
+
+    // Soğuk açılışta oturum ve navigator hazır olana kadar kısa süre bekle.
+
+    User? user = FirebaseAuth.instance.currentUser;
+
+    if (user == null) {
+
+      try {
+
+        user = await FirebaseAuth.instance
+
+            .authStateChanges()
+
+            .firstWhere((u) => u != null)
+
+            .timeout(const Duration(seconds: 5));
+
+      } catch (_) {
+
+        user = null;
+
+      }
+
+    }
+
+    if (user == null) {
+
+      debugPrint('[AppLink] not signed in, ignoring $route');
+
+      return;
+
+    }
+
+    for (var i = 0; i < 20 && navigatorKey.currentState == null; i++) {
+
+      await Future<void>.delayed(const Duration(milliseconds: 250));
+
+    }
+
+    final nav = navigatorKey.currentState;
+
+    if (nav == null) {
+
+      debugPrint('[AppLink] navigator not ready, ignoring $route');
+
+      return;
+
+    }
+
+    nav.pushNamed(route);
 
   }
 

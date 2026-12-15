@@ -1,4 +1,3 @@
-import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
 import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -9,9 +8,7 @@ import 'package:toldya/page/Auth/selectAuthMethod.dart';
 import 'package:toldya/page/Auth/verifyEmail.dart';
 import 'package:toldya/page/common/updateApp.dart';
 import 'package:toldya/page/homePage.dart';
-import 'package:toldya/services/app_link_service.dart';
 import 'package:toldya/state/authState.dart';
-import 'package:toldya/state/feedState.dart';
 import 'package:toldya/widgets/customWidgets.dart';
 import 'package:toldya/widgets/newWidget/customLoader.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -29,56 +26,12 @@ class _SplashPageState extends State<SplashPage> {
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       timer();
-      initDynamicLinks();
     });
     super.initState();
   }
 
-  void initDynamicLinks() async {
-    FirebaseDynamicLinks.instance.onLink.listen((dynamicLinkData) {
-      final Uri? deepLink = dynamicLinkData.link;
-      if (deepLink != null) {
-        redirectFromDeepLink(deepLink);
-      }
-    }).onError((error) {
-      print('onLink error');
-      print(error.message);
-    });
-
-    final PendingDynamicLinkData? data =
-        await FirebaseDynamicLinks.instance.getInitialLink();
-    final Uri? deepLink = data?.link;
-
-    if (deepLink != null) {
-      redirectFromDeepLink(deepLink);
-    }
-  }
-
-  void redirectFromDeepLink(Uri deepLink) {
-    print("Found Url from share: ${deepLink.path}");
-    if (AppLinkService.isEmailVerificationLink(deepLink)) {
-      AppLinkService.completeEmailVerificationFromLink();
-      return;
-    }
-    if (AppLinkService.isPasswordResetDoneLink(deepLink)) {
-      AppLinkService.completePasswordResetFromLink();
-      return;
-    }
-    final segments = deepLink.pathSegments;
-    if (segments.isEmpty) return;
-    final type = segments.first;
-    final id = segments.length > 1 ? segments[1] : '';
-    if (type == "profile") {
-      Navigator.of(context).pushNamed('/ProfilePage/$id');
-    } else if (type == "toldya") {
-      if (!kEnablePostDetail) {
-        return;
-      }
-      var feedstate = Provider.of<FeedState>(context, listen: false);
-      feedstate.getpostDetailFromDatabase(id);
-      Navigator.of(context).pushNamed('/FeedPostDetail/$id');
-    }
-  }
+  // Paylaşım linkleri (https://casy-570c4.web.app/toldya|profile/...) AppLinkService içinde
+  // işleniyor. Firebase Dynamic Links kapandığı için buradaki dinleyici kaldırıldı.
 
   void timer() async {
     // Startup optimization:

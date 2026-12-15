@@ -5,7 +5,6 @@ import 'package:toldya/model/userPegModel.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_database/firebase_database.dart';
-import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -455,72 +454,28 @@ bool validateEmal(String email) {
   return status;
 }
 class Utility {
-  /// Paylaşım linkleri Firebase Dynamic Links ile üretilir.
-  /// Üretimde domain, [AndroidParameters.packageName] ve [IOSParameters.bundleId]
-  /// değerleri Firebase / Play / App Store ile eşleşmelidir.
+  /// Paylaşım linklerinin alan adı (Firebase Hosting). Android App Links ve iOS Universal Links
+  /// bu alan adındaki `/toldya/*` ve `/profile/*` yollarını uygulamaya yönlendirir; uygulama
+  /// yüklü değilse `web/open/index.html` mağaza sayfasına yönlendirir.
+  /// Firebase Dynamic Links (page.link) 25 Ağustos 2025'te kapandığı için artık kullanılmıyor.
+  static const String shareLinkHost = 'casy-570c4.web.app';
+
+  /// `id` örn. `toldya/{key}` veya `profile/{userId}`.
+  static Uri buildShareLink(String id) {
+    final path = id.startsWith('/') ? id.substring(1) : id;
+    return Uri.https(shareLinkHost, '/$path');
+  }
+
+  /// Linki (varsa açıklama metniyle birlikte) sistem paylaşım menüsüyle paylaşır.
   static Future<void> createLinkToShare(BuildContext context, String id,
-      {SocialMetaTagParameters? socialMetaTagParameters}) async {
-    final DynamicLinkParameters parameters = DynamicLinkParameters(
-      uriPrefix: 'https://casycorporate.page.link/',
-      link: Uri.parse('https://casycorporate.page.link/$id'),
-      androidParameters: AndroidParameters(
-        packageName: 'com.casycorporate.toldya',
-        minimumVersion: 0,
-      ),
-      iosParameters: const IOSParameters(
-        bundleId: 'com.casycorporate.toldya',
-        minimumVersion: '0',
-      ),
-      // dynamicLinkParametersOptions: DynamicLinkParametersOptions(
-      //   shortDynamicLinkPathLength: ShortDynamicLinkPathLength.short,
-      // ),
-      // socialMetaTagParameters: socialMetaTagParameters
-    );
-    Uri url;
-    final ShortDynamicLink shortLink =
-    await FirebaseDynamicLinks.instance.buildShortLink(parameters);
-    url = shortLink.shortUrl;
-    share(url.toString(), subject: "Toldya");
-    // return url;
-    // Uri urlYeni = Uri.tryParse("https://play.google.com/store/apps/details?id=com.casycorporate.toldya");
-    //return url;
+      {String? text}) async {
+    final url = buildShareLink(id).toString();
+    final message = (text ?? '').trim();
+    share(message.isEmpty ? url : '$message\n$url', subject: "Toldya");
   }
 
-  static Future<Uri> createLinkToCopy(BuildContext context, String id,
-      {SocialMetaTagParameters? socialMetaTagParameters}) async {
-    final DynamicLinkParameters parameters = DynamicLinkParameters(
-      uriPrefix: 'https://casycorporate.page.link/',
-      link: Uri.parse('https://casycorporate.page.link/$id'),
-      androidParameters: AndroidParameters(
-        packageName: 'com.casycorporate.toldya',
-        minimumVersion: 0,
-      ),
-      iosParameters: const IOSParameters(
-        bundleId: 'com.casycorporate.toldya',
-        minimumVersion: '0',
-      ),
-      // dynamicLinkParametersOptions: DynamicLinkParametersOptions(
-      //   shortDynamicLinkPathLength: ShortDynamicLinkPathLength.short,
-      // ),
-      // socialMetaTagParameters: socialMetaTagParameters
-    );
-    Uri url;
-    final ShortDynamicLink shortLink =
-    await FirebaseDynamicLinks.instance.buildShortLink(parameters);
-    url = shortLink.shortUrl;
-
-     return url;
-    // Uri urlYeni = Uri.tryParse("https://play.google.com/store/apps/details?id=com.casycorporate.toldya");
-    //return url;
-  }
-
- static createLinkAndShare(BuildContext context, String id,
-      {SocialMetaTagParameters? socialMetaTagParameters}) async {
-    var url = createLinkToShare(context, id,
-        socialMetaTagParameters: socialMetaTagParameters);
-
-    share(url.toString(), subject: "Toldya");
-    // share('https://play.google.com/store/apps/details?id=com.casycorporate.toldya', subject: "Toldya");
+  static Uri createLinkToCopy(BuildContext context, String id) {
+    return buildShareLink(id);
   }
 }
 void copyToClipBoard({
