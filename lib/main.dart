@@ -106,13 +106,13 @@ class _MyAppState extends State<MyApp> {
       final bool useDebugProvider = kForceDebugAppCheck || kDebugMode || kProfileMode;
       if (useDebugProvider) {
         await FirebaseAppCheck.instance.activate(
-          androidProvider: AndroidProvider.debug,
-          appleProvider: AppleProvider.debug,
+          providerAndroid: const AndroidDebugProvider(),
+          providerApple: const AppleDebugProvider(),
         );
       } else {
         await FirebaseAppCheck.instance.activate(
-          androidProvider: AndroidProvider.playIntegrity,
-          appleProvider: AppleProvider.appAttest,
+          providerAndroid: const AndroidPlayIntegrityProvider(),
+          providerApple: const AppleAppAttestProvider(),
         );
       }
     } catch (e) {
