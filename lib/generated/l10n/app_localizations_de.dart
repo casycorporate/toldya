@@ -2061,4 +2061,124 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get emailVerifyChangeEmail => 'E‑Mail ändern';
+
+  @override
+  String profileLeagueTitle(String tier) {
+    return 'Wochenliga · $tier';
+  }
+
+  @override
+  String profileLeagueRank(int rank, int count) {
+    return 'Platz $rank von $count';
+  }
+
+  @override
+  String profileLeagueWeeklyXp(int xp) {
+    return '$xp XP diese Woche';
+  }
+
+  @override
+  String get profileLeaguePromotion => 'In der Aufstiegszone';
+
+  @override
+  String get profileLeagueDemotion => 'In der Abstiegszone';
+
+  @override
+  String profileLeagueToPromotion(int xp) {
+    return 'Noch $xp XP bis zum Aufstieg';
+  }
+
+  @override
+  String get profileLeagueNotAssigned => 'Diese Woche noch keine Ligagruppe';
+
+  @override
+  String get adminResolveNoteHint =>
+      'Begründung des Ergebnisses (Pflicht, mind. 10 Zeichen)';
+
+  @override
+  String get adminResolveSourceHint => 'Quellenlink (optional)';
+
+  @override
+  String get adminResolveSavedWindow =>
+      'Ergebnis gespeichert. Punkte werden nach der 24-stündigen Einspruchsfrist automatisch verteilt.';
+
+  @override
+  String get adminDisputeReviewTitle => 'Einsprüche in Prüfung';
+
+  @override
+  String get adminDisputeReviewEmpty => 'Keine Vorhersagen in Prüfung.';
+
+  @override
+  String get adminDisputeReviewNoteHint =>
+      'Prüfnotiz (für Nutzer sichtbar, mind. 10 Zeichen)';
+
+  @override
+  String get adminDisputeUphold => 'Ergebnis bestätigen';
+
+  @override
+  String get adminDisputeOverturn => 'Ergebnis umkehren';
+
+  @override
+  String get adminDisputeDone =>
+      'Prüfung gespeichert; Punkte werden beim nächsten Lauf verteilt.';
+
+  @override
+  String get resolutionPanelTitle => 'Auflösung';
+
+  @override
+  String get resolutionCriteriaLabel => 'Wie es aufgelöst wird';
+
+  @override
+  String get resolutionSourceLabel => 'Quelle';
+
+  @override
+  String resolutionResultLabel(String result) {
+    return 'Ergebnis: $result';
+  }
+
+  @override
+  String get resolutionNoteLabel => 'Begründung';
+
+  @override
+  String resolutionDisputeWindowOpen(String time) {
+    return 'Einspruchsfrist: noch $time';
+  }
+
+  @override
+  String get resolutionDisputeUnderReview =>
+      'Einsprüche werden geprüft; Auszahlung pausiert.';
+
+  @override
+  String get resolutionDisputeUpheld =>
+      'Einsprüche geprüft, Ergebnis bestätigt.';
+
+  @override
+  String get resolutionDisputeOverturned =>
+      'Einsprüche geprüft, Ergebnis geändert.';
+
+  @override
+  String get resolutionReviewNoteLabel => 'Prüfnotiz';
+
+  @override
+  String resolutionDisputeCount(int count) {
+    return '$count Einsprüche';
+  }
+
+  @override
+  String get resolutionPendingInfo =>
+      'Sobald das Ergebnis feststeht, erscheinen hier Begründung und Quelle.';
+
+  @override
+  String get disputeDialogTitle => 'Ergebnis anfechten';
+
+  @override
+  String get disputeDialogHint =>
+      'Warum ist es falsch? Quelle angeben, falls vorhanden (mind. 5 Zeichen)';
+
+  @override
+  String get composeCriteriaHint =>
+      'Wie wird es aufgelöst? (z. B. offizielles Ergebnis) · optional';
+
+  @override
+  String get composeCriteriaSourceHint => 'Quellenlink · optional';
 }

@@ -2044,4 +2044,123 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get emailVerifyChangeEmail => 'Change email';
+
+  @override
+  String profileLeagueTitle(String tier) {
+    return 'Weekly league · $tier';
+  }
+
+  @override
+  String profileLeagueRank(int rank, int count) {
+    return '#$rank of $count';
+  }
+
+  @override
+  String profileLeagueWeeklyXp(int xp) {
+    return '$xp XP this week';
+  }
+
+  @override
+  String get profileLeaguePromotion => 'In the promotion zone';
+
+  @override
+  String get profileLeagueDemotion => 'In the relegation zone';
+
+  @override
+  String profileLeagueToPromotion(int xp) {
+    return '$xp XP to promotion';
+  }
+
+  @override
+  String get profileLeagueNotAssigned => 'No league group yet this week';
+
+  @override
+  String get adminResolveNoteHint =>
+      'Reason for the result (required, at least 10 characters)';
+
+  @override
+  String get adminResolveSourceHint => 'Source link (optional)';
+
+  @override
+  String get adminResolveSavedWindow =>
+      'Result saved. Points are distributed automatically after the 24-hour dispute window.';
+
+  @override
+  String get adminDisputeReviewTitle => 'Disputes under review';
+
+  @override
+  String get adminDisputeReviewEmpty => 'No predictions waiting for review.';
+
+  @override
+  String get adminDisputeReviewNoteHint =>
+      'Review note (shown to users, at least 10 characters)';
+
+  @override
+  String get adminDisputeUphold => 'Uphold result';
+
+  @override
+  String get adminDisputeOverturn => 'Overturn result';
+
+  @override
+  String get adminDisputeDone =>
+      'Review saved; points will be distributed on the next run.';
+
+  @override
+  String get resolutionPanelTitle => 'Resolution';
+
+  @override
+  String get resolutionCriteriaLabel => 'How it resolves';
+
+  @override
+  String get resolutionSourceLabel => 'Source';
+
+  @override
+  String resolutionResultLabel(String result) {
+    return 'Result: $result';
+  }
+
+  @override
+  String get resolutionNoteLabel => 'Reason';
+
+  @override
+  String resolutionDisputeWindowOpen(String time) {
+    return 'Dispute window: $time left';
+  }
+
+  @override
+  String get resolutionDisputeUnderReview =>
+      'Disputes are being reviewed; payouts are on hold.';
+
+  @override
+  String get resolutionDisputeUpheld => 'Disputes reviewed, result upheld.';
+
+  @override
+  String get resolutionDisputeOverturned =>
+      'Disputes reviewed, result overturned.';
+
+  @override
+  String get resolutionReviewNoteLabel => 'Review note';
+
+  @override
+  String resolutionDisputeCount(int count) {
+    return '$count disputes';
+  }
+
+  @override
+  String get resolutionPendingInfo =>
+      'When the result is in, its reason and source will appear here.';
+
+  @override
+  String get disputeDialogTitle => 'Dispute the result';
+
+  @override
+  String get disputeDialogHint =>
+      'Why is it wrong? Add a source if you have one (at least 5 characters)';
+
+  @override
+  String get composeCriteriaHint =>
+      'How will it resolve? (e.g. official score) · optional';
+
+  @override
+  String get composeCriteriaSourceHint => 'Source link · optional';
 }

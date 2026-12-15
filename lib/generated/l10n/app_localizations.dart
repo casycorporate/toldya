@@ -79,8 +79,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -88,9 +87,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
     delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
+    ...GlobalMaterialLocalizations.delegates,
   ];
 
   /// A list of this localizations delegate's supported locales.
@@ -3807,6 +3804,198 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'E-postayı değiştir'**
   String get emailVerifyChangeEmail;
+
+  /// No description provided for @profileLeagueTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftalık lig · {tier}'**
+  String profileLeagueTitle(String tier);
+
+  /// No description provided for @profileLeagueRank.
+  ///
+  /// In tr, this message translates to:
+  /// **'{rank}. / {count}'**
+  String profileLeagueRank(int rank, int count);
+
+  /// No description provided for @profileLeagueWeeklyXp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta {xp} XP'**
+  String profileLeagueWeeklyXp(int xp);
+
+  /// No description provided for @profileLeaguePromotion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yükselme bölgesinde'**
+  String get profileLeaguePromotion;
+
+  /// No description provided for @profileLeagueDemotion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düşme bölgesinde'**
+  String get profileLeagueDemotion;
+
+  /// No description provided for @profileLeagueToPromotion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yükselmeye {xp} XP kaldı'**
+  String profileLeagueToPromotion(int xp);
+
+  /// No description provided for @profileLeagueNotAssigned.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu haftanın lig grubu henüz yok'**
+  String get profileLeagueNotAssigned;
+
+  /// No description provided for @adminResolveNoteHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonuç gerekçesi (zorunlu, en az 10 karakter)'**
+  String get adminResolveNoteHint;
+
+  /// No description provided for @adminResolveSourceHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaynak linki (isteğe bağlı)'**
+  String get adminResolveSourceHint;
+
+  /// No description provided for @adminResolveSavedWindow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonuç kaydedildi. 24 saatlik itiraz süresinden sonra puanlar otomatik dağıtılır.'**
+  String get adminResolveSavedWindow;
+
+  /// No description provided for @adminDisputeReviewTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'İncelemedeki itirazlar'**
+  String get adminDisputeReviewTitle;
+
+  /// No description provided for @adminDisputeReviewEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'İncelemede bekleyen tahmin yok.'**
+  String get adminDisputeReviewEmpty;
+
+  /// No description provided for @adminDisputeReviewNoteHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnceleme notu (kullanıcılar görür, en az 10 karakter)'**
+  String get adminDisputeReviewNoteHint;
+
+  /// No description provided for @adminDisputeUphold.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonucu onayla'**
+  String get adminDisputeUphold;
+
+  /// No description provided for @adminDisputeOverturn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonucu tersine çevir'**
+  String get adminDisputeOverturn;
+
+  /// No description provided for @adminDisputeDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnceleme kaydedildi; puanlar bir sonraki çalışmada dağıtılır.'**
+  String get adminDisputeDone;
+
+  /// No description provided for @resolutionPanelTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonuçlandırma'**
+  String get resolutionPanelTitle;
+
+  /// No description provided for @resolutionCriteriaLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nasıl sonuçlanacak'**
+  String get resolutionCriteriaLabel;
+
+  /// No description provided for @resolutionSourceLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaynak'**
+  String get resolutionSourceLabel;
+
+  /// No description provided for @resolutionResultLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonuç: {result}'**
+  String resolutionResultLabel(String result);
+
+  /// No description provided for @resolutionNoteLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gerekçe'**
+  String get resolutionNoteLabel;
+
+  /// No description provided for @resolutionDisputeWindowOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'İtiraz süresi: {time} kaldı'**
+  String resolutionDisputeWindowOpen(String time);
+
+  /// No description provided for @resolutionDisputeUnderReview.
+  ///
+  /// In tr, this message translates to:
+  /// **'İtirazlar inceleniyor; puan dağıtımı bekletiliyor.'**
+  String get resolutionDisputeUnderReview;
+
+  /// No description provided for @resolutionDisputeUpheld.
+  ///
+  /// In tr, this message translates to:
+  /// **'İtirazlar incelendi, sonuç onaylandı.'**
+  String get resolutionDisputeUpheld;
+
+  /// No description provided for @resolutionDisputeOverturned.
+  ///
+  /// In tr, this message translates to:
+  /// **'İtirazlar incelendi, sonuç değiştirildi.'**
+  String get resolutionDisputeOverturned;
+
+  /// No description provided for @resolutionReviewNoteLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnceleme notu'**
+  String get resolutionReviewNoteLabel;
+
+  /// No description provided for @resolutionDisputeCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} itiraz'**
+  String resolutionDisputeCount(int count);
+
+  /// No description provided for @resolutionPendingInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonuç belli olunca gerekçesi ve kaynağı burada görünecek.'**
+  String get resolutionPendingInfo;
+
+  /// No description provided for @disputeDialogTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonuca itiraz et'**
+  String get disputeDialogTitle;
+
+  /// No description provided for @disputeDialogHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Neden yanlış? Varsa kaynak ekle (en az 5 karakter)'**
+  String get disputeDialogHint;
+
+  /// No description provided for @composeCriteriaHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nasıl sonuçlanacak? (ör. TFF resmi skoru) · isteğe bağlı'**
+  String get composeCriteriaHint;
+
+  /// No description provided for @composeCriteriaSourceHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaynak linki · isteğe bağlı'**
+  String get composeCriteriaSourceHint;
 }
 
 class _AppLocalizationsDelegate

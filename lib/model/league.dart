@@ -89,3 +89,66 @@ Future<List<LeagueEntry>> fetchLeagueGroupForUser(String userId) async {
   }
   return [];
 }
+
+/// Grup içi konum: terfi (ilk [promotionCount]) ve düşme ([demotionFromRank] ve sonrası) bölgeleri
+/// backend'deki computeNextTiers ile aynı kuralları kullanır.
+enum LeagueZone { promotion, safe, demotion }
+
+class LeagueStanding {
+  LeagueStanding({
+    required this.rank,
+    required this.groupCount,
+    required this.weeklyXp,
+    required this.zone,
+    required this.xpToPromotion,
+  });
+
+  static const int promotionCount = 5;
+  static const int demotionFromRank = 26;
+
+  /// 1'den başlar.
+  final int rank;
+  final int groupCount;
+  final int weeklyXp;
+  final LeagueZone zone;
+
+  /// Terfi bölgesine girmek için gereken XP; zaten içerideyse 0.
+  final int xpToPromotion;
+
+  /// [entries] XP'ye göre azalan sıralı olmalı ([fetchLeagueGroupForUser] böyle döner).
+  static LeagueStanding? of(List<LeagueEntry> entries, String userId) {
+    final idx = entries.indexWhere((e) => e.userId == userId);
+    if (idx < 0) return null;
+    final rank = idx + 1;
+    final xp = entries[idx].xpSnapshot;
+    final zone = rank <= promotionCount
+        ? LeagueZone.promotion
+        : (rank >= demotionFromRank ? LeagueZone.demotion : LeagueZone.safe);
+    var toPromotion = 0;
+    if (zone != LeagueZone.promotion && entries.length >= promotionCount) {
+      toPromotion = entries[promotionCount - 1].xpSnapshot - xp + 1;
+      if (toPromotion < 1) toPromotion = 1;
+    }
+    return LeagueStanding(
+      rank: rank,
+      groupCount: entries.length,
+      weeklyXp: xp,
+      zone: zone,
+      xpToPromotion: toPromotion,
+    );
+  }
+}
+
+/// Tek bir lig grubunu okur (profildeki leagueGroupId biliniyorsa tüm haftayı indirmez).
+Future<List<LeagueEntry>> fetchLeagueGroup(String weekId, String groupId) async {
+  if (weekId.isEmpty || groupId.isEmpty) return [];
+  final snap = await kDatabase.child('leagues/weeks/$weekId/groups/$groupId').get();
+  if (!snap.exists || snap.value is! Map) return [];
+  final entries = <LeagueEntry>[];
+  (snap.value as Map).forEach((k, v) {
+    final e = LeagueEntry.fromMap(k.toString(), v);
+    if (e != null) entries.add(e);
+  });
+  entries.sort((a, b) => b.xpSnapshot.compareTo(a.xpSnapshot));
+  return entries;
+}

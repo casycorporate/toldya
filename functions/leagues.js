@@ -61,6 +61,48 @@ function getNextWeekId(date) {
   return getISOWeekId(d);
 }
 
+/** Hafta sonunda kullanıcı başına gelecek haftanın ligi: grupta ilk 5 yükselir, 26. ve sonrası düşer. */
+function computeNextTiers(currentGroups, profiles) {
+  const userIdToNextTier = {};
+  const tierIdx = (tier) => {
+    const i = LEAGUE_TIERS.indexOf(tier);
+    return i >= 0 ? i : 0;
+  };
+  if (currentGroups && typeof currentGroups === "object") {
+    for (const groupMap of Object.values(currentGroups)) {
+      if (!groupMap || typeof groupMap !== "object") continue;
+      const entries = Object.entries(groupMap)
+        .map(([uid, xp]) => ({
+          userId: uid,
+          xp: typeof xp === "number" ? xp : (parseInt(xp, 10) || 0),
+        }))
+        .filter((e) => hasRegisteredProfile(profiles[e.userId]));
+      entries.sort((a, b) => b.xp - a.xp);
+      for (let r = 0; r < entries.length; r++) {
+        const rank = r + 1;
+        const userId = entries[r].userId;
+        const p = profiles[userId];
+        const currentTier = (p && p.tier) ? String(p.tier) : getTierFromXp(p?.xp);
+        const idx = tierIdx(currentTier);
+        if (rank <= 5) {
+          userIdToNextTier[userId] = LEAGUE_TIERS[Math.min(idx + 1, LEAGUE_TIERS.length - 1)];
+        } else if (rank >= 26) {
+          userIdToNextTier[userId] = LEAGUE_TIERS[Math.max(idx - 1, 0)];
+        } else {
+          userIdToNextTier[userId] = currentTier;
+        }
+      }
+    }
+  }
+
+  for (const [userId, p] of Object.entries(profiles || {})) {
+    if (!p || typeof p !== "object") continue;
+    if (!hasRegisteredProfile(p)) continue;
+    if (!userIdToNextTier[userId]) userIdToNextTier[userId] = getTierFromXp(p.xp);
+  }
+  return userIdToNextTier;
+}
+
 async function runLeagueAssignmentLogic() {
   const db = getDb();
   const profileRef = db.ref("profile");
@@ -129,47 +171,8 @@ async function runWeeklyLeagueResetLogic() {
     await db.ref().update(zeroUpdates);
   }
 
-  const userIdToNextTier = {};
-  const weekRef = db.ref(`leagues/weeks/${currentWeekId}/groups`);
-  const weekSnap = await weekRef.once("value");
-  const currentGroups = weekSnap.val();
-
-  if (currentGroups && typeof currentGroups === "object") {
-    for (const [, groupMap] of Object.entries(currentGroups)) {
-      if (!groupMap || typeof groupMap !== "object") continue;
-      const entries = Object.entries(groupMap)
-        .map(([uid, xp]) => ({
-          userId: uid,
-          xp: typeof xp === "number" ? xp : (parseInt(xp, 10) || 0),
-        }))
-        .filter((e) => hasRegisteredProfile(profiles[e.userId]));
-      entries.sort((a, b) => b.xp - a.xp);
-      const tierIdx = (tier) => {
-        const i = LEAGUE_TIERS.indexOf(tier);
-        return i >= 0 ? i : 0;
-      };
-      for (let r = 0; r < entries.length; r++) {
-        const rank = r + 1;
-        const userId = entries[r].userId;
-        const p = profiles[userId];
-        const currentTier = (p && p.tier) ? String(p.tier) : getTierFromXp(p?.xp);
-        const idx = tierIdx(currentTier);
-        if (rank <= 5) {
-          userIdToNextTier[userId] = LEAGUE_TIERS[Math.min(idx + 1, LEAGUE_TIERS.length - 1)];
-        } else if (rank >= 26) {
-          userIdToNextTier[userId] = LEAGUE_TIERS[Math.max(idx - 1, 0)];
-        } else {
-          userIdToNextTier[userId] = currentTier;
-        }
-      }
-    }
-  }
-
-  for (const [userId, p] of Object.entries(profiles)) {
-    if (!p || typeof p !== "object") continue;
-    if (!hasRegisteredProfile(p)) continue;
-    if (!userIdToNextTier[userId]) userIdToNextTier[userId] = getTierFromXp(p.xp);
-  }
+  const weekSnap = await db.ref(`leagues/weeks/${currentWeekId}/groups`).once("value");
+  const userIdToNextTier = computeNextTiers(weekSnap.val(), profiles);
 
   const byTier = {};
   for (const tier of LEAGUE_TIERS) byTier[tier] = [];
@@ -225,5 +228,15 @@ async function runWeeklyLeagueResetLogic() {
   return { weekId: nextWeekId, groups: groupCount, usersAssigned: keys.length / 3 };
 }
 
-module.exports = { runLeagueAssignmentLogic, runWeeklyLeagueResetLogic };
+module.exports = {
+  runLeagueAssignmentLogic,
+  runWeeklyLeagueResetLogic,
+  // test için saf yardımcılar
+  computeNextTiers,
+  getTierFromXp,
+  getISOWeekId,
+  getWeekEndISO,
+  getNextWeekId,
+  LEAGUE_TIERS,
+};
 

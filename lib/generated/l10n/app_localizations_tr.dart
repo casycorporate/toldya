@@ -2044,4 +2044,123 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get emailVerifyChangeEmail => 'E-postayı değiştir';
+
+  @override
+  String profileLeagueTitle(String tier) {
+    return 'Haftalık lig · $tier';
+  }
+
+  @override
+  String profileLeagueRank(int rank, int count) {
+    return '$rank. / $count';
+  }
+
+  @override
+  String profileLeagueWeeklyXp(int xp) {
+    return 'Bu hafta $xp XP';
+  }
+
+  @override
+  String get profileLeaguePromotion => 'Yükselme bölgesinde';
+
+  @override
+  String get profileLeagueDemotion => 'Düşme bölgesinde';
+
+  @override
+  String profileLeagueToPromotion(int xp) {
+    return 'Yükselmeye $xp XP kaldı';
+  }
+
+  @override
+  String get profileLeagueNotAssigned => 'Bu haftanın lig grubu henüz yok';
+
+  @override
+  String get adminResolveNoteHint =>
+      'Sonuç gerekçesi (zorunlu, en az 10 karakter)';
+
+  @override
+  String get adminResolveSourceHint => 'Kaynak linki (isteğe bağlı)';
+
+  @override
+  String get adminResolveSavedWindow =>
+      'Sonuç kaydedildi. 24 saatlik itiraz süresinden sonra puanlar otomatik dağıtılır.';
+
+  @override
+  String get adminDisputeReviewTitle => 'İncelemedeki itirazlar';
+
+  @override
+  String get adminDisputeReviewEmpty => 'İncelemede bekleyen tahmin yok.';
+
+  @override
+  String get adminDisputeReviewNoteHint =>
+      'İnceleme notu (kullanıcılar görür, en az 10 karakter)';
+
+  @override
+  String get adminDisputeUphold => 'Sonucu onayla';
+
+  @override
+  String get adminDisputeOverturn => 'Sonucu tersine çevir';
+
+  @override
+  String get adminDisputeDone =>
+      'İnceleme kaydedildi; puanlar bir sonraki çalışmada dağıtılır.';
+
+  @override
+  String get resolutionPanelTitle => 'Sonuçlandırma';
+
+  @override
+  String get resolutionCriteriaLabel => 'Nasıl sonuçlanacak';
+
+  @override
+  String get resolutionSourceLabel => 'Kaynak';
+
+  @override
+  String resolutionResultLabel(String result) {
+    return 'Sonuç: $result';
+  }
+
+  @override
+  String get resolutionNoteLabel => 'Gerekçe';
+
+  @override
+  String resolutionDisputeWindowOpen(String time) {
+    return 'İtiraz süresi: $time kaldı';
+  }
+
+  @override
+  String get resolutionDisputeUnderReview =>
+      'İtirazlar inceleniyor; puan dağıtımı bekletiliyor.';
+
+  @override
+  String get resolutionDisputeUpheld => 'İtirazlar incelendi, sonuç onaylandı.';
+
+  @override
+  String get resolutionDisputeOverturned =>
+      'İtirazlar incelendi, sonuç değiştirildi.';
+
+  @override
+  String get resolutionReviewNoteLabel => 'İnceleme notu';
+
+  @override
+  String resolutionDisputeCount(int count) {
+    return '$count itiraz';
+  }
+
+  @override
+  String get resolutionPendingInfo =>
+      'Sonuç belli olunca gerekçesi ve kaynağı burada görünecek.';
+
+  @override
+  String get disputeDialogTitle => 'Sonuca itiraz et';
+
+  @override
+  String get disputeDialogHint =>
+      'Neden yanlış? Varsa kaynak ekle (en az 5 karakter)';
+
+  @override
+  String get composeCriteriaHint =>
+      'Nasıl sonuçlanacak? (ör. TFF resmi skoru) · isteğe bağlı';
+
+  @override
+  String get composeCriteriaSourceHint => 'Kaynak linki · isteğe bağlı';
 }

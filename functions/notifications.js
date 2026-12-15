@@ -107,7 +107,10 @@ exports.onPredictionResolved = functions.database
 
     const title = (after.description && String(after.description).trim()) || "Tahmin";
     const notifTitle = "Tahmin Sonuçlandı!";
-    const notifBody = `'${title.substring(0, 50)}${title.length > 50 ? "…" : ""}' tahmininin sonucu belli oldu. Kazanıp kazanmadığını gör!`;
+    const shortTitle = `'${title.substring(0, 50)}${title.length > 50 ? "…" : ""}'`;
+    const notifBody = after.disputeWindowEndsAt
+      ? `${shortTitle} tahmininin sonucu belli oldu. Gerekçeyi gör; katılımcılar 24 saat içinde itiraz edebilir.`
+      : `${shortTitle} tahmininin sonucu belli oldu. Kazanıp kazanmadığını gör!`;
     // Standard payload: { type, id } + legacy keys for backward compatibility
     const dataPayload = { type: "toldya", id: toldyaId, toldyaId: toldyaId, legacyType: "prediction_result" };
 

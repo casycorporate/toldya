@@ -24,6 +24,7 @@ import 'package:toldya/widgets/rank/rankBadgeWidget.dart';
 import 'package:toldya/widgets/rank/xpProgressBarWidget.dart';
 import 'package:toldya/widgets/toldya/widgets/yes_no_stake_buttons_row.dart';
 import 'package:toldya/page/profile/token_earn_page.dart';
+import 'package:toldya/page/profile/leaderboard/profile_league_card.dart';
 import 'package:provider/provider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
@@ -573,6 +574,8 @@ class _ProfilePageState extends State<ProfilePage>
               ),
             ],
           ),
+          SizedBox(height: 10),
+          ProfileLeagueCard(user: user),
           if (isMyProfile) ...[
             SizedBox(height: 6),
             Align(

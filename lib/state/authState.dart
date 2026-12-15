@@ -24,6 +24,22 @@ import 'package:path/path.dart' as Path;
 import 'appState.dart';
 import 'package:firebase_database/firebase_database.dart' as dabase;
 import 'package:cloud_functions/cloud_functions.dart';
+import 'package:toldya/helper/analytics_events.dart';
+
+/// profile/{uid} altında yalnızca Cloud Functions'ın yazdığı alanlar.
+const List<String> kServerOwnedProfileFields = [
+  'pegCount',
+  'stashCount',
+  'xp',
+  'weeklyXp',
+  'tier',
+  'lastDailyClaimAt',
+  'rank',
+  'predictorScore',
+  'currentStreak',
+  'role',
+  'isVerified',
+];
 
 class AuthState extends AppState {
   AuthStatus authStatus = AuthStatus.NOT_DETERMINED;
@@ -628,6 +644,7 @@ class AuthState extends AppState {
         _userModel!.lastDailyClaimAt = DateTime.now().toUtc().toIso8601String();
         notifyListeners();
       }
+      AnalyticsEvents.dailyBonusClaimed();
       return data["message"] as String? ??
           AppLocalizations.of(context)!.dailyBonusClaimed;
     } on FirebaseFunctionsException catch (e) {
@@ -657,7 +674,15 @@ class AuthState extends AppState {
     // `profile/{uid}` altında `isAdmin` gibi alanlar `UserModel` içinde olmayabilir.
     // RTDB'de `set(...)` tüm child'ları overwrite ettiği için bu alanlar silinip
     // admin flag yanlışlıkla `false`'a düşebiliyor. Bu yüzden merge/update yapıyoruz.
-    kDatabase.child('profile').child(normalizedUserId).update(user.toJson());
+    final data = Map<String, dynamic>.from(user.toJson() as Map);
+    if (!newUser) {
+      // Bakiye, XP, skor ve rol sunucuya ait: istemcideki (eski olabilecek) kopya
+      // sunucunun atomik artışlarını ezmesin. Yalnızca yeni kayıtta başlangıç değerleri yazılır.
+      for (final k in kServerOwnedProfileFields) {
+        data.remove(k);
+      }
+    }
+    kDatabase.child('profile').child(normalizedUserId).update(data);
     _userModel = user;
     if (_profileUserModelList != null) {
       _profileUserModelList!.last = _userModel!;

@@ -73,6 +73,8 @@ exports.deleteAccount = _callables.deleteAccount;
 exports.moderateToldya = _callables.moderateToldya;
 exports.adminResolveToldya = _callables.adminResolveToldya;
 exports.adminDistributeWinningsForToldya = _callables.adminDistributeWinningsForToldya;
+exports.disputeToldya = _callables.disputeToldya;
+exports.adminReviewDispute = _callables.adminReviewDispute;
 
 // --- Zamanlanmış: Toldya batch (kilit + dağıtım + stash) ---
 exports.scheduledToldyaBatchJobs = functions.pubsub

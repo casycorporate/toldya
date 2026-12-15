@@ -20,6 +20,7 @@ import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/toldya_stake_flow.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import 'package:toldya/widgets/toldya/resolution_panel.dart';
 
 class FeedPostDetail extends StatefulWidget {
   FeedPostDetail({Key? key, this.postId}) : super(key: key);
@@ -217,6 +218,7 @@ class _PredictionDetailBody extends StatelessWidget {
             },
           ),
           SizedBox(height: 20),
+          ResolutionPanel(model: model),
           // 3. Oran çubuğu: üstte YES % / NO %, altta bar
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,

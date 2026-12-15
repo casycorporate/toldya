@@ -16,6 +16,7 @@ import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'dart:developer' as developer;
+import 'package:toldya/helper/analytics_events.dart';
 
 final kAnalytics = FirebaseAnalytics.instance;
 final DatabaseReference kDatabase = FirebaseDatabase.instance.ref();
@@ -471,6 +472,11 @@ class Utility {
       {String? text}) async {
     final url = buildShareLink(id).toString();
     final message = (text ?? '').trim();
+    final parts = id.split('/').where((e) => e.isNotEmpty).toList();
+    AnalyticsEvents.shared(
+      contentType: parts.isNotEmpty ? parts.first : 'unknown',
+      itemId: parts.length > 1 ? parts[1] : '',
+    );
     share(message.isEmpty ? url : '$message\n$url', subject: "Toldya");
   }
 

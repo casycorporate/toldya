@@ -24,6 +24,9 @@ class UserModel {
   int? weeklyXp;
   /// Lig tier: Bronze, Silver, Gold, Diamond (backend runWeeklyLeagueReset ile set edilir)
   String? tier;
+  /// Bu haftanın lig grubu (backend yazar; istemci yalnızca okur, toJson'a girmez)
+  String? leagueGroupId;
+  String? leagueWeekId;
   /// Son günlük bonus alım zamanı (ISO string)
   String? lastDailyClaimAt;
   /// Tahmin katılım skoru: Ne kadar isabetli tahminlere katıldı
@@ -96,6 +99,8 @@ class UserModel {
     xp = map["xp"];
     weeklyXp = map["weeklyXp"];
     tier = map["tier"]?.toString();
+    leagueGroupId = map["leagueGroupId"]?.toString();
+    leagueWeekId = map["leagueWeekId"]?.toString();
     lastDailyClaimAt = map["lastDailyClaimAt"];
     predictorScore = map['predictorScore'];
     currentStreak = map['currentStreak'];

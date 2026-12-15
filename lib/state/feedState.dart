@@ -22,6 +22,8 @@ import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as Path;
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'dart:developer' as developer;
+import 'package:toldya/helper/analytics_events.dart';
+import 'package:firebase_app_check/firebase_app_check.dart';
 
 class FeedState extends AppState {
   static const int kFeedPageSize = 10;
@@ -612,6 +614,10 @@ class FeedState extends AppState {
     notifyListeners();
     try {
       await kDatabase.child('toldya').push().set(model.toJson());
+      if (model.parentkey == null && model.childRetoldyaKey == null) {
+        AnalyticsEvents.predictionCreated(
+            hasCriteria: (model.resolutionCriteria ?? '').isNotEmpty);
+      }
     } catch (error) {
       cprint(error, errorIn: 'createToldya');
       rethrow;
@@ -723,6 +729,15 @@ class FeedState extends AppState {
       raw.remove('distributionDone');
       raw.remove('feedResult');
       raw.remove('disputeUserIds');
+      // Katılım listeleri ve sayaçları yalnızca submitStake yazar; eski bir kopyayla
+      // yazmak arada yapılan katılımları silerdi (ör. tahmin metnini düzenlerken).
+      raw.remove('likeList');
+      raw.remove('unlikeList');
+      raw.remove('likeCount');
+      raw.remove('unlikeCount');
+      // Kriter yalnızca oluştururken yazılır; katılımlardan sonra değiştirilemez.
+      raw.remove('resolutionCriteria');
+      raw.remove('resolutionCriteriaSourceUrl');
       raw.remove('challengeeUserId');
       raw.remove('parentkey');
       raw.remove('childRetoldyaKey');
@@ -737,40 +752,6 @@ class FeedState extends AppState {
       cprint(error, errorIn: 'updateToldya');
       rethrow;
     }
-  }
-
-  /// Pari-Mutuel: Kazananlara token dağıtımı
-  /// Kazanç = (Kişisel puan / Kazanan tarafın toplam puanı) × (Toplam havuz × (1 - komisyon))
-  Future<void> distributeWinnings(FeedModel model, AuthState authState) async {
-    if (model.distributionDone == true) return;
-    final winningList = model.feedResult == FeedResult.feedResultlike
-        ? (model.likeList ?? [])
-        : (model.unlikeList ?? []);
-    if (winningList.isEmpty) return;
-    final totalPool = sumOfVote(model.likeList ?? []) + sumOfVote(model.unlikeList ?? []);
-    if (totalPool == 0) return;
-    final distributablePool = (totalPool * (1 - AppIcon.commissionRate)).round();
-    final winningTotal = sumOfVote(winningList);
-    if (winningTotal == 0) return;
-    for (final element in winningList) {
-      final userPeg = element.pegCount ?? 0;
-      if (userPeg <= 0) continue;
-      final payout = ((userPeg / winningTotal) * distributablePool).round();
-      final user = await authState.getuserDetail(element.userId ?? '');
-      if (user != null) {
-        user.pegCount = (user.pegCount ?? 0) + payout;
-        authState.createUser(user);
-      }
-    }
-    if (model.userId != null) {
-      final predictor = await authState.getuserDetail(model.userId!);
-      if (predictor != null) {
-        predictor.predictorScore = (predictor.predictorScore ?? 0) + 1;
-        authState.createUser(predictor);
-      }
-    }
-    model.distributionDone = true;
-    await updateToldya(model);
   }
 
   /// (Kullanımdışı – kural: tahmin katılımı yalnızca Cloud Function üzerinden.)
@@ -855,6 +836,12 @@ class FeedState extends AppState {
       }
 
       final uri = Uri.parse('${AppIcon.cloudFunctionsBaseUrl}/submitStake');
+      // App Check zorunlu hale getirildiğinde (K5) bu ham HTTP çağrısı da token taşımalı;
+      // httpsCallable bunu kendisi ekler, burada elle ekliyoruz. Token alınamazsa istek yine gider.
+      String? appCheckToken;
+      try {
+        appCheckToken = await FirebaseAppCheck.instance.getToken();
+      } catch (_) {}
 
       final response = await http
           .post(
@@ -862,6 +849,8 @@ class FeedState extends AppState {
             headers: {
               'Authorization': 'Bearer $idToken',
               'Content-Type': 'application/json',
+              if (appCheckToken != null && appCheckToken.isNotEmpty)
+                'X-Firebase-AppCheck': appCheckToken,
             },
             body: jsonEncode({
               'data': {
@@ -908,6 +897,7 @@ class FeedState extends AppState {
       final newBalance = (data['newBalance'] as num?)?.toInt() ?? 0;
       final newStashBalance = (data['newStashBalance'] as num?)?.toInt() ?? 0;
       authState.updateBalanceFromStake(newBalance, newStashBalance);
+      AnalyticsEvents.stakePlaced(isYes: side == 1, amount: amount);
       notifyListeners();
     } on PlatformException catch (e) {
       developer.log(
@@ -1038,21 +1028,6 @@ class FeedState extends AppState {
           _applyStakeToFeedModel(f, userId, amount, isLike);
         }
       }
-    }
-  }
-
-  addDisputeToToldya(FeedModel model, String userId) {
-    try {
-      model.disputeUserIds ??= [];
-      if (model.disputeUserIds!.contains(userId)) return;
-      model.disputeUserIds!.add(userId);
-      kDatabase
-          .child('toldya')
-          .child(model.key ?? '')
-          .child('disputeUserIds')
-          .set(model.disputeUserIds);
-    } catch (error) {
-      cprint(error, errorIn: 'addDisputeToToldya');
     }
   }
 

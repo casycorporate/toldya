@@ -2,6 +2,7 @@
   "name": "toldya-functions",
   "description": "Firebase Cloud Functions for Toldya - Sosyal Tahmin Pazarı",
   "scripts": {
+    "test": "node --test test/*.test.js",
     "serve": "firebase emulators:start --only functions",
     "shell": "firebase functions:shell",
     "start": "npm run shell",
