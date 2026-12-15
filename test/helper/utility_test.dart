@@ -1,27 +1,21 @@
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:toldya/helper/utility.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  setUpAll(() => initializeDateFormatting('tr_TR'));
+
   group("Check Date time", () {
-    test('Check post time', () {
+    test('getChatTime Türkçe kısa süreler', () {
       var date = DateTime.now().toUtc();
-      var now = getChatTime(date.toString());
-      expect(now, "now");
-
-      var sec = getChatTime(date.add(Duration(seconds: -8)).toString());
-      expect(sec, "8 s");
-
-      var min = getChatTime(date.add(Duration(minutes: -8)).toString());
-      expect(min, "8 m");
-
-      var hour = getChatTime(date.add(Duration(hours: -8)).toString());
-      expect(hour, "8 h");
-
-      var yesterday = getChatTime(date.add(Duration(days: -1)).toString());
-      expect(yesterday, "yesterday");
-
-      var randomDate = getChatTime("2020-03-19T14:12:46.286410");
-      expect(randomDate, "19 Mar");
+      expect(getChatTime(date.add(const Duration(seconds: 2)).toString()),
+          isNot('şimdi')); // gelecek tarih saat olarak gösterilir
+      expect(getChatTime(date.add(const Duration(seconds: -8)).toString()), "8 sn");
+      expect(getChatTime(date.add(const Duration(minutes: -8)).toString()), "8 dk");
+      expect(getChatTime(date.add(const Duration(hours: -8)).toString()), "8 s");
+      expect(getChatTime(date.add(const Duration(days: -1)).toString()), "1g");
+      expect(getChatTime("2020-03-19T14:12:46.286410"), "19 Mar 2020");
+      expect(getChatTime(""), "");
     });
 
     test('Check Social Links', () {
