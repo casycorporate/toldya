@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/theme.dart';
 import 'package:toldya/helper/utility.dart';
@@ -32,6 +33,11 @@ class GoogleLoginButton extends StatelessWidget {
       String message = l10n.googleSignInFailed;
       if (error is FirebaseAuthException) {
         message = localizedFirebaseAuthError(l10n, error);
+      } else if (error is GoogleSignInException) {
+        if (error.code == GoogleSignInExceptionCode.clientConfigurationError ||
+            error.code == GoogleSignInExceptionCode.providerConfigurationError) {
+          message = l10n.googleSignInNotConfigured;
+        }
       } else if (error is PlatformException) {
         if (error.code == 'sign_in_failed' && error.message?.contains('10') == true) {
           message = l10n.googleSignInNotConfigured;

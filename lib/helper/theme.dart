@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Tasarım: Minimalist 2024–2025, flat/hafif depth. 8px grid, dark öncelikli.
 /// Doküman: docs/ui_redesign_prompts.md

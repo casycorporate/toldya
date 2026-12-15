@@ -7,12 +7,11 @@ import 'package:firebase_database/firebase_database.dart';
 import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/theme.dart';
 import 'package:toldya/state/searchState.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:flutter_picker/PickerLocalizationsDelegate.dart';
+import 'package:flutter_picker/flutter_picker.dart';
 import 'helper/routes.dart';
 import 'state/appState.dart';
 import 'package:provider/provider.dart';
@@ -165,11 +164,14 @@ class _MyAppState extends State<MyApp> {
             onGenerateRoute: (settings) => Routes.onGenerateRoute(settings),
             onUnknownRoute: (settings) => Routes.onUnknownRoute(settings),
             initialRoute: "SplashPage",
+            // material_ui'ye geçmemiş paketler (flutter_picker, sign_in_with_apple,
+            // google_sign_in...) eski Theme/MaterialLocalizations'ı okur; köprü
+            // bunları uygulamanın temasıyla besler.
+            builder: (context, child) =>
+                MaterialUiCompatibilityBridge(child: child!),
             localizationsDelegates: const [
               AppLocalizations.delegate,
-              GlobalMaterialLocalizations.delegate,
-              GlobalWidgetsLocalizations.delegate,
-              GlobalCupertinoLocalizations.delegate,
+              ...GlobalMaterialLocalizations.delegates,
               PickerLocalizationsDelegate.delegate,
             ],
             supportedLocales: AppLocalizations.supportedLocales,

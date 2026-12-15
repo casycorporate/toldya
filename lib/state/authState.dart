@@ -8,7 +8,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
@@ -48,7 +48,14 @@ class AuthState extends AppState {
   String userId = '';
   Future<User?>? _getCurrentUserInFlight;
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
-  final GoogleSignIn _googleSignIn = GoogleSignIn();
+  final GoogleSignIn _googleSignIn = GoogleSignIn.instance;
+
+  /// google_sign_in 7+: `initialize` uygulama ömründe bir kez çağrılmalı.
+  /// Android'de serverClientId google-services.json'dan, iOS'ta GIDClientID
+  /// Info.plist'ten okunur.
+  static Future<void>? _googleSignInInit;
+  Future<void> _ensureGoogleSignInInitialized() =>
+      _googleSignInInit ??= _googleSignIn.initialize();
   final FirebaseStorage _firebaseStorage = FirebaseStorage.instance;
   dabase.Query? _profileQuery;
   dabase.DatabaseReference? _mutedPostIdsRef;
@@ -163,7 +170,7 @@ class AuthState extends AppState {
     user = null;
     _profileUserModelList = null;
     if (isSignInWithGoogle) {
-      _googleSignIn.signOut();
+      _ensureGoogleSignInInitialized().then((_) => _googleSignIn.signOut());
       logEvent('google_logout');
     }
     _firebaseAuth.signOut();
@@ -291,15 +298,21 @@ class AuthState extends AppState {
     try {
       /// Record log in firebase kAnalytics about Google login
       kAnalytics.logLogin(loginMethod: 'google_login');
-      final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
-      if (googleUser == null) {
-        throw Exception('Google login cancelled by user');
+      await _ensureGoogleSignInInitialized();
+      final GoogleSignInAccount googleUser;
+      try {
+        googleUser = await _googleSignIn.authenticate();
+      } on GoogleSignInException catch (e) {
+        if (e.code == GoogleSignInExceptionCode.canceled) {
+          throw Exception('Google login cancelled by user');
+        }
+        rethrow;
       }
-      final GoogleSignInAuthentication googleAuth =
-          await googleUser.authentication;
+      final GoogleSignInAuthentication googleAuth = googleUser.authentication;
 
+      // Firebase için idToken yeterli; 7.x'te accessToken ayrı bir yetkilendirme
+      // adımı gerektiriyor ve kullanılmıyor.
       final AuthCredential credential = GoogleAuthProvider.credential(
-        accessToken: googleAuth.accessToken,
         idToken: googleAuth.idToken,
       );
       user = (await _firebaseAuth.signInWithCredential(credential)).user;
