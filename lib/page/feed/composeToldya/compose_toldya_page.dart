@@ -343,12 +343,6 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
       }
       debugPrint("[FeedDebug] Compose: post published, toldyaKey=${toldyaModel.key ?? 'unknown'}");
 
-      if (!widget.isToldya) {
-        await Provider.of<ComposeToldyaState>(context, listen: false)
-            .sendNotification(
-                toldyaModel, Provider.of<SearchState>(context, listen: false));
-      }
-
       if (!mounted) return;
       kScreenloader.hideLoader();
       final l10n = AppLocalizations.of(context)!;

@@ -1,9 +1,12 @@
-const functions = require("firebase-functions");
+const functions = require("firebase-functions/v1");
 const admin = require("firebase-admin");
 
 // Cloud Functions ortamında default app yoksa hemen başlat (soğuk start'ta "default app does not exist" önlenir).
+// databaseURL, Cloud Functions ortamında FIREBASE_CONFIG'ten otomatik gelir. functions.config() (Runtime Config)
+// Mart 2027'de kapandığı ve firebase-functions v7'de kaldırıldığı için artık kullanılmıyor; gerekirse
+// DATABASE_URL, functions/.env dosyasıyla verilebilir.
 if (!admin.apps.length) {
-  const dbUrl = process.env.DATABASE_URL || functions.config().db?.url;
+  const dbUrl = process.env.DATABASE_URL;
   if (dbUrl) admin.initializeApp({ databaseURL: dbUrl });
   else admin.initializeApp();
 }

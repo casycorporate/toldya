@@ -10,7 +10,7 @@
  * - notification/{userId}/{toldyaId} → submitStake callable yazınca type: Like/UnLike (tahmin sahibine yeni katılım)
  */
 
-const functions = require("firebase-functions");
+const functions = require("firebase-functions/v1");
 const admin = require("firebase-admin");
 
 const STATU_OK = 2;
@@ -233,3 +233,39 @@ exports.onToldyaRejectedByAdmin = functions.database
     }
   });
 
+
+/**
+ * Sohbet mesajı: chats/{channelId}/{messageId} oluşturulduğunda alıcıya FCM.
+ * Eskiden istemci bu bildirimi kapatılmış legacy FCM API'si (fcm/send + server key) ile gönderiyordu.
+ * Tetikleyici: chats/{channelId}/{messageId} onCreate
+ */
+exports.onChatMessageCreated = functions.database
+  .ref("chats/{channelId}/{messageId}")
+  .onCreate(async (snap, context) => {
+    const msg = snap.val();
+    if (!msg || typeof msg !== "object") return null;
+    const receiverId = msg.receiverId && String(msg.receiverId).trim();
+    const senderId = msg.sender_id && String(msg.sender_id).trim();
+    if (!receiverId || !senderId || receiverId === senderId) return null;
+
+    const senderName = (msg.senderName && String(msg.senderName).trim()) || "Toldya";
+    const text = msg.message ? String(msg.message).trim() : "";
+    const notifBody = text.length > 120 ? text.substring(0, 120) + "…" : text;
+    const dataPayload = {
+      type: "NotificationType.Message",
+      id: senderId,
+      senderId: senderId,
+      receiverId: receiverId,
+    };
+
+    try {
+      const token = await getFcmToken(receiverId);
+      if (!token) return null;
+      const ok = await sendFcm(token, senderName, notifBody, dataPayload);
+      console.log("[onChatMessageCreated] channel=" + context.params.channelId + ", ok=" + ok);
+      return null;
+    } catch (e) {
+      console.error("[onChatMessageCreated] error", e.message || e);
+      return null;
+    }
+  });

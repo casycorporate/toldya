@@ -1,7 +1,7 @@
 {
   "functions": {
     "source": "functions",
-    "runtime": "nodejs20",
+    "runtime": "nodejs22",
     "predeploy": [],
     "ignore": [
       "node_modules",
@@ -49,6 +49,14 @@
       {
         "source": "/password-reset-done",
         "destination": "/auth/password-reset-done/index.html"
+      },
+      {
+        "source": "/toldya/**",
+        "destination": "/open/index.html"
+      },
+      {
+        "source": "/profile/**",
+        "destination": "/open/index.html"
       },
       {
         "source": "**",

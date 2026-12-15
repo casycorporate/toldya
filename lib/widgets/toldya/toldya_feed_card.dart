@@ -1,6 +1,5 @@
 import 'package:toldya/model/user.dart';
 import 'package:toldya/state/authState.dart';
-import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
@@ -213,12 +212,7 @@ class _ToldyaBody extends StatelessWidget {
       Utility.createLinkToShare(
         context,
         "toldya/${model.key}",
-        socialMetaTagParameters: SocialMetaTagParameters(
-            description: model.description ??
-                AppLocalizations.of(context)!.sharedPredictionDescription(model.user?.displayName ?? ''),
-            title: AppLocalizations.of(context)!.appTitle,
-            imageUrl: Uri.parse(
-                "https://play-lh.googleusercontent.com/e66XMuvW5hZ7HnFf8R_lcA3TFgkxm0SuyaMsBs3KENijNHZlogUAjxeu9COqsejV5w=s180-rw")),
+        text: model.description,
       );
     }
 
@@ -459,12 +453,7 @@ class _ToldyaDetailBody extends StatelessWidget {
       Utility.createLinkToShare(
         context,
         "toldya/${model.key}",
-        socialMetaTagParameters: SocialMetaTagParameters(
-            description: model.description ??
-                AppLocalizations.of(context)!.sharedPredictionDescription(model.user?.displayName ?? ''),
-            title: AppLocalizations.of(context)!.appTitle,
-            imageUrl: Uri.parse(
-                "https://play-lh.googleusercontent.com/e66XMuvW5hZ7HnFf8R_lcA3TFgkxm0SuyaMsBs3KENijNHZlogUAjxeu9COqsejV5w=s180-rw")),
+        text: model.description,
       );
     }
     Widget _userAvater(String userId) {

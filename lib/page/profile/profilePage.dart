@@ -1,4 +1,3 @@
-import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
@@ -178,10 +177,7 @@ class _ProfilePageState extends State<ProfilePage>
     Utility.createLinkToShare(
       context,
       "profile/${user.userId ?? ''}",
-      socialMetaTagParameters: SocialMetaTagParameters(
-          description: user.bio ?? AppLocalizations.of(context)!.profileShareDescription(user.displayName ?? ''),
-          title: AppLocalizations.of(context)!.profileShareTitle(user.displayName ?? ''),
-          imageUrl: Uri.parse(user.profilePic ?? '')),
+      text: AppLocalizations.of(context)!.profileShareTitle(user.displayName ?? ''),
     );
   }
 

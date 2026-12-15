@@ -7,7 +7,9 @@
         "paths": [
           "/email-verified*",
           "/password-reset-done*",
-          "/auth/verified*"
+          "/auth/verified*",
+          "/toldya/*",
+          "/profile/*"
         ]
       }
     ]

@@ -142,15 +142,6 @@ class _HomePageState extends State<HomePage> {
     /// It will update fcm token in database
     /// fcm token is required to send firebase notification
     // state.updateFCMToken();
-
-    /// It get fcm server key
-    /// Server key is required to configure firebase notification
-    /// Without fcm server notification can not be sent
-    // Defer to avoid blocking startup frame budget.
-    Future.delayed(const Duration(milliseconds: 250), () {
-      if (!mounted) return;
-      chatState.getFCMServerKey();
-    });
   }
 
   /// On app launch it checks if app is launch by tapping on notification from notification tray
