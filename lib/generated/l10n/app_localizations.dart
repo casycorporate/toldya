@@ -4074,6 +4074,30 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Kaynak linki · isteğe bağlı'**
   String get composeCriteriaSourceHint;
+
+  /// No description provided for @statuCancelledRefunded.
+  ///
+  /// In tr, this message translates to:
+  /// **'İptal edildi, puanlar iade edildi'**
+  String get statuCancelledRefunded;
+
+  /// No description provided for @resolutionCancelledTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahmin iptal edildi'**
+  String get resolutionCancelledTitle;
+
+  /// No description provided for @resolutionCancelledInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu tahmin süresi içinde sonuçlandırılamadığı için iptal edildi. Ayrılan tüm puanlar sahiplerine iade edildi.'**
+  String get resolutionCancelledInfo;
+
+  /// No description provided for @resolutionCancelledRefundPending.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu tahmin süresi içinde sonuçlandırılamadığı için iptal edildi. Puanlar iade ediliyor.'**
+  String get resolutionCancelledRefundPending;
 }
 
 class _AppLocalizationsDelegate

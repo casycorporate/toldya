@@ -162,6 +162,7 @@ class AuthState extends AppState {
 
   /// Logout from device
   void logoutCallback() {
+    final previousUserId = userId;
     unawaited(_cancelProfileDatabaseListeners());
     authStatus = AuthStatus.NOT_LOGGED_IN;
     userId = '';
@@ -172,7 +173,11 @@ class AuthState extends AppState {
       _ensureGoogleSignInInitialized().then((_) => _googleSignIn.signOut());
       logEvent('google_logout');
     }
-    _firebaseAuth.signOut();
+    // FID silme yazması oturum açıkken yapılmalı (RTDB kuralları); en çok 3 sn beklenir.
+    unawaited(NotificationService.instance
+        .clearFidForUser(previousUserId)
+        .timeout(const Duration(seconds: 3), onTimeout: () {})
+        .whenComplete(() => _firebaseAuth.signOut()));
     notifyListeners();
   }
 

@@ -7,7 +7,7 @@
  *
  * RTDB yapısı (mevcut):
  * - profile/{userId}           → fcmFid, fcmToken (eski), displayName, ...
- * - toldya/{toldyaId}          → statu (0=Live, 5=Locked, 2=Ok), feedResult, userId (creator), description, likeList, unlikeList
+ * - toldya/{toldyaId}          → statu (0=Live, 5=Locked, 2=Ok, 8=Cancelled), feedResult, userId (creator), description, likeList, unlikeList
  * - notification/{userId}/{toldyaId} → submitStake callable yazınca type: Like/UnLike (tahmin sahibine yeni katılım)
  */
 
@@ -252,6 +252,76 @@ exports.onToldyaRejectedByAdmin = functions.database
   });
 
 
+const STATU_CANCELLED = 8;
+
+/**
+ * Süre aşımıyla iptal edilen tahmin için gönderilecek kişiye özel bildirimler (saf, testli).
+ * Katılımcılara iade edilen puan, katılmamış tahmin sahibine kısa bilgi.
+ * @returns {Array<{userId: string, title: string, body: string}>}
+ */
+function buildCancellationMessages(toldya) {
+  if (!toldya || typeof toldya !== "object") return [];
+  const title = (toldya.description && String(toldya.description).trim()) || "Tahmin";
+  const shortTitle = `'${title.substring(0, 50)}${title.length > 50 ? "…" : ""}'`;
+  const refunds = new Map();
+  const asList = (v) => (Array.isArray(v) ? v : v && typeof v === "object" ? Object.values(v) : []);
+  for (const e of [...asList(toldya.likeList), ...asList(toldya.unlikeList)]) {
+    const uid = e && String(e.userId || e).trim();
+    const peg = e && Number.isFinite(Number(e.pegCount)) ? Math.max(0, Math.floor(Number(e.pegCount))) : 0;
+    if (!uid) continue;
+    refunds.set(uid, (refunds.get(uid) || 0) + peg);
+  }
+  const out = [];
+  for (const [userId, amount] of refunds) {
+    out.push({
+      userId,
+      title: "Tahmin iptal edildi, puanların iade edildi",
+      body: amount > 0
+        ? `${shortTitle} süresi içinde sonuçlandırılamadı. Ayırdığın ${amount} puan hesabına geri yüklendi.`
+        : `${shortTitle} süresi içinde sonuçlandırılamadı ve iptal edildi.`,
+    });
+  }
+  const ownerId = toldya.userId && String(toldya.userId).trim();
+  if (ownerId && !refunds.has(ownerId)) {
+    out.push({
+      userId: ownerId,
+      title: "Tahminin iptal edildi",
+      body: `${shortTitle} süresi içinde sonuçlandırılamadığı için iptal edildi; katılımcıların puanları iade edildi.`,
+    });
+  }
+  return out;
+}
+
+/**
+ * Süre aşımı iptali: iade yazıldığında (refundDone false → true, statu 8) katılımcılara ve sahibine FCM.
+ * Tetikleyici: toldya/{toldyaId} onUpdate
+ */
+exports.onPredictionCancelled = functions.database
+  .ref("toldya/{toldyaId}")
+  .onUpdate(async (change, context) => {
+    const toldyaId = context.params.toldyaId;
+    const before = change.before.val();
+    const after = change.after.val();
+    if (!after || after.parentkey) return null;
+    if (Number(after.statu) !== STATU_CANCELLED || after.refundDone !== true) return null;
+    if (before && before.refundDone === true) return null;
+
+    const dataPayload = { type: "toldya", id: toldyaId, toldyaId: toldyaId, legacyType: "prediction_cancelled" };
+    try {
+      let sent = 0;
+      const messages = buildCancellationMessages(after);
+      for (const m of messages) {
+        const target = await getFcmTarget(m.userId);
+        if (target && (await sendFcm(target, m.title, m.body, dataPayload))) sent++;
+      }
+      console.log("[onPredictionCancelled] toldyaId=" + toldyaId + ", hedef=" + messages.length + ", gönderilen=" + sent);
+      return null;
+    } catch (e) {
+      console.error("[onPredictionCancelled] error", toldyaId, e.message || e);
+      return null;
+    }
+  });
+
 /**
  * Sohbet mesajı: chats/{channelId}/{messageId} oluşturulduğunda alıcıya FCM.
  * Eskiden istemci bu bildirimi kapatılmış legacy FCM API'si (fcm/send + server key) ile gönderiyordu.
@@ -290,3 +360,4 @@ exports.onChatMessageCreated = functions.database
 
 // Testler için.
 exports.pickFcmTarget = pickFcmTarget;
+exports.buildCancellationMessages = buildCancellationMessages;

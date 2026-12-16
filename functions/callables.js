@@ -14,6 +14,7 @@ const {
   STATU_OK,
   STATU_PENDING_ADMIN_REVIEW,
   STATU_REJECTED_BY_ADMIN,
+  STATU_CANCELLED,
   FEED_RESULT_LIKE,
   FEED_RESULT_UNLIKE,
   POOL_THRESHOLD,
@@ -557,6 +558,9 @@ function registerCallables(functions) {
     if (cur.feedResult != null) throw new functions.https.HttpsError("already-exists", "Zaten sonuçlandırılmış.");
 
     const statu = Number(cur.statu);
+    if (statu === STATU_CANCELLED) {
+      throw new functions.https.HttpsError("failed-precondition", "Tahmin süre aşımıyla iptal edildi, puanlar iade edildi.");
+    }
     if (statu !== STATU_LOCKED && statu !== 1 && statu !== STATU_OK) {
       throw new functions.https.HttpsError("failed-precondition", "Tahmin sonuçlandırma için uygun değil.");
     }
@@ -572,14 +576,36 @@ function registerCallables(functions) {
     } catch (e) {
       throw disputeError(functions, e);
     }
-    await toldyaRef.update(deepSanitize({
+    const fields = deepSanitize({
       feedResult,
       statu: STATU_OK,
       resolutionSource: "manual_admin",
       resolutionBy: uid,
       resolvedAt: new Date(nowMs).toISOString(),
       ...extra,
-    }));
+    });
+    // Okuma ile yazma arasında AI ajanı sonucu girmiş ya da tahmin süre aşımıyla iptal edilip puanlar
+    // iade edilmiş olabilir (auto_cancel.js). Transaction yalnız hâlâ sonuç bekliyorsa yazar.
+    let conflict = null;
+    const tx = await toldyaRef.transaction((t) => {
+      conflict = null;
+      if (t === null) return null;
+      if (t.feedResult != null) {
+        conflict = "already_resolved";
+        return undefined;
+      }
+      const s = Number(t.statu);
+      if (s !== STATU_LOCKED && s !== 1 && s !== STATU_OK) {
+        conflict = s === STATU_CANCELLED ? "cancelled" : "wrong_statu";
+        return undefined;
+      }
+      return { ...t, ...fields };
+    });
+    if (conflict === "already_resolved") throw new functions.https.HttpsError("already-exists", "Zaten sonuçlandırılmış.");
+    if (conflict === "cancelled") {
+      throw new functions.https.HttpsError("failed-precondition", "Tahmin süre aşımıyla iptal edildi, puanlar iade edildi.");
+    }
+    if (!tx.committed || conflict) throw new functions.https.HttpsError("failed-precondition", "Tahmin sonuçlandırma için uygun değil.");
 
     return { ok: true, toldyaId, feedResult, statu: STATU_OK };
   }));

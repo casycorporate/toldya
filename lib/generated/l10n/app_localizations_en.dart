@@ -2209,4 +2209,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get composeCriteriaSourceHint => 'Source link · optional';
+
+  @override
+  String get statuCancelledRefunded => 'Cancelled, points refunded';
+
+  @override
+  String get resolutionCancelledTitle => 'Prediction cancelled';
+
+  @override
+  String get resolutionCancelledInfo =>
+      'This prediction could not be resolved in time, so it was cancelled. All staked points have been returned.';
+
+  @override
+  String get resolutionCancelledRefundPending =>
+      'This prediction could not be resolved in time, so it was cancelled. Points are being returned.';
 }

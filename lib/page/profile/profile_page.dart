@@ -33,7 +33,8 @@ bool _profileListStatuIsPastParticipation(int? s) {
   return s == Statu.statusOk ||
       s == Statu.statusComplete ||
       s == Statu.statusDenied ||
-      s == Statu.statusRejectedByAdmin;
+      s == Statu.statusRejectedByAdmin ||
+      s == Statu.statusCancelled;
 }
 
 List<FeedModel> _createdToldyasByStatus({
@@ -834,8 +835,8 @@ class _ProfilePageState extends State<ProfilePage>
               return s == Statu.statusLive || s == Statu.statusLocked;
             case 1: // Bekleyen: yönetici incelemesi (statu 1, 6)
               return s == Statu.statusPending || s == Statu.statusPendingAdminReview;
-            case 2: // Tamamlanan: onaylanmış / sonuçlanmış (statu 2, 4) — "bitmiş" burada
-              return s == Statu.statusOk || s == Statu.statusComplete;
+            case 2: // Tamamlanan: sonuçlanmış (statu 2, 4) ya da süre aşımıyla iptal + iade (8)
+              return s == Statu.statusOk || s == Statu.statusComplete || s == Statu.statusCancelled;
             case 3: // Reddedilen: yönetici reddi (statu 3, 7)
               return s == Statu.statusDenied || s == Statu.statusRejectedByAdmin;
             case 4: // Kilitli: katılım kapandı, sonuç bekleniyor (statu 5)
@@ -858,7 +859,8 @@ class _ProfilePageState extends State<ProfilePage>
             final s = parseStatu(x.statu);
             if (s == null) return false;
             return s == Statu.statusLive || s == Statu.statusOk ||
-                s == Statu.statusLocked || s == Statu.statusComplete;
+                s == Statu.statusLocked || s == Statu.statusComplete ||
+                s == Statu.statusCancelled;
           })
           .toList();
     }

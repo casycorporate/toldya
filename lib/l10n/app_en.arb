@@ -722,5 +722,9 @@
   "disputeDialogTitle": "Dispute the result",
   "disputeDialogHint": "Why is it wrong? Add a source if you have one (at least 5 characters)",
   "composeCriteriaHint": "How will it resolve? (e.g. official score) · optional",
-  "composeCriteriaSourceHint": "Source link · optional"
+  "composeCriteriaSourceHint": "Source link · optional",
+  "statuCancelledRefunded": "Cancelled, points refunded",
+  "resolutionCancelledTitle": "Prediction cancelled",
+  "resolutionCancelledInfo": "This prediction could not be resolved in time, so it was cancelled. All staked points have been returned.",
+  "resolutionCancelledRefundPending": "This prediction could not be resolved in time, so it was cancelled. Points are being returned."
 }
