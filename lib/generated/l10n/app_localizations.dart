@@ -3865,6 +3865,84 @@ abstract class AppLocalizations {
   /// **'Sonuç kaydedildi. 24 saatlik itiraz süresinden sonra puanlar otomatik dağıtılır.'**
   String get adminResolveSavedWindow;
 
+  /// No description provided for @resolutionByAiAgent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu sonucu AI ajanı web kaynaklarına bakarak girdi. Yanlışsa itiraz edebilirsin.'**
+  String get resolutionByAiAgent;
+
+  /// No description provided for @adminAiTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'AI önerisi'**
+  String get adminAiTitle;
+
+  /// No description provided for @adminAiAsk.
+  ///
+  /// In tr, this message translates to:
+  /// **'AI\'a sor'**
+  String get adminAiAsk;
+
+  /// No description provided for @adminAiAskAgain.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar sor'**
+  String get adminAiAskAgain;
+
+  /// No description provided for @adminAiUseSuggestion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öneriyi forma aktar'**
+  String get adminAiUseSuggestion;
+
+  /// No description provided for @adminAiVerdictYes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Evet'**
+  String get adminAiVerdictYes;
+
+  /// No description provided for @adminAiVerdictNo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hayır'**
+  String get adminAiVerdictNo;
+
+  /// No description provided for @adminAiVerdictUnclear.
+  ///
+  /// In tr, this message translates to:
+  /// **'Belirsiz'**
+  String get adminAiVerdictUnclear;
+
+  /// No description provided for @adminAiConfidence.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güven: %{percent}'**
+  String adminAiConfidence(int percent);
+
+  /// No description provided for @adminAiSourceUnverified.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uyarı: bu link ajanın aramada gördüğü sayfalar arasında yok, kontrol edin.'**
+  String get adminAiSourceUnverified;
+
+  /// No description provided for @adminAiError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son AI denemesi başarısız: {message}'**
+  String adminAiError(String message);
+
+  /// No description provided for @adminAiAutoResolved.
+  ///
+  /// In tr, this message translates to:
+  /// **'AI sonucu girdi. 24 saatlik itiraz süresinden sonra puanlar dağıtılır.'**
+  String get adminAiAutoResolved;
+
+  /// No description provided for @adminAiRunning.
+  ///
+  /// In tr, this message translates to:
+  /// **'AI araştırıyor, 1-3 dakika sürebilir…'**
+  String get adminAiRunning;
+
   /// No description provided for @adminDisputeReviewTitle.
   ///
   /// In tr, this message translates to:

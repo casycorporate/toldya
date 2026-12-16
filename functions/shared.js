@@ -4,6 +4,7 @@ const functions = require("firebase-functions/v1");
 const { initializeApp, getApps } = require("firebase-admin/app");
 const { getDatabase, ServerValue } = require("firebase-admin/database");
 const { getAuth } = require("firebase-admin/auth");
+const { cleanText } = require("./text");
 
 // Cloud Functions ortamında default app yoksa hemen başlat (soğuk start'ta "default app does not exist" önlenir).
 // databaseURL, Cloud Functions ortamında FIREBASE_CONFIG'ten otomatik gelir. functions.config() (Runtime Config)
@@ -32,7 +33,11 @@ const STATU_REJECTED_BY_ADMIN = 7;
 const FEED_RESULT_LIKE = 1; // Evet
 const FEED_RESULT_UNLIKE = 2; // Hayır
 
-/** BOM (U+FEFF) ve 255+ kodlu karakterleri kaldırır; ByteString/Firebase hatasını önler. */
+/**
+ * BOM (U+FEFF) ve 255+ kodlu karakterleri kaldırır; ByteString/Firebase hatasını önler.
+ * Yalnızca id, uid, yol gibi değerler için. Kullanıcı metninde ş, ğ, ı, İ'yi boşluğa çevirir;
+ * metinler için cleanText kullanın.
+ */
 function safeString(str) {
   if (str == null) return "";
   let s = String(str).replace(/\uFEFF/g, "");
@@ -44,10 +49,13 @@ function safeString(str) {
   return out;
 }
 
-/** Objeyi Firebase'e yazmadan önce tüm string değerleri temizler (iç içe dahil). */
+/**
+ * Objeyi Firebase'e yazmadan önce tüm string değerlerden BOM ve kontrol karakterlerini atar
+ * (iç içe dahil). Türkçe karakterler korunur: RTDB değerleri JSON gövdesinde gider, header'da değil.
+ */
 function deepSanitize(val) {
   if (val == null) return val;
-  if (typeof val === "string") return safeString(val);
+  if (typeof val === "string") return cleanText(val);
   if (Array.isArray(val)) return val.map(deepSanitize);
   if (typeof val === "object") {
     const out = {};
@@ -91,6 +99,7 @@ module.exports = {
   getAuth,
   getDb,
   safeString,
+  cleanText,
   deepSanitize,
   sumOfVote,
   getRankMultiplier,

@@ -2086,6 +2086,52 @@ class AppLocalizationsEn extends AppLocalizations {
       'Result saved. Points are distributed automatically after the 24-hour dispute window.';
 
   @override
+  String get resolutionByAiAgent =>
+      'An AI agent set this result from web sources. If it\'s wrong, you can dispute it.';
+
+  @override
+  String get adminAiTitle => 'AI suggestion';
+
+  @override
+  String get adminAiAsk => 'Ask AI';
+
+  @override
+  String get adminAiAskAgain => 'Ask again';
+
+  @override
+  String get adminAiUseSuggestion => 'Fill form with suggestion';
+
+  @override
+  String get adminAiVerdictYes => 'Yes';
+
+  @override
+  String get adminAiVerdictNo => 'No';
+
+  @override
+  String get adminAiVerdictUnclear => 'Unclear';
+
+  @override
+  String adminAiConfidence(int percent) {
+    return 'Confidence: $percent%';
+  }
+
+  @override
+  String get adminAiSourceUnverified =>
+      'Warning: the agent did not see this link in its searches, check it.';
+
+  @override
+  String adminAiError(String message) {
+    return 'Last AI attempt failed: $message';
+  }
+
+  @override
+  String get adminAiAutoResolved =>
+      'AI resolved it. Points are paid out after the 24-hour dispute window.';
+
+  @override
+  String get adminAiRunning => 'AI is researching, this can take 1-3 minutes…';
+
+  @override
   String get adminDisputeReviewTitle => 'Disputes under review';
 
   @override
