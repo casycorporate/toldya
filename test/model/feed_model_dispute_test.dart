@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:toldya/model/feedModel.dart';
+import 'package:toldya/model/feed_model.dart';
 
 FeedModel _resolved({String? status, Map? disputes, bool done = false}) => FeedModel.fromJson({
       'userId': 'owner',

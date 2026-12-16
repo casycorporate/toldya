@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:toldya/model/feedModel.dart';
-import 'package:toldya/model/userPegModel.dart';
+import 'package:toldya/model/feed_model.dart';
+import 'package:toldya/model/user_peg_model.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_database/firebase_database.dart';
@@ -10,8 +10,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
-import 'package:toldya/widgets/customWidgets.dart';
-import 'package:toldya/widgets/newWidget/customLoader.dart';
+import 'package:toldya/widgets/custom_widgets.dart';
+import 'package:toldya/widgets/newWidget/custom_loader.dart';
 import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';

@@ -4,10 +4,10 @@ import 'package:flutter/services.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
 import 'package:toldya/helper/theme.dart';
-import 'package:toldya/state/authState.dart';
-import 'package:toldya/widgets/customWidgets.dart';
-import 'package:toldya/widgets/newWidget/customUrlText.dart';
-import 'package:toldya/widgets/rank/rankBadgeWidget.dart';
+import 'package:toldya/state/auth_state.dart';
+import 'package:toldya/widgets/custom_widgets.dart';
+import 'package:toldya/widgets/newWidget/custom_url_text.dart';
+import 'package:toldya/widgets/rank/rank_badge_widget.dart';
 import 'package:toldya/widgets/toldya_logo.dart';
 import 'package:provider/provider.dart';
 

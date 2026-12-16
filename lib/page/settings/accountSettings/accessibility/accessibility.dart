@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/theme.dart';
-import 'package:toldya/page/settings/widgets/headerWidget.dart';
-import 'package:toldya/page/settings/widgets/settingsRowWidget.dart';
-import 'package:toldya/widgets/customAppBar.dart';
-import 'package:toldya/widgets/customWidgets.dart';
+import 'package:toldya/page/settings/widgets/header_widget.dart';
+import 'package:toldya/page/settings/widgets/settings_row_widget.dart';
+import 'package:toldya/widgets/custom_app_bar.dart';
+import 'package:toldya/widgets/custom_widgets.dart';
 import 'package:toldya/widgets/newWidget/title_text.dart';
 
 class AccessibilityPage extends StatelessWidget {

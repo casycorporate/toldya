@@ -4,7 +4,7 @@ import 'package:toldya/helper/utility.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:rxdart/rxdart.dart';
 
-import '../model/PushNotificationModel.dart';
+import '../model/push_notification_model.dart';
 
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   // If you're going to use other Firebase services in the background, such as Firestore,

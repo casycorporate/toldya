@@ -1,0 +1,149 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:toldya/generated/l10n/app_localizations.dart';
+import 'package:toldya/helper/theme.dart';
+import 'package:toldya/state/app_state.dart';
+import 'package:provider/provider.dart';
+
+class BottomMenubar extends StatefulWidget{
+  final IconData? iconData;
+  final PageController? pageController;
+  const BottomMenubar({super.key, this.pageController, this.iconData});
+  @override
+  State<BottomMenubar> createState() => _BottomMenubarState();
+}
+class _BottomMenubarState extends State<BottomMenubar>  with TickerProviderStateMixin{
+
+  @override
+  void initState() {
+    // _controller = AnimationController(
+    //   vsync:this ,
+    //   duration: Duration(milliseconds: 1000),
+    // );
+    // animation = CurvedAnimation(
+    //   parent: _controller,
+    //   curve: Curves.easeIn,
+    // );
+    // _controller.forward();
+    super.initState();
+    
+  }
+  // @override
+  // void didUpdateWidget(BottomMenubar oldWidget) {
+  //   super.didUpdateWidget(oldWidget);
+  //   if (oldWidget.iconData != widget.iconData) {
+  //     _startAnimation();
+  //   }
+  // }
+  // _startAnimation() {
+  //   _controller = AnimationController(
+  //     vsync:this ,
+  //     duration: Duration(milliseconds: 1000),
+  //   );
+  //   animation = CurvedAnimation(
+  //     parent: _controller,
+  //     curve: Curves.easeIn,
+  //   );
+  //   _controller.forward();
+  // }
+  @override
+  void dispose() {
+    // _controller.dispose();
+    super.dispose();
+  }
+  final iconList = <IconData>[
+    Icons.home_outlined,
+    Icons.person_outline,
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final labels = <String>[
+      l10n.bottomNavHome,
+      l10n.bottomNavProfile,
+    ];
+    var state = Provider.of<AppState>(context);
+    final barColor = Manset.paper;
+    return BottomAppBar(
+      shape: const CircularNotchedRectangle(),
+      notchMargin: 10,
+      clipBehavior: Clip.antiAlias,
+      elevation: 0,
+      color: barColor,
+      child: Container(
+        height: 56,
+        decoration: BoxDecoration(
+          border: Border(
+            top: BorderSide(color: Manset.ink, width: 1),
+          ),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  _navIcon(context, state, 0, labels),
+                ],
+              ),
+            ),
+            const SizedBox(width: 64),
+            Expanded(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  _navIcon(context, state, 1, labels),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _navIcon(BuildContext context, AppState state, int index, List<String> labels) {
+    final isActive = state.pageIndex == index;
+    final Color activeColor = Manset.ink;
+    final Color inactiveColor = Manset.muted;
+    final color = isActive ? activeColor : inactiveColor;
+    final content = Column(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Icon(iconList[index], size: 24, color: color),
+        const SizedBox(height: 2),
+        Text(
+          labels[index],
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontSize: 11,
+            fontWeight: isActive ? FontWeight.w700 : FontWeight.w500,
+            height: 1.2,
+            color: color,
+          ),
+        ),
+      ],
+    );
+    return Expanded(
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: () => setState(() => state.setpageIndex = index),
+          child: SizedBox(
+            height: 56,
+            child: Center(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: content,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+

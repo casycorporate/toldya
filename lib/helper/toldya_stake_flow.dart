@@ -4,9 +4,9 @@ import 'package:provider/provider.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/enum.dart';
 import 'package:toldya/helper/utility.dart';
-import 'package:toldya/model/feedModel.dart';
-import 'package:toldya/state/authState.dart';
-import 'package:toldya/state/feedState.dart';
+import 'package:toldya/model/feed_model.dart';
+import 'package:toldya/state/auth_state.dart';
+import 'package:toldya/state/feed_state.dart';
 import 'package:toldya/widgets/toldya/widgets/toldya_bottom_sheet.dart';
 
 /// Tahmin (token) akışı: kontroller + miktar sayfası (detay navigasyonu yok).

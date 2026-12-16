@@ -1,0 +1,24 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:toldya/widgets/newWidget/custom_url_text.dart';
+
+class HeaderWidget extends StatelessWidget {
+  final String title;
+  final bool secondHeader;
+  const HeaderWidget(this.title,{super.key, this.secondHeader = false});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: secondHeader ? EdgeInsets.only(left: 18, right: 18, bottom: 10, top: 35) : EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+      color: Theme.of(context).colorScheme.surface,
+      alignment: Alignment.centerLeft,
+      child: UrlText(
+        text: title,
+        style: TextStyle(
+            fontSize: 20,
+            color: Theme.of(context).colorScheme.onSurface,
+            fontWeight: FontWeight.w700),
+      ),
+    );
+  }
+}

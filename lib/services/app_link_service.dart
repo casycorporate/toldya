@@ -12,13 +12,13 @@ import 'package:toldya/generated/l10n/app_localizations.dart';
 
 import 'package:toldya/main.dart';
 
-import 'package:toldya/page/Auth/selectAuthMethod.dart';
+import 'package:toldya/page/Auth/select_auth_method.dart';
 
-import 'package:toldya/page/Auth/verifyEmail.dart';
+import 'package:toldya/page/Auth/verify_email.dart';
 
-import 'package:toldya/page/homePage.dart';
+import 'package:toldya/page/home_page.dart';
 
-import 'package:toldya/state/authState.dart';
+import 'package:toldya/state/auth_state.dart';
 
 
 
