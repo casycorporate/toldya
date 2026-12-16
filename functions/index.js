@@ -69,7 +69,7 @@ exports.runToldyaBatchJobs = onRequestJob(async (req, res) => {
   }
 }, { secrets: ["JOBS_SHARED_SECRET"] });
 
-// --- Callable (App Check: APP_CHECK_ENFORCE ile açılır, varsayılan kapalı; bkz. app_check.js) ---
+// --- Callable (App Check: APP_CHECK_ENFORCE ile açılır, varsayılan kapalı; bkz. app_check.js, docs/APP_CHECK.md) ---
 const _callables = registerCallables(functions);
 exports.submitStake = _callables.submitStake;
 exports.claimDailyBonus = _callables.claimDailyBonus;
