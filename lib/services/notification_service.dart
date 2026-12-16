@@ -35,7 +35,8 @@ class NotificationService {
   static const String _channelName = 'Bildirimler';
 
   bool _initialized = false;
-  String? _lastSavedToken;
+  String? _currentFid;
+  String? _lastSavedFid;
   String? _lastSavedUid;
 
   /// Uygulama başlarken runApp öncesinde çağrılmalı.
@@ -50,8 +51,8 @@ class NotificationService {
 
     await _requestPermission();
     await _initLocalNotifications();
-    await _refreshAndPersistToken();
-    _setupTokenRefreshHandler();
+    _setupRegistrationHandlers();
+    await _register();
     _setupForegroundHandler();
     _setupBackgroundOpenedHandler();
     _setupInitialMessageHandler();
@@ -78,54 +79,65 @@ class NotificationService {
   /// İzin al (dışarıdan da çağrılabilir).
   Future<bool> requestPermission() async => _requestPermission();
 
-  /// FCM cihaz token'ını al, konsola yaz ve (giriş yapılmışsa) veritabanına kaydet.
-  Future<String?> getTokenAndPersist() async => _refreshAndPersistToken();
+  /// Bu cihazı FCM'e kaydeder ve (giriş yapılmışsa) FID'yi profile yazar.
+  ///
+  /// firebase_messaging 17 ile token API'si (getToken/onTokenRefresh)
+  /// yerini Firebase Installation ID (FID) tabanlı register/onRegistered'a
+  /// bıraktı. AndroidManifest ve Info.plist'te FID kaydı açık; bu durumda
+  /// getToken() hata verir. Sunucu `profile/{uid}/fcmFid`'e `fid` hedefiyle
+  /// gönderir, yalnızca eski sürümlerin yazdığı `fcmToken`'a geri düşer.
+  Future<void> registerAndPersist() async {
+    final fid = _currentFid;
+    if (fid != null && fid.isNotEmpty) {
+      await _persistFidForCurrentUser(fid);
+      return;
+    }
+    await _register();
+  }
 
-  Future<String?> _refreshAndPersistToken() async {
+  Future<void> _register() async {
     try {
-      // getToken/onTokenRefresh firebase_messaging 17'de deprecated (yerine FID
-      // tabanlı register/onRegistered). Cloud Functions bildirimleri FCM
-      // token'ına gönderiyor; FID geçişi sunucu tarafıyla birlikte ayrı iş.
-      // ignore: deprecated_member_use
-      final token = await _fcm.getToken();
-      if (token != null && token.isNotEmpty) {
-        // Avoid noisy duplicate logs during startup (same token can be returned multiple times).
-        if (_lastSavedToken != token) {
-          cprint('FCM token: $token', event: 'FCM_TOKEN');
-        }
-        await _persistTokenForCurrentUser(token);
-      }
-      return token;
+      // Sonuç onRegistered akışından gelir.
+      await _fcm.register();
     } catch (e) {
-      cprint(e, errorIn: 'getTokenAndPersist');
-      return null;
+      cprint(e, errorIn: 'FCM register');
     }
   }
 
-  void _setupTokenRefreshHandler() {
-    // ignore: deprecated_member_use
-    _fcm.onTokenRefresh.listen((token) async {
-      if (token.isEmpty) return;
-      cprint('FCM token refreshed: $token', event: 'FCM_TOKEN_REFRESH');
-      await _persistTokenForCurrentUser(token);
+  void _setupRegistrationHandlers() {
+    _fcm.onRegistered.listen((fid) async {
+      if (fid.isEmpty) return;
+      if (_currentFid != fid) {
+        cprint('FCM registered (FID): $fid', event: 'FCM_REGISTERED');
+      }
+      _currentFid = fid;
+      await _persistFidForCurrentUser(fid);
+    });
+    _fcm.onUnregistered.listen((fid) async {
+      cprint('FCM unregistered (FID): $fid', event: 'FCM_UNREGISTERED');
+      if (_currentFid == fid) _currentFid = null;
     });
   }
 
-  Future<void> _persistTokenForCurrentUser(String token) async {
+  Future<void> _persistFidForCurrentUser(String fid) async {
     final uid = FirebaseAuth.instance.currentUser?.uid;
     if (uid == null || uid.isEmpty) return;
 
-    // Avoid redundant writes within the same session.
-    if (_lastSavedUid == uid && _lastSavedToken == token) return;
+    // Aynı oturumda gereksiz yazmaları önle.
+    if (_lastSavedUid == uid && _lastSavedFid == fid) return;
 
-    await FirebaseDatabase.instance
-        .ref()
-        .child('profile')
-        .child(uid)
-        .update({'fcmToken': token});
-    _lastSavedUid = uid;
-    _lastSavedToken = token;
-    cprint('FCM token saved to profile/$uid', event: 'FCM_TOKEN_SAVED');
+    try {
+      await FirebaseDatabase.instance
+          .ref()
+          .child('profile')
+          .child(uid)
+          .update({'fcmFid': fid});
+      _lastSavedUid = uid;
+      _lastSavedFid = fid;
+      cprint('FCM FID saved to profile/$uid', event: 'FCM_FID_SAVED');
+    } catch (e) {
+      cprint(e, errorIn: '_persistFidForCurrentUser');
+    }
   }
 
   Future<void> _initLocalNotifications() async {

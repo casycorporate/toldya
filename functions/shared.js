@@ -1,19 +1,23 @@
 const functions = require("firebase-functions/v1");
-const admin = require("firebase-admin");
+// firebase-admin 14 eski namespace API'sini (admin.apps, admin.database() ...)
+// kaldırdı; modüler girişler kullanılıyor.
+const { initializeApp, getApps } = require("firebase-admin/app");
+const { getDatabase, ServerValue } = require("firebase-admin/database");
+const { getAuth } = require("firebase-admin/auth");
 
 // Cloud Functions ortamında default app yoksa hemen başlat (soğuk start'ta "default app does not exist" önlenir).
 // databaseURL, Cloud Functions ortamında FIREBASE_CONFIG'ten otomatik gelir. functions.config() (Runtime Config)
 // Mart 2027'de kapandığı ve firebase-functions v7'de kaldırıldığı için artık kullanılmıyor; gerekirse
 // DATABASE_URL, functions/.env dosyasıyla verilebilir.
-if (!admin.apps.length) {
+if (!getApps().length) {
   const dbUrl = process.env.DATABASE_URL;
-  if (dbUrl) admin.initializeApp({ databaseURL: dbUrl });
-  else admin.initializeApp();
+  if (dbUrl) initializeApp({ databaseURL: dbUrl });
+  else initializeApp();
 }
 
 let _db = null;
 function getDb() {
-  if (!_db) _db = admin.database();
+  if (!_db) _db = getDatabase();
   return _db;
 }
 
@@ -83,7 +87,8 @@ function getRankMultiplier(xp) {
 
 module.exports = {
   functions,
-  admin,
+  ServerValue,
+  getAuth,
   getDb,
   safeString,
   deepSanitize,

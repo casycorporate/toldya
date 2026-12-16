@@ -13,9 +13,7 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 }
 
 class PushNotificationService {
-  final FirebaseMessaging _firebaseMessaging;
-
-  PushNotificationService(this._firebaseMessaging) {
+  PushNotificationService() {
     initializeMessages();
   }
 
@@ -69,13 +67,6 @@ class PushNotificationService {
             cprint(e, errorIn: "On onMessageOpenedApp");
           }
         });
-  }
-
-  /// Return FCM token
-  Future<String> getDeviceToken() async {
-    // ignore: deprecated_member_use
-    final token = await _firebaseMessaging.getToken();
-    return token ?? '';
   }
 
   /// Callback triger everytime a push notification is received

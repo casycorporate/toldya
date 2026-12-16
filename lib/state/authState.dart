@@ -1130,18 +1130,11 @@ class AuthState extends AppState {
     });
   }
 
-  /// if firebase token not available in profile
-  /// Then get token from firebase and save it to profile
-  /// When someone sends you a message FCM token is used
+  /// Giriş sonrası bu cihazın FCM kaydını (FID) profile yazdırır.
+  /// Kayıt NotificationService'te; aynı FID tekrar yazılmaz.
   void updateFCMToken() {
-    // Token persistence is owned by NotificationService (single responsibility).
-    // Keep this method for backward compatibility with existing call sites.
     if (user?.uid == null || user!.uid.isEmpty) return;
-    // If profile already has a token, don't spam getToken() / logs at startup.
-    if ((_userModel?.fcmToken ?? '').isNotEmpty) return;
-    // Fire-and-forget: NotificationService will skip redundant writes.
-    // ignore: unawaited_futures
-    NotificationService.instance.getTokenAndPersist();
+    unawaited(NotificationService.instance.registerAndPersist());
   }
 
   void addBlackList(String userId) {

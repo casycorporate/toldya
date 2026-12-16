@@ -2,7 +2,7 @@ const { computeDistribution, involvedUserIds } = require("./payout");
 const { XP_RULES, xpUpdatesForAwards } = require("./xp");
 const { disputeHoldReason } = require("./disputes");
 const {
-  admin,
+  ServerValue,
   getDb,
   STATU_OK,
   FEED_RESULT_LIKE,
@@ -59,7 +59,7 @@ async function distributeOne(key, tweet, currentWeekId) {
     awards: result.xpAwards,
     profiles,
     currentWeekId,
-    increment: (n) => admin.database.ServerValue.increment(n),
+    increment: (n) => ServerValue.increment(n),
   });
   await db.ref().update({ ...result.updates, ...xp });
   return result;

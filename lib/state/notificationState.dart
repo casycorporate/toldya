@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'package:firebase_database/firebase_database.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toldya/helper/network_utils.dart';
 import 'package:toldya/helper/utility.dart';
@@ -209,7 +208,7 @@ class NotificationState extends AppState {
   void initfirebaseService() {
     if (!getIt.isRegistered<PushNotificationService>()) {
       getIt.registerSingleton<PushNotificationService>(
-          PushNotificationService(FirebaseMessaging.instance));
+          PushNotificationService());
     }
   }
 
