@@ -1,7 +1,7 @@
 import 'dart:math';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
 import 'package:toldya/helper/enum.dart';
@@ -21,7 +21,7 @@ import 'package:provider/provider.dart';
 class Signup extends StatefulWidget {
   final VoidCallback? loginCallback;
 
-  const Signup({Key? key, this.loginCallback}) : super(key: key);
+  const Signup({super.key, this.loginCallback});
   @override
   State<StatefulWidget> createState() => _SignupState();
 }
@@ -162,7 +162,7 @@ class _SignupState extends State<Signup> {
               style: GoogleFonts.sawarabiMincho(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: theme.colorScheme.onSurface.withOpacity(0.85),
+                color: theme.colorScheme.onSurface.withValues(alpha: 0.85),
               ),
             ),
             SizedBox(width: 10),
@@ -200,7 +200,7 @@ class _SignupState extends State<Signup> {
             'veya',
             style: GoogleFonts.sawarabiMincho(
               fontSize: 14,
-              color: theme.colorScheme.onSurface.withOpacity(0.6),
+              color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
             ),
           ),
           Expanded(
@@ -279,7 +279,7 @@ class _SignupState extends State<Signup> {
         color: theme.colorScheme.surface,
         borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
         border: Border.all(
-          color: theme.colorScheme.outline.withOpacity(0.3),
+          color: theme.colorScheme.outline.withValues(alpha: 0.3),
           width: 1,
         ),
       ),
@@ -294,7 +294,7 @@ class _SignupState extends State<Signup> {
         decoration: InputDecoration(
           hintText: hint,
           hintStyle: TextStyle(
-            color: theme.colorScheme.onSurface.withOpacity(0.5),
+            color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
             fontSize: 16,
           ),
           border: InputBorder.none,
@@ -324,7 +324,7 @@ class _SignupState extends State<Signup> {
             color: theme.colorScheme.primary,
             boxShadow: [
               BoxShadow(
-                color: theme.colorScheme.primary.withOpacity(0.35),
+                color: theme.colorScheme.primary.withValues(alpha: 0.35),
                 offset: Offset(0, 6),
                 blurRadius: 16,
                 spreadRadius: 0,
@@ -389,7 +389,7 @@ class _SignupState extends State<Signup> {
 
     loader.showLoader(context);
     var state = Provider.of<AuthState>(context, listen: false);
-    Random random = new Random();
+    Random random = Random();
     int randomNumber = random.nextInt(8);
 
     UserModel user = UserModel(

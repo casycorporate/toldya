@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 abstract class WidgetView<T1, T2> extends StatelessWidget {
-  const WidgetView(this.state, {Key? key}) : super(key: key);
+  const WidgetView(this.state, {super.key});
 
   final T2 state;
 

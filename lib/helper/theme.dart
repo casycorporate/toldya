@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Tasarım: Minimalist 2024–2025, flat/hafif depth. 8px grid, dark öncelikli.
 /// Doküman: docs/ui_redesign_prompts.md
@@ -104,7 +104,7 @@ class AppColor {
   static final Color darkGrey = Color(0xff657786);
   static final Color lightGrey = Color(0xffAAB8C2);
   static final Color extraLightGrey = Color(0xffE1E8ED);
-  static final Color extraExtraLightGrey = Color(0xfF5F8FA);
+  static final Color extraExtraLightGrey = Color(0x0ff5f8fa);
   static final Color white = Color(0xFFffffff);
   /// Dark theme surface (#1C1C1E benzeri minimalist brief)
   static final Color surfaceDark = Color(0xFF1C1C1E);
@@ -138,7 +138,7 @@ class MockupDesign {
   static const double avatarBorderWidth = 2.0;
   static List<BoxShadow> get cardShadow => [
         BoxShadow(
-          color: Colors.black.withOpacity(0.2),
+          color: Colors.black.withValues(alpha: 0.2),
           blurRadius: 8,
           offset: Offset(0, 2),
           spreadRadius: 0,

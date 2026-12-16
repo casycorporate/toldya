@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
@@ -23,14 +23,15 @@ import 'common/sidebar.dart';
 
 
 class HomePage extends StatefulWidget {
-  HomePage({Key? key}) : super(key: key);
+  const HomePage({super.key});
 
+  @override
   _HomePageState createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
-  final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  final refreshIndicatorKey = new GlobalKey<RefreshIndicatorState>();
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+  final refreshIndicatorKey = GlobalKey<RefreshIndicatorState>();
   int pageIndex = 0;
   late StreamSubscription<PushNotificationModel> pushNotificationSubscription;
   bool _startupInitScheduled = false;
@@ -128,7 +129,7 @@ class _HomePageState extends State<HomePage> {
       }
       var feedstate = Provider.of<FeedState>(context, listen: false);
       feedstate.getpostDetailFromDatabase(model.toldyaId);
-      Navigator.of(context).pushNamed('/FeedPostDetail/' + model.toldyaId);
+      Navigator.of(context).pushNamed('/FeedPostDetail/${model.toldyaId}');
        // Navigator.push(context, FeedPostDetail.getRoute(model.toldyaId));
     }
   }
@@ -232,7 +233,7 @@ class _HomePageState extends State<HomePage> {
         color: AppNeon.green,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.25),
+            color: Colors.black.withValues(alpha: 0.25),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),

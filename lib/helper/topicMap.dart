@@ -12,8 +12,8 @@ class topic{
   };
   static String getKeyFromVal(String val){
     try {
-      final _key = topicMap.keys.firstWhere((k) => topicMap[k] == val);
-      return _key;
+      final key = topicMap.keys.firstWhere((k) => topicMap[k] == val);
+      return key;
     } catch (_) {
       return '';
     }

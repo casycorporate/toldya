@@ -63,18 +63,17 @@ class PushNotificationService {
     /// Returns a [Stream] that is called when a user presses a notification message displayed via FCM.
     _backgroundMessageSubscription =
         FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage event) {
-          if (event != null) {
-            try {
-              myBackgroundMessageHandler(event.data, onLaunch: true);
-            } catch (e) {
-              cprint(e, errorIn: "On onMessageOpenedApp");
-            }
+          try {
+            myBackgroundMessageHandler(event.data, onLaunch: true);
+          } catch (e) {
+            cprint(e, errorIn: "On onMessageOpenedApp");
           }
         });
   }
 
   /// Return FCM token
   Future<String> getDeviceToken() async {
+    // ignore: deprecated_member_use
     final token = await _firebaseMessaging.getToken();
     return token ?? '';
   }

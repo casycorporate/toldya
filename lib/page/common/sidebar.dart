@@ -1,5 +1,5 @@
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
@@ -12,10 +12,11 @@ import 'package:toldya/widgets/toldya_logo.dart';
 import 'package:provider/provider.dart';
 
 class SidebarMenu extends StatefulWidget {
-  const SidebarMenu({Key? key, this.scaffoldKey}) : super(key: key);
+  const SidebarMenu({super.key, this.scaffoldKey});
 
   final GlobalKey<ScaffoldState>? scaffoldKey;
 
+  @override
   _SidebarMenuState createState() => _SidebarMenuState();
 }
 
@@ -73,7 +74,7 @@ class _SidebarMenuState extends State<SidebarMenu> {
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.2),
+                        color: Colors.black.withValues(alpha: 0.2),
                         blurRadius: 8,
                         offset: Offset(0, 2),
                       ),
@@ -160,13 +161,13 @@ class _SidebarMenuState extends State<SidebarMenu> {
                 }
               : null,
           borderRadius: BorderRadius.circular(16),
-          splashColor: AppNeon.cyan.withOpacity(0.12),
+          splashColor: AppNeon.cyan.withValues(alpha: 0.12),
           child: Container(
             decoration: BoxDecoration(
-              color: MockupDesign.card.withOpacity(0.72),
+              color: MockupDesign.card.withValues(alpha: 0.72),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: MockupDesign.cardBorder.withOpacity(0.7),
+                color: MockupDesign.cardBorder.withValues(alpha: 0.7),
                 width: 1,
               ),
             ),
@@ -256,10 +257,10 @@ class _SidebarMenuState extends State<SidebarMenu> {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: MockupDesign.card.withOpacity(0.72),
+          color: MockupDesign.card.withValues(alpha: 0.72),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: MockupDesign.cardBorder.withOpacity(0.75),
+            color: MockupDesign.cardBorder.withValues(alpha: 0.75),
             width: 1,
           ),
         ),
@@ -292,9 +293,9 @@ class _SidebarMenuState extends State<SidebarMenu> {
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: AppNeon.cyan.withOpacity(0.10),
+                color: AppNeon.cyan.withValues(alpha: 0.10),
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: AppNeon.cyan.withOpacity(0.25)),
+                border: Border.all(color: AppNeon.cyan.withValues(alpha: 0.25)),
               ),
               child: const Icon(
                 Icons.account_balance_wallet_rounded,
@@ -320,7 +321,7 @@ class _SidebarMenuState extends State<SidebarMenu> {
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(14),
-        splashColor: color.withOpacity(0.12),
+        splashColor: color.withValues(alpha: 0.12),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
           child: Row(
@@ -378,14 +379,14 @@ class _SidebarMenuState extends State<SidebarMenu> {
 
   @override
   Widget build(BuildContext context) {
-    const double _curveRadius = 250.0;
+    const double curveRadius = 250.0;
     final authState = Provider.of<AuthState>(context);
     final l10n = AppLocalizations.of(context)!;
     final isSignedIn = authState.userModel != null && authState.userId.isNotEmpty;
 
     return ClipRRect(
       borderRadius: BorderRadius.only(
-        bottomRight: Radius.circular(_curveRadius),
+        bottomRight: Radius.circular(curveRadius),
       ),
       child: SizedBox(
         width: 280,
@@ -394,15 +395,15 @@ class _SidebarMenuState extends State<SidebarMenu> {
           child: SafeArea(
             child: ClipRRect(
               borderRadius: BorderRadius.only(
-                bottomRight: Radius.circular(_curveRadius),
+                bottomRight: Radius.circular(curveRadius),
               ),
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
                 child: Container(
                   decoration: BoxDecoration(
-                    color: MockupDesign.background.withOpacity(0.90),
+                    color: MockupDesign.background.withValues(alpha: 0.90),
                     borderRadius: BorderRadius.only(
-                      bottomRight: Radius.circular(_curveRadius),
+                      bottomRight: Radius.circular(curveRadius),
                     ),
                   ),
                   child: Column(

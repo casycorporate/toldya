@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/enum.dart';
 import 'package:toldya/helper/theme.dart';
@@ -6,7 +6,7 @@ import 'package:toldya/model/feedModel.dart';
 import 'package:toldya/widgets/newWidget/customLoader.dart';
 
 class UnavailableToldya extends StatelessWidget {
-  const UnavailableToldya({Key? key, required this.snapshot, required this.type}) : super(key: key);
+  const UnavailableToldya({super.key, required this.snapshot, required this.type});
 
   final AsyncSnapshot<FeedModel?> snapshot;
   final ToldyaType type;

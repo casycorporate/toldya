@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
 import 'package:toldya/helper/theme.dart';
@@ -13,7 +13,7 @@ import 'package:toldya/widgets/newWidget/rippleButton.dart';
 import 'package:provider/provider.dart';
 
 class ConversationInformation extends StatelessWidget {
-  const ConversationInformation({Key? key}) : super(key: key);
+  const ConversationInformation({super.key});
 
   Widget _header(BuildContext context, UserModel user) {
     return Padding(
@@ -28,7 +28,7 @@ class ConversationInformation extends StatelessWidget {
                 child: RippleButton(
                   onPressed: () {
                     Navigator.of(context)
-                        .pushNamed('/ProfilePage/' + (user?.userId ?? ''));
+                        .pushNamed('/ProfilePage/${user.userId ?? ''}');
                   },
                   borderRadius: BorderRadius.circular(40),
                   child: customProfileImage(context, user.profilePic, userId: user.userId, height: 80),
@@ -63,7 +63,7 @@ class ConversationInformation extends StatelessWidget {
             user.userName ?? '',
             context: context,
             style: onPrimarySubTitleText.copyWith(
-              color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
+              color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
               fontSize: 15,
             ),
           ),
@@ -74,7 +74,7 @@ class ConversationInformation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var user = Provider.of<ChatState>(context).chatUser ?? UserModel();
+    var user = Provider.of<ChatState>(context).chatUser;
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: CustomAppBar(

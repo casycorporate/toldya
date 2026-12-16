@@ -77,7 +77,7 @@ Future<List<LeagueEntry>> fetchLeagueGroupForUser(String userId) async {
   for (final groupEntry in groups.entries) {
     final groupMap = groupEntry.value;
     if (groupMap is! Map) continue;
-    final map = Map<String, dynamic>.from(groupMap as Map);
+    final map = Map<String, dynamic>.from(groupMap);
     if (!map.containsKey(userId)) continue;
     final entries = <LeagueEntry>[];
     for (final e in map.entries) {

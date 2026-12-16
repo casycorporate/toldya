@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/theme.dart';
 import 'package:toldya/helper/utility.dart';
@@ -11,7 +12,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 class GoogleLoginButton extends StatelessWidget {
-  const GoogleLoginButton({Key? key, required this.loader, this.loginCallback});
+  const GoogleLoginButton({super.key, required this.loader, this.loginCallback});
   final CustomLoader loader;
   final Function? loginCallback;
   void _googleLogin(BuildContext context) {
@@ -32,6 +33,11 @@ class GoogleLoginButton extends StatelessWidget {
       String message = l10n.googleSignInFailed;
       if (error is FirebaseAuthException) {
         message = localizedFirebaseAuthError(l10n, error);
+      } else if (error is GoogleSignInException) {
+        if (error.code == GoogleSignInExceptionCode.clientConfigurationError ||
+            error.code == GoogleSignInExceptionCode.providerConfigurationError) {
+          message = l10n.googleSignInNotConfigured;
+        }
       } else if (error is PlatformException) {
         if (error.code == 'sign_in_failed' && error.message?.contains('10') == true) {
           message = l10n.googleSignInNotConfigured;
@@ -50,7 +56,7 @@ class GoogleLoginButton extends StatelessWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final bgColor = isDark ? theme.colorScheme.surface : Colors.white;
-    final textColor = theme.colorScheme.onSurface.withOpacity(0.9);
+    final textColor = theme.colorScheme.onSurface.withValues(alpha: 0.9);
     return RippleButton(
       onPressed: () => _googleLogin(context),
       borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
@@ -60,7 +66,7 @@ class GoogleLoginButton extends StatelessWidget {
           color: bgColor,
           borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
           border: Border.all(
-            color: theme.colorScheme.outline.withOpacity(0.4),
+            color: theme.colorScheme.outline.withValues(alpha: 0.4),
             width: 1,
           ),
           boxShadow: isDark

@@ -170,9 +170,9 @@ class FeedModel {
     childRetoldyaKey = map['childRetoldyaKey'] ?? map['childRetwetkey'];
     if (map['tags'] != null) {
       tags = <String>[];
-      (map['tags'] as Iterable).forEach((value) {
+      for (var value in (map['tags'] as Iterable)) {
         tags!.add(value.toString());
-      });
+      }
     }
     //reportlist
     if (map['reportList'] != null) {

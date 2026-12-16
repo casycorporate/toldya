@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:toldya/generated/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:toldya/helper/constant.dart';
 import 'package:toldya/helper/enum.dart';
 import 'package:toldya/model/feedModel.dart';
@@ -9,9 +8,8 @@ import 'package:toldya/widgets/toldya/widgets/unavailable_toldya.dart';
 import 'package:provider/provider.dart';
 
 class ParentToldyaWidget extends StatelessWidget {
-  ParentToldyaWidget(
-      {Key? key, required this.childRetoldyaKey, required this.type, this.isImageAvailable = false, this.trailing = const SizedBox.shrink()})
-      : super(key: key);
+  const ParentToldyaWidget(
+      {super.key, required this.childRetoldyaKey, required this.type, this.isImageAvailable = false, this.trailing = const SizedBox.shrink()});
 
   final String childRetoldyaKey;
   final ToldyaType type;
@@ -24,7 +22,7 @@ class ParentToldyaWidget extends StatelessWidget {
       return;
     }
     feedstate.getpostDetailFromDatabase(model.key ?? '', model: model);
-    Navigator.of(context).pushNamed('/FeedPostDetail/' + (model.key ?? ''));
+    Navigator.of(context).pushNamed('/FeedPostDetail/${model.key ?? ''}');
   }
 
   @override

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/enum.dart';
 import 'package:toldya/helper/theme.dart';
@@ -11,7 +11,7 @@ import '../homePage.dart';
 import 'signin.dart';
 
 class WelcomePage extends StatefulWidget {
-  WelcomePage({Key? key}) : super(key: key);
+  const WelcomePage({super.key});
 
   @override
   _WelcomePageState createState() => _WelcomePageState();
@@ -43,7 +43,7 @@ class _WelcomePageState extends State<WelcomePage> {
             color: theme.colorScheme.primary,
             boxShadow: [
               BoxShadow(
-                color: (theme.colorScheme.primary).withOpacity(0.35),
+                color: (theme.colorScheme.primary).withValues(alpha: 0.35),
                 offset: Offset(0, 6),
                 blurRadius: 16,
                 spreadRadius: 0,
@@ -166,7 +166,7 @@ class _WelcomePageState extends State<WelcomePage> {
           style: GoogleFonts.sawarabiMincho(
             fontSize: 15,
             fontWeight: FontWeight.w400,
-            color: theme.colorScheme.onSurface.withOpacity(0.75),
+            color: theme.colorScheme.onSurface.withValues(alpha: 0.75),
             height: 1.4,
           ),
         ),

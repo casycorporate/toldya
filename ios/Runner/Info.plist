@@ -43,6 +43,9 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
+	<key>GIDClientID</key>
+	<!-- google_sign_in 7+: GoogleService-Info.plist CLIENT_ID değeri -->
+	<string>395990044114-meuuvsebcsapr8iupii33ao4f05i8bih.apps.googleusercontent.com</string>
 	<key>CFBundleURLTypes</key>
     <array>
     	<dict>

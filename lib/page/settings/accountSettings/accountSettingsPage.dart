@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
@@ -9,7 +9,7 @@ import 'package:toldya/page/settings/widgets/settingsAppbar.dart';
 import 'package:toldya/state/authState.dart';
 
 class AccountSettingsPage extends StatelessWidget {
-  const AccountSettingsPage({Key? key}) : super(key: key);
+  const AccountSettingsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -109,7 +109,7 @@ class _EditableRow extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w500,
-                          color: MockupDesign.textSecondary.withOpacity(0.75),
+                          color: MockupDesign.textSecondary.withValues(alpha: 0.75),
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,

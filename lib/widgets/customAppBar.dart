@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/theme.dart';
 import 'package:toldya/state/authState.dart';
@@ -8,7 +8,7 @@ import 'customWidgets.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   CustomAppBar(
-      {Key? key,
+      {super.key,
       this.leading,
       this.title,
       this.actions,
@@ -21,8 +21,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       this.submitButtonText,
       this.isSubmitDisable = true,
       this.isbootomLine = true,
-      this.onSearchChanged})
-      : super(key: key);
+      this.onSearchChanged});
 
   final List<Widget>? actions;
   final Size appBarHeight = Size.fromHeight(56.0);
@@ -61,7 +60,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             ),
             hintText: AppLocalizations.of(context)!.searchHintShort,
             hintStyle: TextStyle(
-              color: theme.colorScheme.onSurface.withOpacity(0.6),
+              color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
               fontSize: 16,
             ),
             fillColor: theme.colorScheme.surface,
@@ -147,16 +146,16 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                   },
                 )
               : _getUserAvatar(context),
-      title: title != null ? title : _searchField(context),
+      title: title ?? _searchField(context),
       actions: _getActionButtons(context),
       bottom: PreferredSize(
+        preferredSize: Size.fromHeight(0.0),
         child: Container(
           color: isbootomLine
               ? Theme.of(context).dividerColor
               : Theme.of(context).colorScheme.surface,
           height: 1.0,
         ),
-        preferredSize: Size.fromHeight(0.0),
       ),
     );
   }

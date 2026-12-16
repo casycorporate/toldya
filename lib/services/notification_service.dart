@@ -4,7 +4,7 @@ import 'package:toldya/helper/utility.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:toldya/helper/constant.dart';
 
@@ -83,6 +83,10 @@ class NotificationService {
 
   Future<String?> _refreshAndPersistToken() async {
     try {
+      // getToken/onTokenRefresh firebase_messaging 17'de deprecated (yerine FID
+      // tabanlı register/onRegistered). Cloud Functions bildirimleri FCM
+      // token'ına gönderiyor; FID geçişi sunucu tarafıyla birlikte ayrı iş.
+      // ignore: deprecated_member_use
       final token = await _fcm.getToken();
       if (token != null && token.isNotEmpty) {
         // Avoid noisy duplicate logs during startup (same token can be returned multiple times).
@@ -99,6 +103,7 @@ class NotificationService {
   }
 
   void _setupTokenRefreshHandler() {
+    // ignore: deprecated_member_use
     _fcm.onTokenRefresh.listen((token) async {
       if (token.isEmpty) return;
       cprint('FCM token refreshed: $token', event: 'FCM_TOKEN_REFRESH');
@@ -135,7 +140,7 @@ class NotificationService {
     );
 
     await _localNotifications.initialize(
-      initSettings,
+      settings: initSettings,
       onDidReceiveNotificationResponse: _onLocalNotificationTapped,
     );
 
@@ -218,10 +223,10 @@ class NotificationService {
     );
 
     await _localNotifications.show(
-      DateTime.now().millisecondsSinceEpoch.remainder(0x7FFFFFFF),
-      title,
-      body,
-      details,
+      id: DateTime.now().millisecondsSinceEpoch.remainder(0x7FFFFFFF),
+      title: title,
+      body: body,
+      notificationDetails: details,
       payload: payload,
     );
   }

@@ -1,16 +1,14 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
-import 'package:toldya/helper/constant.dart';
 import 'package:toldya/helper/theme.dart';
 import 'package:toldya/state/appState.dart';
 import 'package:provider/provider.dart';
-import '../customWidgets.dart';
 
 class BottomMenubar extends StatefulWidget{
   final IconData? iconData;
   final PageController? pageController;
-  const BottomMenubar({this.pageController, this.iconData});
+  const BottomMenubar({super.key, this.pageController, this.iconData});
+  @override
   _BottomMenubarState createState() => _BottomMenubarState();
 }
 class _BottomMenubarState extends State<BottomMenubar>  with TickerProviderStateMixin{
@@ -79,7 +77,7 @@ class _BottomMenubarState extends State<BottomMenubar>  with TickerProviderState
         decoration: BoxDecoration(
           border: Border(
             top: BorderSide(
-              color: theme.dividerColor.withOpacity(isDark ? 0.25 : 0.2),
+              color: theme.dividerColor.withValues(alpha: isDark ? 0.25 : 0.2),
               width: 1,
             ),
           ),
@@ -114,7 +112,7 @@ class _BottomMenubarState extends State<BottomMenubar>  with TickerProviderState
     final theme = Theme.of(context);
     final Color activeColor = Colors.white;
     final Color inactiveColor =
-        theme.colorScheme.onSurface.withOpacity(0.6);
+        theme.colorScheme.onSurface.withValues(alpha: 0.6);
     final color = isActive ? activeColor : inactiveColor;
     final content = Column(
       mainAxisSize: MainAxisSize.min,

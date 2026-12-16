@@ -7,12 +7,10 @@ import 'package:firebase_database/firebase_database.dart';
 import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/theme.dart';
 import 'package:toldya/state/searchState.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:flutter_picker/PickerLocalizationsDelegate.dart';
 import 'helper/routes.dart';
 import 'state/appState.dart';
 import 'package:provider/provider.dart';
@@ -83,7 +81,7 @@ void main() async {
 }
 
 class MyApp extends StatefulWidget {
-  const MyApp({Key? key, required this.initialLocale}) : super(key: key);
+  const MyApp({super.key, required this.initialLocale});
   final Locale initialLocale;
 
   @override
@@ -106,13 +104,13 @@ class _MyAppState extends State<MyApp> {
       final bool useDebugProvider = kForceDebugAppCheck || kDebugMode || kProfileMode;
       if (useDebugProvider) {
         await FirebaseAppCheck.instance.activate(
-          androidProvider: AndroidProvider.debug,
-          appleProvider: AppleProvider.debug,
+          providerAndroid: const AndroidDebugProvider(),
+          providerApple: const AppleDebugProvider(),
         );
       } else {
         await FirebaseAppCheck.instance.activate(
-          androidProvider: AndroidProvider.playIntegrity,
-          appleProvider: AppleProvider.appAttest,
+          providerAndroid: const AndroidPlayIntegrityProvider(),
+          providerApple: const AppleAppAttestProvider(),
         );
       }
     } catch (e) {
@@ -165,12 +163,17 @@ class _MyAppState extends State<MyApp> {
             onGenerateRoute: (settings) => Routes.onGenerateRoute(settings),
             onUnknownRoute: (settings) => Routes.onUnknownRoute(settings),
             initialRoute: "SplashPage",
+            // material_ui'ye geçmemiş paketler (sign_in_with_apple,
+            // google_sign_in...) eski Theme/MaterialLocalizations'ı okur; köprü
+            // bunları uygulamanın temasıyla besler.
+            // Köprü bilerek deprecated (geçici geçiş aracı); bağımlılıklar
+            // material_ui'ye geçince kaldırılmalı.
+            builder: (context, child) =>
+                // ignore: deprecated_member_use
+                MaterialUiCompatibilityBridge(child: child!),
             localizationsDelegates: const [
               AppLocalizations.delegate,
-              GlobalMaterialLocalizations.delegate,
-              GlobalWidgetsLocalizations.delegate,
-              GlobalCupertinoLocalizations.delegate,
-              PickerLocalizationsDelegate.delegate,
+              ...GlobalMaterialLocalizations.delegates,
             ],
             supportedLocales: AppLocalizations.supportedLocales,
             locale: appState.locale,
