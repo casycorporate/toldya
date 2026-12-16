@@ -2103,6 +2103,53 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ergebnis gespeichert. Punkte werden nach der 24-stündigen Einspruchsfrist automatisch verteilt.';
 
   @override
+  String get resolutionByAiAgent =>
+      'Ein KI-Agent hat dieses Ergebnis anhand von Webquellen festgelegt. Ist es falsch, kannst du Einspruch einlegen.';
+
+  @override
+  String get adminAiTitle => 'KI-Vorschlag';
+
+  @override
+  String get adminAiAsk => 'KI fragen';
+
+  @override
+  String get adminAiAskAgain => 'Erneut fragen';
+
+  @override
+  String get adminAiUseSuggestion => 'Vorschlag übernehmen';
+
+  @override
+  String get adminAiVerdictYes => 'Ja';
+
+  @override
+  String get adminAiVerdictNo => 'Nein';
+
+  @override
+  String get adminAiVerdictUnclear => 'Unklar';
+
+  @override
+  String adminAiConfidence(int percent) {
+    return 'Sicherheit: $percent %';
+  }
+
+  @override
+  String get adminAiSourceUnverified =>
+      'Warnung: Der Agent hat diesen Link bei der Suche nicht gesehen, bitte prüfen.';
+
+  @override
+  String adminAiError(String message) {
+    return 'Letzter KI-Versuch fehlgeschlagen: $message';
+  }
+
+  @override
+  String get adminAiAutoResolved =>
+      'Die KI hat ausgewertet. Punkte werden nach der 24-stündigen Einspruchsfrist verteilt.';
+
+  @override
+  String get adminAiRunning =>
+      'Die KI recherchiert, das kann 1-3 Minuten dauern…';
+
+  @override
   String get adminDisputeReviewTitle => 'Einsprüche in Prüfung';
 
   @override

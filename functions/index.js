@@ -75,6 +75,7 @@ exports.adminResolveToldya = _callables.adminResolveToldya;
 exports.adminDistributeWinningsForToldya = _callables.adminDistributeWinningsForToldya;
 exports.disputeToldya = _callables.disputeToldya;
 exports.adminReviewDispute = _callables.adminReviewDispute;
+exports.adminRunAiResolution = _callables.adminRunAiResolution;
 
 // --- Zamanlanmış: Toldya batch (kilit + dağıtım + stash) ---
 exports.scheduledToldyaBatchJobs = functions.pubsub
@@ -87,6 +88,30 @@ exports.scheduledToldyaBatchJobs = functions.pubsub
       log.info("[scheduledToldyaBatchJobs] done", { lock, distribute, stash });
     } catch (e) {
       log.error("[scheduledToldyaBatchJobs] error", e);
+    }
+  });
+
+/**
+ * AI sonuçlandırma: kilitli ve sonucu girilmemiş tahminleri Claude'a web aramasıyla sorar.
+ * Ayar: RTDB settings/aiResolver.mode = off | suggest (varsayılan) | auto. Ayrıntı: ai_resolver.js.
+ * Anahtar: Secret Manager'da ANTHROPIC_API_KEY.
+ */
+const { runAiResolutionLogic } = require("./ai_resolution_job");
+const { askAgent } = require("./ai_agent");
+const { getDb, FEED_RESULT_LIKE, FEED_RESULT_UNLIKE, STATU_OK } = require("./shared");
+exports.scheduledAiResolution = functions
+  .runWith({ secrets: ["ANTHROPIC_API_KEY"], timeoutSeconds: 540, memory: "512MB" })
+  .pubsub.schedule("every 30 minutes")
+  .onRun(async () => {
+    try {
+      const result = await runAiResolutionLogic({
+        db: getDb(),
+        askAgent,
+        constants: { FEED_RESULT_LIKE, FEED_RESULT_UNLIKE, STATU_OK },
+      });
+      log.info("[scheduledAiResolution] done", result);
+    } catch (e) {
+      log.error("[scheduledAiResolution] error", e);
     }
   });
 

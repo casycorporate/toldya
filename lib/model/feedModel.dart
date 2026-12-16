@@ -43,6 +43,8 @@ class FeedModel {
   String? resolutionNote;
   String? resolutionSourceUrl;
   String? resolvedAt;
+  /// "manual_admin" ya da "ai_agent" (sunucu yazar).
+  String? resolutionSource;
   /// İtiraz penceresinin bittiği an; bu ana kadar puan dağıtılmaz
   String? disputeWindowEndsAt;
   /// null | review | upheld | overturned
@@ -131,6 +133,7 @@ class FeedModel {
     resolutionNote = map['resolutionNote']?.toString();
     resolutionSourceUrl = map['resolutionSourceUrl']?.toString();
     resolvedAt = map['resolvedAt']?.toString();
+    resolutionSource = map['resolutionSource']?.toString();
     disputeWindowEndsAt = map['disputeWindowEndsAt']?.toString();
     disputeStatus = map['disputeStatus']?.toString();
     disputeReviewNote = map['disputeReviewNote']?.toString();

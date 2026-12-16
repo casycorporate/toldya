@@ -78,6 +78,13 @@ class _ResolutionPanelState extends State<ResolutionPanel> {
             fontSize: 16,
           ),
         ),
+        if (m.resolutionSource == 'ai_agent') ...[
+          const SizedBox(height: 4),
+          Text(
+            l10n.resolutionByAiAgent,
+            style: TextStyle(color: MockupDesign.textSecondary, fontSize: 12),
+          ),
+        ],
         if ((m.resolutionNote ?? '').isNotEmpty) ...[
           const SizedBox(height: 8),
           _label(l10n.resolutionNoteLabel),

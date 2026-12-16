@@ -50,6 +50,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
   TextEditingController _sourceCtrl(String id) =>
       _resolveSourceCtrls.putIfAbsent(id, () => TextEditingController());
   final Set<String> _busyResolveIds = <String>{};
+  final Set<String> _busyAiIds = <String>{};
   final Set<String> _busyQuickFixIds = <String>{};
 
   static const Color _bg = Color(0xFF1A1F2E);
@@ -536,6 +537,141 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
     }
   }
 
+  /// Tek tahmin için AI ajanını çalıştırır; sonucu `aiResolution` kaydından okuyup karta yansıtır.
+  Future<void> _askAi({required AppLocalizations l10n, required String toldyaId}) async {
+    if (_busyAiIds.contains(toldyaId)) return;
+    setState(() {
+      _busyAiIds.add(toldyaId);
+      _jobInlineError = null;
+      _jobInlineSuccess = null;
+    });
+    try {
+      final callable = FirebaseFunctions.instance.httpsCallable(
+        'adminRunAiResolution',
+        options: HttpsCallableOptions(timeout: const Duration(minutes: 5)),
+      );
+      final res = await callable.call(<String, dynamic>{'toldyaId': toldyaId});
+      final data = res.data is Map ? Map<String, dynamic>.from(res.data as Map) : const <String, dynamic>{};
+      final snap = await FirebaseDatabase.instance.ref('toldya/$toldyaId/aiResolution').get();
+      final ai = snap.value is Map ? Map<String, dynamic>.from(snap.value as Map) : null;
+      if (!mounted) return;
+      setState(() {
+        if (data['action'] == 'auto_resolve') {
+          _lockedCandidates = _lockedCandidates.where((c) => c.id != toldyaId).toList(growable: false);
+          _jobInlineSuccess = l10n.adminAiAutoResolved;
+        } else {
+          _lockedCandidates = _lockedCandidates
+              .map((c) => c.id == toldyaId ? c.withAi(ai) : c)
+              .toList(growable: false);
+        }
+      });
+    } on FirebaseFunctionsException catch (e) {
+      if (mounted) setState(() => _jobInlineError = l10n.adminJobErrorWithMessage(e.message ?? e.code));
+    } catch (e) {
+      if (mounted) setState(() => _jobInlineError = l10n.adminJobErrorWithMessage(e.toString()));
+    } finally {
+      if (mounted) setState(() => _busyAiIds.remove(toldyaId));
+    }
+  }
+
+  void _applyAiSuggestion(_JobCandidate c) {
+    final ai = c.ai;
+    if (ai == null) return;
+    final verdict = ai['verdict']?.toString();
+    final result = verdict == 'yes'
+        ? FeedResult.feedResultlike
+        : (verdict == 'no' ? FeedResult.feedResultunLike : null);
+    if (result == null) return;
+    setState(() {
+      _manualResolveSelection[c.id] = result;
+      _noteCtrl(c.id).text = ai['reason']?.toString() ?? '';
+      _sourceCtrl(c.id).text = ai['sourceUrl']?.toString() ?? '';
+    });
+  }
+
+  Widget _aiSuggestionBox({required AppLocalizations l10n, required _JobCandidate c}) {
+    final ai = c.ai;
+    final busy = _busyAiIds.contains(c.id);
+    final muted = TextStyle(color: Colors.white.withValues(alpha: 0.7), fontSize: 12, height: 1.3);
+    final verdict = ai?['verdict']?.toString();
+    final status = ai?['status']?.toString();
+    final decisive = verdict == 'yes' || verdict == 'no';
+    final conf = ai?['confidence'] is num ? ((ai!['confidence'] as num) * 100).round() : null;
+    final verdictLabel = verdict == 'yes'
+        ? l10n.adminAiVerdictYes
+        : (verdict == 'no' ? l10n.adminAiVerdictNo : l10n.adminAiVerdictUnclear);
+    final verdictColor = verdict == 'yes'
+        ? const Color(0xFF2ED573)
+        : (verdict == 'no' ? const Color(0xFFFF4757) : Colors.white.withValues(alpha: 0.8));
+    final source = ai?['sourceUrl']?.toString() ?? '';
+
+    final askButton = TextButton.icon(
+      onPressed: busy ? null : () => _askAi(l10n: l10n, toldyaId: c.id),
+      icon: busy
+          ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+          : const Icon(Icons.auto_awesome_rounded, size: 16),
+      label: Text(ai == null ? l10n.adminAiAsk : l10n.adminAiAskAgain),
+      style: TextButton.styleFrom(foregroundColor: Colors.white),
+    );
+
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.04),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
+      ),
+      padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Text(l10n.adminAiTitle, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 13)),
+              const Spacer(),
+              askButton,
+            ],
+          ),
+          if (busy) Text(l10n.adminAiRunning, style: muted),
+          if (status == 'error' && (ai?['error'] ?? '').toString().isNotEmpty)
+            Text(l10n.adminAiError(ai!['error'].toString()), style: muted.copyWith(color: _danger)),
+          if (verdict != null) ...[
+            Wrap(
+              spacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(verdictLabel, style: TextStyle(color: verdictColor, fontWeight: FontWeight.w900)),
+                if (conf != null) _metaChip(l10n.adminAiConfidence(conf)),
+              ],
+            ),
+            if ((ai?['reason'] ?? '').toString().isNotEmpty) ...[
+              const SizedBox(height: 4),
+              Text(ai!['reason'].toString(), style: muted),
+            ],
+            if (source.isNotEmpty) ...[
+              const SizedBox(height: 4),
+              SelectableText(source, style: muted.copyWith(decoration: TextDecoration.underline)),
+              if (ai?['sourceSeen'] != true)
+                Text(l10n.adminAiSourceUnverified, style: muted.copyWith(color: const Color(0xFFFFA502))),
+            ],
+            if (decisive) ...[
+              const SizedBox(height: 6),
+              OutlinedButton.icon(
+                onPressed: busy ? null : () => _applyAiSuggestion(c),
+                icon: const Icon(Icons.download_done_rounded, size: 16),
+                label: Text(l10n.adminAiUseSuggestion),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: Colors.white,
+                  side: BorderSide(color: Colors.white.withValues(alpha: 0.2)),
+                ),
+              ),
+            ],
+          ],
+        ],
+      ),
+    );
+  }
+
   Future<void> _previewLockedCandidates(AppLocalizations l10n) async {
     if (_busyPreviewLocked) return;
     if (_resolveInitialLoaded) return;
@@ -600,11 +736,13 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
 
         final desc = (v['description']?.toString() ?? '').trim();
 
+        final aiRaw = v['aiResolution'];
         out.add(_JobCandidate(
           id: child.key ?? '',
           description: desc,
           endDateIso: endIso,
           statu: statu.toString(),
+          ai: aiRaw is Map ? Map<String, dynamic>.from(aiRaw) : null,
         ));
       }
 
@@ -1235,6 +1373,8 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
               _metaChip('statu: ${c.statu}'),
             ],
           ),
+          const SizedBox(height: 10),
+          _aiSuggestionBox(l10n: l10n, c: c),
           const SizedBox(height: 12),
           SegmentedButton<int>(
             emptySelectionAllowed: true,
@@ -1374,12 +1514,19 @@ class _JobCandidate {
   final String endDateIso;
   final String statu;
 
+  /// Sunucunun yazdığı `aiResolution` kaydı (verdict, confidence, reason, sourceUrl, ...).
+  final Map<String, dynamic>? ai;
+
   const _JobCandidate({
     required this.id,
     required this.description,
     required this.endDateIso,
     required this.statu,
+    this.ai,
   });
+
+  _JobCandidate withAi(Map<String, dynamic>? value) =>
+      _JobCandidate(id: id, description: description, endDateIso: endDateIso, statu: statu, ai: value);
 }
 
 class _QuickFixCandidate {

@@ -2086,6 +2086,52 @@ class AppLocalizationsTr extends AppLocalizations {
       'Sonuç kaydedildi. 24 saatlik itiraz süresinden sonra puanlar otomatik dağıtılır.';
 
   @override
+  String get resolutionByAiAgent =>
+      'Bu sonucu AI ajanı web kaynaklarına bakarak girdi. Yanlışsa itiraz edebilirsin.';
+
+  @override
+  String get adminAiTitle => 'AI önerisi';
+
+  @override
+  String get adminAiAsk => 'AI\'a sor';
+
+  @override
+  String get adminAiAskAgain => 'Tekrar sor';
+
+  @override
+  String get adminAiUseSuggestion => 'Öneriyi forma aktar';
+
+  @override
+  String get adminAiVerdictYes => 'Evet';
+
+  @override
+  String get adminAiVerdictNo => 'Hayır';
+
+  @override
+  String get adminAiVerdictUnclear => 'Belirsiz';
+
+  @override
+  String adminAiConfidence(int percent) {
+    return 'Güven: %$percent';
+  }
+
+  @override
+  String get adminAiSourceUnverified =>
+      'Uyarı: bu link ajanın aramada gördüğü sayfalar arasında yok, kontrol edin.';
+
+  @override
+  String adminAiError(String message) {
+    return 'Son AI denemesi başarısız: $message';
+  }
+
+  @override
+  String get adminAiAutoResolved =>
+      'AI sonucu girdi. 24 saatlik itiraz süresinden sonra puanlar dağıtılır.';
+
+  @override
+  String get adminAiRunning => 'AI araştırıyor, 1-3 dakika sürebilir…';
+
+  @override
   String get adminDisputeReviewTitle => 'İncelemedeki itirazlar';
 
   @override
