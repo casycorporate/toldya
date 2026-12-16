@@ -71,9 +71,9 @@ class _LeaderboardPageState extends State<LeaderboardPage>
         iconTheme: IconThemeData(color: titleColor),
         bottom: TabBar(
           controller: _tabController,
-          labelColor: AppNeon.green,
+          labelColor: Manset.ink,
           unselectedLabelColor: theme.colorScheme.onSurface.withValues(alpha: 0.6),
-          indicatorColor: AppNeon.green,
+          indicatorColor: Manset.ink,
           indicatorWeight: 3,
           labelStyle: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
           tabs: [

@@ -74,7 +74,7 @@ class _BlockedAccountsPageState extends State<BlockedAccountsPage> {
 
     if (user == null || user.userId == null || user.userId!.isEmpty) {
       return Scaffold(
-        backgroundColor: const Color(0xFF1A1F2E),
+        backgroundColor: Manset.paper,
         appBar: SettingsAppBar(
           title: l10n.blockedAccountsTitle,
           subtitle: '',
@@ -166,7 +166,7 @@ class _BlockedAccountsPageState extends State<BlockedAccountsPage> {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
                                     behavior: SnackBarBehavior.floating,
-                                    backgroundColor: const Color(0xFF2B3A2D),
+                                    backgroundColor: Manset.success,
                                     content: Text(l10n.unblockSuccess),
                                   ),
                                 );
@@ -184,7 +184,7 @@ class _BlockedAccountsPageState extends State<BlockedAccountsPage> {
                   );
 
     return Scaffold(
-      backgroundColor: const Color(0xFF1A1F2E),
+      backgroundColor: Manset.paper,
       appBar: SettingsAppBar(
         title: l10n.blockedAccountsTitle,
         subtitle: '',
