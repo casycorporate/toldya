@@ -23,7 +23,7 @@ class CustomLoader {
   late OverlayState _overlayState; //= new OverlayState();
   OverlayEntry? _overlayEntry;
 
-  _buildLoader() {
+  void _buildLoader() {
     _overlayEntry = OverlayEntry(
       builder: (context) {
         return SizedBox(
@@ -34,22 +34,22 @@ class CustomLoader {
     );
   }
 
-  showLoader(context) {
+  void showLoader(BuildContext context) {
     _overlayState = Overlay.of(context);
     _buildLoader();
     _overlayState.insert(_overlayEntry!);
   }
 
-  hideLoader() {
+  void hideLoader() {
     try {
       _overlayEntry?.remove();
       _overlayEntry = null;
     } catch (e) {
-      print("Exception:: $e");
+      debugPrint("Exception:: $e");
     }
   }
 
-  buildLoader(BuildContext context, {Color? backgroundColor}) {
+  CustomScreenLoader buildLoader(BuildContext context, {Color? backgroundColor}) {
     final theme = Theme.of(context);
     final bg = backgroundColor ??
         (theme.brightness == Brightness.dark

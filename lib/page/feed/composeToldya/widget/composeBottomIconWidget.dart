@@ -15,7 +15,7 @@ class ComposeBottomIconWidget extends StatefulWidget {
   });
 
   @override
-  _ComposeBottomIconWidgetState createState() => _ComposeBottomIconWidgetState();
+  State<ComposeBottomIconWidget> createState() => _ComposeBottomIconWidgetState();
 }
 
 class _ComposeBottomIconWidgetState extends State<ComposeBottomIconWidget> {

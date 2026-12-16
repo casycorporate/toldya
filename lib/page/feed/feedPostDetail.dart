@@ -26,7 +26,7 @@ class FeedPostDetail extends StatefulWidget {
   final String? postId;
 
   @override
-  _FeedPostDetailState createState() => _FeedPostDetailState();
+  State<FeedPostDetail> createState() => _FeedPostDetailState();
 }
 
 class _FeedPostDetailState extends State<FeedPostDetail> {
@@ -130,7 +130,7 @@ class _PredictionDetailBody extends StatelessWidget {
     final hayirColor = AppNeon.red;
     final balance = authState.userModel?.pegCount ?? 0;
     final maxStakeAmount = (balance * 0.75).floor();
-    final topicLabel = topic.topicMap[model.topic ?? ''] ?? model.topic ?? AppLocalizations.of(context)!.topicGeneral;
+    final topicLabel = Topic.topicMap[model.topic ?? ''] ?? model.topic ?? AppLocalizations.of(context)!.topicGeneral;
     final kapanisText = getEndTime(model.endDate ?? '');
     final authorUserId = model.userId ?? model.user?.userId ?? '';
     final percentNo = 1.0 - percent;

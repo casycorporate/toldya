@@ -60,7 +60,7 @@ class ProfilePage extends StatefulWidget {
   final GlobalKey<ScaffoldState>? parentScaffoldKey;
 
   @override
-  _ProfilePageState createState() => _ProfilePageState();
+  State<ProfilePage> createState() => _ProfilePageState();
 }
 
 class _ProfilePageState extends State<ProfilePage>
@@ -127,7 +127,7 @@ class _ProfilePageState extends State<ProfilePage>
     return SliverToBoxAdapter(child: SizedBox.shrink());
   }
 
-  isBlackList() {
+  bool isBlackList() {
     var authstate = Provider.of<AuthState>(context, listen: false);
     final blackList = authstate.profileUserModel?.blackList;
     final myId = authstate.userModel?.userId;
@@ -281,7 +281,7 @@ class _ProfilePageState extends State<ProfilePage>
                               : showProfileShimmer
                                   ? ProfileShimmer()
                                   : SizedBox.shrink()
-                          : _ProfileHeader(
+                          : _profileHeader(
                               user: authstate.profileUserModel!,
                               isMyProfile: isMyProfile,
                               canClaimDailyBonus: isMyProfile && authstate.canClaimDailyBonus,
@@ -370,7 +370,7 @@ class _ProfilePageState extends State<ProfilePage>
   }
 
   /// 1. Header: avatar, name, @handle, kompakt Profili Düzenle (saydam koyu gri, ince gri çerçeve)
-  Widget _ProfileHeader({
+  Widget _profileHeader({
     required UserModel user,
     required bool isMyProfile,
     required bool canClaimDailyBonus,
@@ -473,7 +473,7 @@ class _ProfilePageState extends State<ProfilePage>
                 ),
               SizedBox(height: 14),
               if (_showTokenAndRankUi)
-                _WalletCapsule(
+                _walletCapsule(
                   user: user,
                   isMyProfile: isMyProfile,
                   canClaimDailyBonus: canClaimDailyBonus,
@@ -481,7 +481,7 @@ class _ProfilePageState extends State<ProfilePage>
                   onTokenManagement: onTokenManagement,
                 ),
               if (_showTokenAndRankUi)
-                _ProfileStatsSection(context, user: user, isMyProfile: isMyProfile),
+                _profileStatsSection(context, user: user, isMyProfile: isMyProfile),
             ],
           ),
         );
@@ -490,7 +490,7 @@ class _ProfilePageState extends State<ProfilePage>
   }
 
   /// Rütbe ilerlemesi, katılım/tahminci kartları, Seviye ve Liderlik CTA (profil ağacında görünsün diye burada)
-  Widget _ProfileStatsSection(BuildContext context, {required UserModel user, required bool isMyProfile}) {
+  Widget _profileStatsSection(BuildContext context, {required UserModel user, required bool isMyProfile}) {
     final theme = Theme.of(context);
     final xp = user.xp ?? 0;
     return Padding(
@@ -624,7 +624,7 @@ class _ProfilePageState extends State<ProfilePage>
   }
 
   /// 2. Cüzdan kapsülü: Bakiye + Takipçi | Günlük bonus | Token Yönetimi, Divider(white10)
-  Widget _WalletCapsule({
+  Widget _walletCapsule({
     required UserModel user,
     required bool isMyProfile,
     required bool canClaimDailyBonus,
@@ -771,7 +771,7 @@ class _ProfilePageState extends State<ProfilePage>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _WalletCapsule(
+            _walletCapsule(
               user: user,
               isMyProfile: true,
               canClaimDailyBonus: authstate.canClaimDailyBonus,
@@ -999,7 +999,7 @@ class _ProfilePredictionCard extends StatelessWidget {
     final totalNo = sumOfVote(model.unlikeList ?? []);
     final total = totalYes + totalNo;
     final percent = total == 0 ? 0.5 : totalYes / total;
-    final topicLabel = topic.topicMap[model.topic ?? ''] ?? model.topic ?? AppLocalizations.of(context)!.topicGeneral;
+    final topicLabel = Topic.topicMap[model.topic ?? ''] ?? model.topic ?? AppLocalizations.of(context)!.topicGeneral;
     const cardColor = Color(0xFF2C2C2E);
     final yesPct = total > 0 ? (percent * 100).round().clamp(0, 100) : 50;
     final noPct = 100 - yesPct;

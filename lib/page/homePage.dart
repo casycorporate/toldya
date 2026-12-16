@@ -26,7 +26,7 @@ class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
   @override
-  _HomePageState createState() => _HomePageState();
+  State<HomePage> createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
@@ -109,7 +109,7 @@ class _HomePageState extends State<HomePage> {
         model.receiverId == authstate.user?.uid) {
       /// Get sender profile detail from firebase
       state.getuserDetail(model.senderId).then((user) {
-        if (user == null) return;
+        if (user == null || !mounted) return;
         final chatState = Provider.of<ChatState>(context, listen: false);
         chatState.setChatUser = user;
         Navigator.pushNamed(context, '/ChatScreenPage');

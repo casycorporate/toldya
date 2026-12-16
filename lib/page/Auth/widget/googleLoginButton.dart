@@ -20,6 +20,7 @@ class GoogleLoginButton extends StatelessWidget {
     loader.showLoader(context);
     state.handleGoogleSignIn().then((status) {
       loader.hideLoader();
+      if (!context.mounted) return;
       if (state.user != null) {
         if (Navigator.canPop(context)) Navigator.pop(context);
         loginCallback?.call();
@@ -29,6 +30,7 @@ class GoogleLoginButton extends StatelessWidget {
     }).catchError((Object error, StackTrace stackTrace) {
       loader.hideLoader();
       cprint(error, errorIn: '_googleLogin');
+      if (!context.mounted) return;
       final l10n = AppLocalizations.of(context)!;
       String message = l10n.googleSignInFailed;
       if (error is FirebaseAuthException) {

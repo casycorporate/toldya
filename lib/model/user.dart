@@ -124,7 +124,7 @@ class UserModel {
     }
   }
 
-  toJson() {
+  Map<String, Object?> toJson() {
     return {
       'key': key,
       "userId": userId,

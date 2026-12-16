@@ -12,7 +12,7 @@ import 'package:provider/provider.dart';
 class EditProfilePage extends StatefulWidget {
   const EditProfilePage({super.key});
   @override
-  _EditProfilePageState createState() => _EditProfilePageState();
+  State<EditProfilePage> createState() => _EditProfilePageState();
 }
 
 /// Kullanıcı adı: sadece harf, rakam, alt çizgi; 3–20 karakter; @ opsiyonel (kayıtta eklenir).

@@ -31,7 +31,7 @@ class NotificationState extends AppState {
     notifyListeners();
   }
 
-  addNotificationList(NotificationModel model) {
+  void addNotificationList(NotificationModel model) {
     _notificationList ??= <NotificationModel>[];
 
     if (!_notificationList!.any((element) => element.id == model.id)) {
@@ -180,7 +180,7 @@ class NotificationState extends AppState {
 
       addNotificationList(model);
       // added notification to list
-      print("Notification added");
+      cprint("Notification added");
       notifyListeners();
     }
   }
@@ -189,7 +189,7 @@ class NotificationState extends AppState {
   void _onNotificationChanged(DatabaseEvent event) {
     if (event.snapshot.value != null) {
       notifyListeners();
-      print("Notification changed");
+      cprint("Notification changed");
     }
   }
 
@@ -201,7 +201,7 @@ class NotificationState extends AppState {
       // remove notification from list
       _notificationList?.removeWhere((x) => x.toldyaKey == model.toldyaKey);
       notifyListeners();
-      print("Notification Removed");
+      cprint("Notification Removed");
     }
   }
 

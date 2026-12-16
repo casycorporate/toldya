@@ -10,7 +10,7 @@ class ImageViewPge extends StatefulWidget {
   const ImageViewPge({super.key});
 
   @override
-  _ImageViewPgeState createState() => _ImageViewPgeState();
+  State<ImageViewPge> createState() => _ImageViewPgeState();
 }
 
 class _ImageViewPgeState extends State<ImageViewPge> {

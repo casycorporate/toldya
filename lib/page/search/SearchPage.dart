@@ -31,7 +31,7 @@ class _SearchPageState extends State<SearchPage> {
   final List<String> _recentSearches = [];
 
   /// Internal topic values for filtering; display labels come from l10n (categoryFlow, categorySports, etc.).
-  static const List<String> _categoryTopicValues = [topic.gundem, 'spor', 'eco', 'fun'];
+  static const List<String> _categoryTopicValues = [Topic.gundem, 'spor', 'eco', 'fun'];
 
   @override
   void initState() {
@@ -161,7 +161,7 @@ class _SearchPageState extends State<SearchPage> {
       searchState.getUserInBlackList(authState.userModel),
       '',
       Statu.statusLive,
-      topic_val: topicVal,
+      topicVal: topicVal,
     );
 
     return RefreshIndicator(
@@ -260,7 +260,7 @@ class _SearchPageState extends State<SearchPage> {
             searchStateBlackList,
             query,
             Statu.statusLive,
-            topic_val: topic.gundem,
+            topicVal: Topic.gundem,
           );
 
     return ListView(
@@ -503,7 +503,7 @@ class _ResultsPredictionsTab extends StatelessWidget {
       searchState.getUserInBlackList(authState.userModel),
       query,
       Statu.statusLive,
-      topic_val: topic.gundem,
+      topicVal: Topic.gundem,
     );
 
     if (list.isEmpty) {

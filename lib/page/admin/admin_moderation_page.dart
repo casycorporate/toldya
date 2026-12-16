@@ -201,7 +201,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
         );
       },
     );
-    if (date == null) return null;
+    if (date == null || !mounted) return null;
     final time = await showTimePicker(
       context: context,
       initialTime: TimeOfDay.fromDateTime(base),
@@ -775,7 +775,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
                 _quickFixCandidates = _quickFixCandidates.where((x) => x.id != c.id).toList(growable: false);
                 _jobInlineSuccess = l10n.adminQuickFixSuccess;
               });
-              if (mounted) Navigator.of(ctx2).pop();
+              if (ctx2.mounted) Navigator.of(ctx2).pop();
             } catch (e) {
               setErr(setModal, l10n.adminJobErrorWithMessage(e.toString()));
             } finally {

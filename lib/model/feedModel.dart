@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:toldya/model/user.dart';
 import 'package:toldya/model/userPegModel.dart';
 
@@ -296,7 +297,7 @@ class FeedModel {
     final hasOwner = ownerId.isNotEmpty;
     final hasContent = (description?.trim().isNotEmpty ?? false) || (imagePath?.trim().isNotEmpty ?? false);
     if (hasOwner && hasContent) return true;
-    print("Invalid Toldya found. Id:- $key ownerId=$ownerId hasContent=$hasContent");
+    debugPrint("Invalid Toldya found. Id:- $key ownerId=$ownerId hasContent=$hasContent");
     return false;
   }
 
@@ -321,7 +322,7 @@ class FeedModel {
       isParticipant(userId) &&
       !(disputedByUserIds ?? const []).contains(userId);
 
-  toJson() {
+  Map<String, dynamic> toJson() {
     _normalizeOwnerFields();
     return {
       "userId": userId,

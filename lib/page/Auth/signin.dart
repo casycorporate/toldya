@@ -341,6 +341,7 @@ class _SignInState extends State<SignIn> {
           .then((status) {
         if (state.user != null) {
           loader.hideLoader();
+          if (!mounted) return;
           if (Navigator.canPop(context)) Navigator.pop(context);
           widget.loginCallback?.call();
         } else {
