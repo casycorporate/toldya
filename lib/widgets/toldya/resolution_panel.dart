@@ -73,7 +73,7 @@ class _ResolutionPanelState extends State<ResolutionPanel> {
         Text(
           l10n.resolutionResultLabel(yes ? l10n.yes : l10n.no),
           style: TextStyle(
-            color: yes ? AppNeon.green : AppNeon.red,
+            color: yes ? Manset.yes : Manset.noText,
             fontWeight: FontWeight.w800,
             fontSize: 16,
           ),

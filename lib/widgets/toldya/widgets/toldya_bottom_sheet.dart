@@ -14,7 +14,7 @@ import 'package:toldya/state/feedState.dart';
 import 'package:toldya/widgets/customWidgets.dart';
 import 'package:provider/provider.dart';
 
-const Color _kToldyaSheetBackground = Color(0xFF1A1F2E);
+const Color _kToldyaSheetBackground = Manset.surface;
 
 class ToldyaBottomSheet {
   Widget toldyaOptionIcon(BuildContext context,
@@ -55,7 +55,9 @@ class ToldyaBottomSheet {
           width: fullWidth(sheetContext),
           decoration: BoxDecoration(
             color: _sheetBackground,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+            // Manşet: köşesiz, üstte kalın mürekkep çizgi (radius + tek kenar
+            // border Flutter'da birlikte kullanılamıyor).
+            border: Border(top: BorderSide(color: Manset.ink, width: 2)),
           ),
           child: SafeArea(
             top: false,
@@ -90,7 +92,9 @@ class ToldyaBottomSheet {
           width: fullWidth(context),
           decoration: BoxDecoration(
             color: _sheetBackground,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+            // Manşet: köşesiz, üstte kalın mürekkep çizgi (radius + tek kenar
+            // border Flutter'da birlikte kullanılamıyor).
+            border: Border(top: BorderSide(color: Manset.ink, width: 2)),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -100,7 +104,7 @@ class ToldyaBottomSheet {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.white24,
+                  color: Manset.ruleStrong,
                   borderRadius: BorderRadius.circular(10),
                 ),
               ),
@@ -128,11 +132,11 @@ class ToldyaBottomSheet {
       children: <Widget>[
         Text(
           model.description ?? AppLocalizations.of(context)!.prediction,
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w700,
+          style: MansetType.headline(
+            fontSize: 20,
+            fontWeight: FontWeight.w600,
             color: textPrimary,
-            height: 1.3,
+            height: 1.25,
           ),
         ),
         const SizedBox(height: 24),
@@ -148,8 +152,8 @@ class ToldyaBottomSheet {
     );
   }
 
-  static const Color _contentDestructiveColor = Color(0xFFFF6B6B);
-  static const Color _contentSheetBackground = Color(0xFF1A1F2E);
+  static const Color _contentDestructiveColor = Manset.danger;
+  static const Color _contentSheetBackground = Manset.surface;
 }
 
 class _ToldyaActionSheetContent extends StatefulWidget {
@@ -270,7 +274,7 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
                   width: 40,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: Colors.white24,
+                    color: Manset.ruleStrong,
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
@@ -420,7 +424,7 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
           width: 40,
           height: 4,
           decoration: BoxDecoration(
-            color: Colors.white24,
+            color: Manset.ruleStrong,
             borderRadius: BorderRadius.circular(10),
           ),
         ),
@@ -512,8 +516,8 @@ class SliderInNavigationBar extends StatefulWidget {
 }
 
 class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
-  static const Color _neonYes = Color(0xFF2ED573);
-  static const Color _neonNo = Color(0xFFFF4757);
+  static const Color _neonYes = Manset.yes;
+  static const Color _neonNo = Manset.no;
 
   late TextEditingController _amountController;
   late _StakeSide _side;
@@ -703,34 +707,22 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                     setState(() => _inlineError = null);
                     send();
                   },
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(6),
             child: Container(
               width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 18),
+              height: 52,
               alignment: Alignment.center,
+              // Manşet: gönder butonu mürekkep; taraf rengi seçim düğmelerinde.
               decoration: BoxDecoration(
-                color: busy
-                    ? Colors.grey.shade700
-                    : (_side == _StakeSide.yes ? _neonYes : _neonNo),
-                borderRadius: BorderRadius.circular(14),
-                boxShadow: busy
-                    ? null
-                    : [
-                        BoxShadow(
-                          color: (_side == _StakeSide.yes ? _neonYes : _neonNo)
-                              .withValues(alpha: 0.45),
-                          blurRadius: 16,
-                          spreadRadius: 0,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
+                color: busy ? Manset.muted : Manset.ink,
+                borderRadius: BorderRadius.circular(6),
               ),
               child: busy
                   ? const SizedBox(
                       width: 24,
                       height: 24,
                       child: CircularProgressIndicator(
-                          strokeWidth: 2.5, color: Colors.white),
+                          strokeWidth: 2.5, color: Manset.paper),
                     )
                   : Text(
                       _side == _StakeSide.yes
@@ -738,9 +730,8 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                           : l10n.stakeSheetSubmitNo,
                       style: const TextStyle(
                         fontSize: 15,
-                        fontWeight: FontWeight.w800,
-                        color: Colors.white,
-                        letterSpacing: 0.3,
+                        fontWeight: FontWeight.w700,
+                        color: Manset.paper,
                       ),
                     ),
             ),
@@ -764,7 +755,7 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                       Text(
                         _inlineError!,
                         style: const TextStyle(
-                          color: Color(0xFFFF6B6B),
+                          color: Manset.danger,
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                         ),
@@ -854,20 +845,20 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                       ),
                       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontSize: 48,
-                        fontWeight: FontWeight.w800,
-                        color: Colors.white,
+                      style: MansetType.headline(
+                        fontSize: 40,
+                        fontWeight: FontWeight.w600,
                         height: 1.1,
                       ),
                       textInputAction: TextInputAction.done,
                       decoration: InputDecoration(
-                        border: InputBorder.none,
+                        filled: true,
+                        fillColor: Manset.paper,
                         hintText: '0',
-                        hintStyle: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.2),
-                          fontSize: 48,
-                          fontWeight: FontWeight.w800,
+                        hintStyle: MansetType.headline(
+                          color: Manset.ruleStrong,
+                          fontSize: 40,
+                          fontWeight: FontWeight.w600,
                         ),
                         isDense: true,
                         contentPadding: const EdgeInsets.symmetric(vertical: 8),
@@ -895,7 +886,7 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                         child: Text(
                           l10n.tokenInsufficient,
                           style: const TextStyle(
-                              color: Color(0xFFFF6B6B), fontSize: 12),
+                              color: Manset.danger, fontSize: 12),
                           textAlign: TextAlign.center,
                         ),
                       ),
@@ -925,9 +916,9 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                                     horizontal: 18, vertical: 12),
                                 decoration: BoxDecoration(
                                   color: surfaceColor,
-                                  borderRadius: BorderRadius.circular(10),
+                                  borderRadius: BorderRadius.circular(999),
                                   border:
-                                      Border.all(color: MockupDesign.cardBorder),
+                                      Border.all(color: Manset.ruleStrong),
                                 ),
                                 child: Text(
                                   '+$add',
@@ -957,19 +948,15 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 18, vertical: 12),
                               decoration: BoxDecoration(
-                                color: MockupDesign.accentCyan.withValues(alpha: 0.12),
-                                borderRadius: BorderRadius.circular(10),
-                                border: Border.all(
-                                  color:
-                                      MockupDesign.accentCyan.withValues(alpha: 0.5),
-                                ),
+                                color: Manset.ink,
+                                borderRadius: BorderRadius.circular(999),
                               ),
                               child: Text(
                                 l10n.stakeSheetMaxButton,
                                 style: TextStyle(
                                   fontSize: 14,
-                                  fontWeight: FontWeight.w800,
-                                  color: MockupDesign.accentCyan,
+                                  fontWeight: FontWeight.w700,
+                                  color: Manset.paper,
                                 ),
                               ),
                             ),
@@ -987,7 +974,7 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
                           color: estRounded != null
-                              ? const Color(0xFF69F0AE)
+                              ? Manset.ink
                               : textSecondary,
                         ),
                         textAlign: TextAlign.center,
@@ -1027,32 +1014,21 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
       color: Colors.transparent,
       child: InkWell(
         onTap: enabled ? onTap : null,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(6),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
-          padding: const EdgeInsets.symmetric(vertical: 16),
+          padding: const EdgeInsets.symmetric(vertical: 12),
           alignment: Alignment.center,
+          // Manşet: seçili taraf dolu renk, diğeri beyaz + ince kenarlık.
           decoration: BoxDecoration(
-            color: active && enabled
-                ? neon.withValues(alpha: 0.22)
-                : MockupDesign.card,
-            borderRadius: BorderRadius.circular(14),
+            color: active && enabled ? neon : Manset.surface,
+            borderRadius: BorderRadius.circular(6),
             border: Border.all(
               color: active && enabled
                   ? neon
-                  : Colors.white.withValues(alpha: enabled ? 0.12 : 0.06),
-              width: active && enabled ? 2 : 1,
+                  : (enabled ? Manset.ruleStrong : Manset.rule),
+              width: 2,
             ),
-            boxShadow: active && enabled
-                ? [
-                    BoxShadow(
-                      color: neon.withValues(alpha: 0.5),
-                      blurRadius: 14,
-                      spreadRadius: 0,
-                      offset: const Offset(0, 2),
-                    ),
-                  ]
-                : null,
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -1060,13 +1036,11 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
               Text(
                 label,
                 style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w800,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w700,
                   color: !enabled
-                      ? Colors.white.withValues(alpha: 0.25)
-                      : (active
-                          ? Colors.white
-                          : Colors.white.withValues(alpha: 0.45)),
+                      ? Manset.ruleStrong
+                      : (active ? Colors.white : Manset.ink),
                 ),
               ),
               const SizedBox(height: 2),
@@ -1074,12 +1048,10 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                 '$percent%',
                 style: TextStyle(
                   fontSize: 13,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                   color: !enabled
-                      ? Colors.white.withValues(alpha: 0.18)
-                      : (active
-                          ? Colors.white.withValues(alpha: 0.95)
-                          : Colors.white.withValues(alpha: 0.28)),
+                      ? Manset.ruleStrong
+                      : (active ? Colors.white : Manset.muted),
                 ),
               ),
             ],

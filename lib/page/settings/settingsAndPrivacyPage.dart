@@ -18,13 +18,13 @@ class SettingsAndPrivacyPage extends StatelessWidget {
     final authState = Provider.of<AuthState>(context);
 
     return Scaffold(
-      backgroundColor: const Color(0xFF1A1F2E),
+      backgroundColor: Manset.paper,
       appBar: CustomAppBar(
         isBackButton: true,
         title: Text(
           l10n.settingsAndPrivacy,
           style: const TextStyle(
-            color: Colors.white,
+            color: Manset.ink,
             fontFamily: 'HelveticaNeue',
             fontWeight: FontWeight.w900,
             fontSize: 20,
@@ -243,7 +243,7 @@ class _LogoutTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const danger = Color(0xFFFF6B6B);
+    const danger = Manset.danger;
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -269,7 +269,7 @@ class _LogoutTile extends StatelessWidget {
                   ),
                 ),
               ),
-              const Icon(Icons.chevron_right, size: 20, color: Color(0xFFFF6B6B)),
+              const Icon(Icons.chevron_right, size: 20, color: Manset.danger),
             ],
           ),
         ),
