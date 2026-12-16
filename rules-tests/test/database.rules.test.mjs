@@ -234,6 +234,8 @@ describe("profile", () => {
     await assertSucceeds(update(ref(db("alice"), "profile/alice"), { fcmFid: "fid-123" }));
     await assertSucceeds(set(ref(db("alice"), "profile/alice/mutedPostIds"), ["p1"]));
     await assertSucceeds(set(ref(db("alice"), "profile/alice/blackList"), ["bob"]));
+    // Çıkışta bu cihazın FID'si silinir.
+    await assertSucceeds(remove(ref(db("alice"), "profile/alice/fcmFid")));
   });
   it("userId başka bir uid olamaz", async () => {
     await assertFails(update(ref(db("alice"), "profile/alice"), { userId: "bob" }));
