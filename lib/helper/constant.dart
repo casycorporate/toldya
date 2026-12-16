@@ -135,6 +135,20 @@ class AppIcon {
       'https://us-central1-casy-570c4.cloudfunctions.net';
 }
 
+/// Mağaza bağlantıları (güncelleme ekranı, paylaşım sayfası).
+class StoreLinks {
+  StoreLinks._();
+  static const String playStore =
+      'https://play.google.com/store/apps/details?id=com.casycorporate.toldya';
+
+  /// App Store sayfası. Uygulama kimliği bilinince buraya yazın
+  /// (örn. https://apps.apple.com/app/id1234567890). Remote Config `iosStoreUrl`
+  /// doluysa o kullanılır; ikisi de boşsa App Store araması açılır.
+  static const String appStore = '';
+  static const String appStoreSearchFallback =
+      'https://apps.apple.com/search?term=Toldya';
+}
+
 class Tokenomics {
   Tokenomics._();
   static double rankMultiplierForXp(int xp) {

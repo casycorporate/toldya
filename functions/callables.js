@@ -52,7 +52,7 @@ function disputeError(functions, err) {
 
 function registerCallables(functions) {
   // App Check zorunluluğu `APP_CHECK_ENFORCE` ile açılır (bkz. app_check.js); varsayılan kapalı.
-  const submitStake = functions.runWith(callableRunOptions()).https.onCall(withAppCheckLog("submitStake", async (data, context) => {
+  const submitStake = functions.runWith(callableRunOptions("submitStake")).https.onCall(withAppCheckLog("submitStake", async (data, context) => {
     try {
       if (!context.auth) {
         throw new functions.https.HttpsError("unauthenticated", "Oturum açmanız gerekir.");
@@ -196,7 +196,7 @@ function registerCallables(functions) {
     }
   }));
 
-  const claimDailyBonus = functions.runWith(callableRunOptions()).https.onCall(withAppCheckLog("claimDailyBonus", async (data, context) => {
+  const claimDailyBonus = functions.runWith(callableRunOptions("claimDailyBonus")).https.onCall(withAppCheckLog("claimDailyBonus", async (data, context) => {
     if (!context.auth) {
       throw new functions.https.HttpsError("unauthenticated", "Oturum açmanız gerekir.");
     }
@@ -231,7 +231,7 @@ function registerCallables(functions) {
 
   // --- Callable: deleteAccount – Kullanıcı hesabını güvenli şekilde sil ---
   // Store requirement: Risky/destructive action must be real + auth-protected.
-  const deleteAccount = functions.runWith(callableRunOptions()).https.onCall(withAppCheckLog("deleteAccount", async (data, context) => {
+  const deleteAccount = functions.runWith(callableRunOptions("deleteAccount")).https.onCall(withAppCheckLog("deleteAccount", async (data, context) => {
     try {
       if (!context?.auth) {
         throw new functions.https.HttpsError("unauthenticated", "Oturum açmanız gerekir.");
@@ -284,7 +284,7 @@ function registerCallables(functions) {
   }));
 
   // --- Admin moderation: Manual approve/reject for statu=6 ---
-  const moderateToldya = functions.runWith(callableRunOptions()).https.onCall(withAppCheckLog("moderateToldya", async (data, context) => {
+  const moderateToldya = functions.runWith(callableRunOptions("moderateToldya")).https.onCall(withAppCheckLog("moderateToldya", async (data, context) => {
     const reqId = safeString(String(context?.rawRequest?.headers?.["x-cloud-trace-context"] || "")).split("/")[0] || "";
     let _stage = "init";
     const stageLog = (stage, meta = {}) => {
@@ -535,7 +535,7 @@ function registerCallables(functions) {
     if (!isAdmin) throw new functions.https.HttpsError("permission-denied", "Yetkisiz işlem.");
   }
 
-  const adminResolveToldya = functions.runWith(callableRunOptions()).https.onCall(withAppCheckLog("adminResolveToldya", async (data, context) => {
+  const adminResolveToldya = functions.runWith(callableRunOptions("adminResolveToldya")).https.onCall(withAppCheckLog("adminResolveToldya", async (data, context) => {
     if (!context?.auth) throw new functions.https.HttpsError("unauthenticated", "Oturum açmanız gerekir.");
     const uid = safeString(context.auth.uid).trim() || context.auth.uid;
     await _requireAdmin(uid);
@@ -610,7 +610,7 @@ function registerCallables(functions) {
     return { ok: true, toldyaId, feedResult, statu: STATU_OK };
   }));
 
-  const adminDistributeWinningsForToldya = functions.runWith(callableRunOptions()).https.onCall(withAppCheckLog("adminDistributeWinningsForToldya", async (data, context) => {
+  const adminDistributeWinningsForToldya = functions.runWith(callableRunOptions("adminDistributeWinningsForToldya")).https.onCall(withAppCheckLog("adminDistributeWinningsForToldya", async (data, context) => {
     if (!context?.auth) throw new functions.https.HttpsError("unauthenticated", "Oturum açmanız gerekir.");
     const uid = safeString(context.auth.uid).trim() || context.auth.uid;
     await _requireAdmin(uid);
@@ -624,7 +624,7 @@ function registerCallables(functions) {
   }));
 
   /** Katılımcının sonuca itirazı (gerekçeli, tahmin başına bir kez, pencere açıkken). */
-  const disputeToldya = functions.runWith(callableRunOptions()).https.onCall(withAppCheckLog("disputeToldya", async (data, context) => {
+  const disputeToldya = functions.runWith(callableRunOptions("disputeToldya")).https.onCall(withAppCheckLog("disputeToldya", async (data, context) => {
     if (!context?.auth) throw new functions.https.HttpsError("unauthenticated", "Oturum açmanız gerekir.");
     const uid = safeString(context.auth.uid).trim() || context.auth.uid;
     const toldyaId = safeString(String(data?.toldyaId || "")).trim();
@@ -646,7 +646,7 @@ function registerCallables(functions) {
   }));
 
   /** Admin: incelemedeki tahmin için sonucu onayla ya da tersine çevir. */
-  const adminReviewDispute = functions.runWith(callableRunOptions()).https.onCall(withAppCheckLog("adminReviewDispute", async (data, context) => {
+  const adminReviewDispute = functions.runWith(callableRunOptions("adminReviewDispute")).https.onCall(withAppCheckLog("adminReviewDispute", async (data, context) => {
     if (!context?.auth) throw new functions.https.HttpsError("unauthenticated", "Oturum açmanız gerekir.");
     const uid = safeString(context.auth.uid).trim() || context.auth.uid;
     await _requireAdmin(uid);
@@ -678,7 +678,7 @@ function registerCallables(functions) {
 
   /** Admin: tek bir kilitli tahmin için AI ajanını hemen çalıştırır (deneme sınırı ve beklemeler atlanır). */
   const adminRunAiResolution = functions
-    .runWith(callableRunOptions({ secrets: ["ANTHROPIC_API_KEY"], timeoutSeconds: 300, memory: "512MB" }))
+    .runWith(callableRunOptions("adminRunAiResolution", { secrets: ["ANTHROPIC_API_KEY"], timeoutSeconds: 300, memory: "512MB" }))
     .https.onCall(withAppCheckLog("adminRunAiResolution", async (data, context) => {
       if (!context?.auth) throw new functions.https.HttpsError("unauthenticated", "Oturum açmanız gerekir.");
       const uid = safeString(context.auth.uid).trim() || context.auth.uid;

@@ -1,11 +1,11 @@
 import 'package:toldya/page/feed/composeToldya/state/compose_toldya_state.dart';
+import 'package:toldya/services/app_check_service.dart';
 import 'package:toldya/services/app_link_service.dart';
 import 'package:toldya/services/notification_service.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:firebase_remote_config/firebase_remote_config.dart';
-import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
@@ -66,6 +66,9 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
   _configureCrashlytics();
+  // App Check (K5): RTDB/Storage/Functions ilk istekten önce token alabilsin diye runApp'ten önce.
+  // activate() yalnızca sağlayıcıyı ayarlar (ağ çağrısı yok), yalnızca birkaç ms sürer.
+  await AppCheckService.activate();
   await _configureFirebaseRemoteConfig();
 
   // Realtime Database: enable disk persistence for offline/cached data (Android/iOS only; no-op on web).
@@ -75,7 +78,7 @@ void main() async {
 
   // Startup optimization:
   // - runApp ASAP (render first frame)
-  // - defer AppCheck/FCM/locale IO to after first frame inside MyApp.
+  // - defer FCM/locale IO to after first frame inside MyApp.
   runApp(const MyApp(initialLocale: Locale('tr')));
 }
 
@@ -97,25 +100,6 @@ class _MyAppState extends State<MyApp> {
   }
 
   Future<void> _deferredInit() async {
-    // App Check: do not block first frame (enforcement disabled server-side).
-    try {
-      const bool kForceDebugAppCheck = false;
-      final bool useDebugProvider = kForceDebugAppCheck || kDebugMode || kProfileMode;
-      if (useDebugProvider) {
-        await FirebaseAppCheck.instance.activate(
-          providerAndroid: const AndroidDebugProvider(),
-          providerApple: const AppleDebugProvider(),
-        );
-      } else {
-        await FirebaseAppCheck.instance.activate(
-          providerAndroid: const AndroidPlayIntegrityProvider(),
-          providerApple: const AppleAppAttestProvider(),
-        );
-      }
-    } catch (e) {
-      debugPrint('[AppCheck] activate failed: $e');
-    }
-
     // FCM: init notification service after first frame.
     try {
       await NotificationService.init(navigatorKey);

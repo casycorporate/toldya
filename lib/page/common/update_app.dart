@@ -1,4 +1,7 @@
+import 'package:firebase_remote_config/firebase_remote_config.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:toldya/helper/constant.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/theme.dart';
 import 'package:toldya/widgets/toldya_logo.dart';
@@ -33,6 +36,21 @@ class _UpdateAppState extends State<UpdateApp> with WidgetsBindingObserver {
       Navigator.pushReplacement(
           context, MaterialPageRoute(builder: (context) => SplashPage()));
     }
+  }
+
+  /// iOS'ta App Store, diğerlerinde Play Store. iOS bağlantısı Remote Config `iosStoreUrl`
+  /// ile kod değişikliği olmadan güncellenebilir.
+  String _storeUrl() {
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
+      String remote = '';
+      try {
+        remote = FirebaseRemoteConfig.instance.getString('iosStoreUrl').trim();
+      } catch (_) {}
+      if (remote.isNotEmpty) return remote;
+      if (StoreLinks.appStore.isNotEmpty) return StoreLinks.appStore;
+      return StoreLinks.appStoreSearchFallback;
+    }
+    return StoreLinks.playStore;
   }
 
   @override
@@ -72,8 +90,7 @@ class _UpdateAppState extends State<UpdateApp> with WidgetsBindingObserver {
                   padding: EdgeInsets.symmetric(horizontal: 30, vertical: 10),
                 ),
                 onPressed: () {
-                  launchURL(
-                      "https://play.google.com/store/apps/details?id=com.casycorporate.toldya");
+                  launchURL(_storeUrl());
                 },
                 child: TitleText(AppLocalizations.of(context)!.updateNow, color: Colors.white),
               ),
