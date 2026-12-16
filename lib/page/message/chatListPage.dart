@@ -20,7 +20,7 @@ class ChatListPage extends StatefulWidget {
 
   const ChatListPage({super.key, this.scaffoldKey});
   @override
-  _ChatListPageState createState() => _ChatListPageState();
+  State<ChatListPage> createState() => _ChatListPageState();
 }
 
 class _ChatListPageState extends State<ChatListPage> {

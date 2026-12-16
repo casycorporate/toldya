@@ -22,7 +22,7 @@ class TitleText extends StatelessWidget {
     final effectiveColor = color ?? Theme.of(context).colorScheme.onSurface;
     return Text(
       text,
-      style: GoogleFonts.sawarabiMincho(
+      style: GoogleFonts.fraunces(
         fontSize: fontSize,
         fontWeight: fontWeight,
         color: effectiveColor,

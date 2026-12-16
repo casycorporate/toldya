@@ -19,9 +19,9 @@ if (!process.env.DATABASE_URL) {
   process.env.DATABASE_URL = `https://${projectId}-default-rtdb.firebaseio.com`;
 }
 
-const admin = require("firebase-admin");
-if (!admin.apps.length) {
-  admin.initializeApp({ databaseURL: process.env.DATABASE_URL });
+const { initializeApp, getApps } = require("firebase-admin/app");
+if (!getApps().length) {
+  initializeApp({ databaseURL: process.env.DATABASE_URL });
 }
 
 const { runLockPredictionsLogic } = require("./jobs_logic");

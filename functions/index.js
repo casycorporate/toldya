@@ -1,5 +1,5 @@
 const functions = require("firebase-functions/v1");
-const admin = require("firebase-admin");
+const { initializeApp, getApps } = require("firebase-admin/app");
 const { onRequestJob } = require("./jobs");
 const log = require("./logger");
 
@@ -12,12 +12,12 @@ const { registerCallables } = require("./callables");
 // databaseURL, Cloud Functions ortamında FIREBASE_CONFIG'ten otomatik gelir. functions.config() (Runtime Config)
 // Mart 2027'de kapandığı ve firebase-functions v7'de kaldırıldığı için artık kullanılmıyor; gerekirse
 // DATABASE_URL, functions/.env dosyasıyla verilebilir.
-if (!admin.apps.length) {
+if (!getApps().length) {
   const dbUrl = process.env.DATABASE_URL;
   if (dbUrl) {
-    admin.initializeApp({ databaseURL: dbUrl });
+    initializeApp({ databaseURL: dbUrl });
   } else {
-    admin.initializeApp();
+    initializeApp();
   }
 }
 

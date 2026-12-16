@@ -21,7 +21,7 @@ class NotificationPage extends StatefulWidget {
   final GlobalKey<ScaffoldState>? scaffoldKey;
 
   @override
-  _NotificationPageState createState() => _NotificationPageState();
+  State<NotificationPage> createState() => _NotificationPageState();
 }
 
 class _NotificationPageState extends State<NotificationPage> {
@@ -62,11 +62,11 @@ class _NotificationPageState extends State<NotificationPage> {
                   ),
                 ),
               )
-            : BackButton(color: Colors.white),
+            : BackButton(color: Manset.ink),
         title: Text(
           AppLocalizations.of(context)!.notificationsTitle,
           style: TextStyle(
-            color: Colors.white,
+            color: Manset.ink,
             fontSize: 21,
             fontWeight: FontWeight.w600,
           ),
@@ -243,7 +243,7 @@ class NotificationTile extends StatelessWidget {
               top: (_avatarSize - 22) / 2,
               child: Container(
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.06),
+                  color: Manset.tint,
                   shape: BoxShape.circle,
                 ),
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
@@ -251,7 +251,7 @@ class NotificationTile extends StatelessWidget {
                 child: Text(
                   '+$extraCount',
                   style: TextStyle(
-                    color: Colors.white70,
+                    color: Manset.muted,
                     fontSize: 11,
                     fontWeight: FontWeight.w500,
                   ),
@@ -271,7 +271,7 @@ class NotificationTile extends StatelessWidget {
                 color: Theme.of(context).scaffoldBackgroundColor,
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.08),
+                  color: Manset.tint,
                   width: 0.5,
                 ),
               ),
@@ -308,7 +308,7 @@ class NotificationTile extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: borderColor ?? Colors.grey.shade800,
+                  color: borderColor ?? Manset.rule,
                   width: _avatarBorderWidth,
                 ),
               ),
@@ -368,7 +368,7 @@ class NotificationTile extends StatelessWidget {
           color: Theme.of(context).cardColor.withValues(alpha: 0.9),
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
-            color: Colors.white.withValues(alpha: 0.06),
+            color: Manset.tint,
             width: 1,
           ),
           boxShadow: [
@@ -393,7 +393,7 @@ class NotificationTile extends StatelessWidget {
                   Text(
                     titleText,
                     style: TextStyle(
-                      color: Colors.white,
+                      color: Manset.ink,
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
                       height: 1.2,
@@ -406,7 +406,7 @@ class NotificationTile extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        color: Colors.grey.shade400,
+                        color: Manset.muted,
                         fontSize: 13,
                         height: 1.4,
                       ),
@@ -436,7 +436,7 @@ class NotificationTile extends StatelessWidget {
               child: Container(
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  border: Border.all(color: Colors.grey.shade800, width: 1),
+                  border: Border.all(color: Manset.rule, width: 1),
                 ),
                 child: customProfileImage(context, data.profilePic, userId: data.userId, height: 40),
               ),

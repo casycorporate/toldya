@@ -18,7 +18,7 @@ class ChatScreenPage extends StatefulWidget {
   final String? userProfileId;
 
   @override
-  _ChatScreenPageState createState() => _ChatScreenPageState();
+  State<ChatScreenPage> createState() => _ChatScreenPageState();
 }
 
 class _ChatScreenPageState extends State<ChatScreenPage> {

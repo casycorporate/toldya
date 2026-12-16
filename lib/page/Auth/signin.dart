@@ -128,7 +128,7 @@ class _SignInState extends State<SignIn> {
           children: <Widget>[
             Text(
               'Henüz bir hesabın yok mu?',
-              style: GoogleFonts.sawarabiMincho(
+              style: GoogleFonts.fraunces(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
                 color: theme.colorScheme.onSurface.withValues(alpha: 0.85),
@@ -137,7 +137,7 @@ class _SignInState extends State<SignIn> {
             SizedBox(width: 10),
             Text(
               AppLocalizations.of(context)!.signUpNow,
-              style: GoogleFonts.sawarabiMincho(
+              style: GoogleFonts.fraunces(
                 color: theme.colorScheme.primary,
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -167,7 +167,7 @@ class _SignInState extends State<SignIn> {
           ),
           Text(
             'veya',
-            style: GoogleFonts.sawarabiMincho(
+            style: GoogleFonts.fraunces(
               fontSize: 14,
               color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
             ),
@@ -203,7 +203,7 @@ class _SignInState extends State<SignIn> {
             ),
             Text(
               'Geri',
-              style: GoogleFonts.sawarabiMincho(
+              style: GoogleFonts.fraunces(
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
                 color: theme.colorScheme.onSurface,
@@ -223,7 +223,7 @@ class _SignInState extends State<SignIn> {
       textAlign: TextAlign.center,
       text: TextSpan(
         text: 't',
-        style: GoogleFonts.portLligatSans(
+        style: GoogleFonts.fraunces(
           fontSize: 30,
           fontWeight: FontWeight.w700,
           color: onSurface,
@@ -253,7 +253,7 @@ class _SignInState extends State<SignIn> {
       child: TextField(
         controller: controller,
         keyboardType: TextInputType.emailAddress,
-        style: GoogleFonts.sawarabiMincho(
+        style: GoogleFonts.fraunces(
           fontSize: 16,
           color: theme.colorScheme.onSurface,
         ),
@@ -281,7 +281,7 @@ class _SignInState extends State<SignIn> {
       onTap: onPressed,
       child: Text(
         title,
-        style: GoogleFonts.sawarabiMincho(
+        style: GoogleFonts.fraunces(
           fontSize: 14,
           fontWeight: FontWeight.w500,
           color: theme.colorScheme.primary,
@@ -315,7 +315,7 @@ class _SignInState extends State<SignIn> {
           ),
           child: Text(
             'Giriş',
-            style: GoogleFonts.sawarabiMincho(
+            style: GoogleFonts.fraunces(
               fontSize: 20,
               fontWeight: FontWeight.w700,
               color: theme.colorScheme.onPrimary,
@@ -341,6 +341,7 @@ class _SignInState extends State<SignIn> {
           .then((status) {
         if (state.user != null) {
           loader.hideLoader();
+          if (!mounted) return;
           if (Navigator.canPop(context)) Navigator.pop(context);
           widget.loginCallback?.call();
         } else {

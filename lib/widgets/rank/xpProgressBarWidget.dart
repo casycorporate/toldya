@@ -1,3 +1,4 @@
+import 'package:toldya/helper/theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
@@ -101,10 +102,10 @@ String _xpHintForXp(AppLocalizations l10n, int xp) {
 
 Color _rankColorForXp(int xp) {
   if (xp < AppIcon.xpCaylakMax) {
-    return Colors.brown[300] ?? Colors.grey.shade500;
+    return Colors.brown[300] ?? Manset.muted;
   }
   if (xp < AppIcon.xpUstaMin) {
-    return const Color(0xFFFF6B6B);
+    return Manset.danger;
   }
   final base = Colors.amber;
   return Color.lerp(base, Colors.deepPurpleAccent, 0.25) ?? base;

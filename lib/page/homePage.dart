@@ -26,7 +26,7 @@ class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
   @override
-  _HomePageState createState() => _HomePageState();
+  State<HomePage> createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
@@ -109,7 +109,7 @@ class _HomePageState extends State<HomePage> {
         model.receiverId == authstate.user?.uid) {
       /// Get sender profile detail from firebase
       state.getuserDetail(model.senderId).then((user) {
-        if (user == null) return;
+        if (user == null || !mounted) return;
         final chatState = Provider.of<ChatState>(context, listen: false);
         chatState.setChatUser = user;
         Navigator.pushNamed(context, '/ChatScreenPage');
@@ -230,14 +230,7 @@ class _HomePageState extends State<HomePage> {
       width: 52,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: AppNeon.green,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.25),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
+        color: Manset.ink,
       ),
       child: Material(
         color: Colors.transparent,
@@ -247,8 +240,8 @@ class _HomePageState extends State<HomePage> {
           onTap: () => Navigator.of(context).pushNamed('/CreateFeedPage/toldya'),
           child: Center(
             child: Icon(
-              Icons.bolt,
-              color: Colors.white,
+              Icons.add,
+              color: Manset.paper,
               size: 26,
             ),
           ),

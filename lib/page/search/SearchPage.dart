@@ -31,7 +31,7 @@ class _SearchPageState extends State<SearchPage> {
   final List<String> _recentSearches = [];
 
   /// Internal topic values for filtering; display labels come from l10n (categoryFlow, categorySports, etc.).
-  static const List<String> _categoryTopicValues = [topic.gundem, 'spor', 'eco', 'fun'];
+  static const List<String> _categoryTopicValues = [Topic.gundem, 'spor', 'eco', 'fun'];
 
   @override
   void initState() {
@@ -115,29 +115,29 @@ class _SearchPageState extends State<SearchPage> {
       child: Container(
         height: 48,
         decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.08),
+          color: Manset.tint,
           borderRadius: BorderRadius.circular(16),
         ),
         child: TextField(
           controller: _searchController,
           focusNode: _focusNode,
           onSubmitted: (_) => _submitSearch(),
-          style: TextStyle(color: Colors.white, fontSize: 16),
+          style: TextStyle(color: Manset.ink, fontSize: 16),
           decoration: InputDecoration(
             border: InputBorder.none,
             enabledBorder: InputBorder.none,
             focusedBorder: InputBorder.none,
             hintText: AppLocalizations.of(context)!.searchHint,
-            hintStyle: TextStyle(color: Colors.white54, fontSize: 16),
+            hintStyle: TextStyle(color: Manset.muted, fontSize: 16),
             contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             prefixIcon: Icon(
               Icons.search_rounded,
-              color: Colors.white.withValues(alpha: 0.7),
+              color: Manset.muted,
               size: 24,
             ),
             suffixIcon: hasText
                 ? IconButton(
-                    icon: Icon(Icons.close_rounded, color: Colors.white70, size: 22),
+                    icon: Icon(Icons.close_rounded, color: Manset.muted, size: 22),
                     onPressed: () {
                       _searchController.clear();
                       setState(() => _searchSubmitted = false);
@@ -161,7 +161,7 @@ class _SearchPageState extends State<SearchPage> {
       searchState.getUserInBlackList(authState.userModel),
       '',
       Statu.statusLive,
-      topic_val: topicVal,
+      topicVal: topicVal,
     );
 
     return RefreshIndicator(
@@ -182,7 +182,7 @@ class _SearchPageState extends State<SearchPage> {
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
-                color: Colors.white,
+                color: Manset.ink,
               ),
             ),
           ),
@@ -192,7 +192,7 @@ class _SearchPageState extends State<SearchPage> {
               child: Center(
                 child: Text(
                   AppLocalizations.of(context)!.noPredictionsInCategory,
-                  style: TextStyle(color: Colors.grey.shade500, fontSize: 14),
+                  style: TextStyle(color: Manset.muted, fontSize: 14),
                 ),
               ),
             )
@@ -222,10 +222,10 @@ class _SearchPageState extends State<SearchPage> {
               child: Container(
                 padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 decoration: BoxDecoration(
-                  color: selected ? Colors.transparent : Colors.white.withValues(alpha: 0.06),
+                  color: selected ? Colors.transparent : Manset.tint,
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                    color: selected ? AppNeon.green : Colors.transparent,
+                    color: selected ? Manset.ink : Manset.ruleStrong,
                     width: 1.5,
                   ),
                 ),
@@ -234,7 +234,7 @@ class _SearchPageState extends State<SearchPage> {
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
-                    color: selected ? Colors.white : Colors.grey.shade400,
+                    color: selected ? Manset.ink : Manset.muted,
                   ),
                 ),
               ),
@@ -260,7 +260,7 @@ class _SearchPageState extends State<SearchPage> {
             searchStateBlackList,
             query,
             Statu.statusLive,
-            topic_val: topic.gundem,
+            topicVal: Topic.gundem,
           );
 
     return ListView(
@@ -275,22 +275,22 @@ class _SearchPageState extends State<SearchPage> {
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
-                color: Colors.grey.shade400,
+                color: Manset.muted,
               ),
             ),
           ),
           ..._recentSearches.map((item) => ListTile(
-                leading: Icon(Icons.history, color: Colors.grey.shade500, size: 22),
+                leading: Icon(Icons.history, color: Manset.muted, size: 22),
                 title: Text(
                   item,
-                  style: TextStyle(color: Colors.white, fontSize: 15),
+                  style: TextStyle(color: Manset.ink, fontSize: 15),
                 ),
                 trailing: IconButton(
-                  icon: Icon(Icons.close, color: Colors.grey.shade500, size: 20),
+                  icon: Icon(Icons.close, color: Manset.muted, size: 20),
                   onPressed: () => _removeRecentSearch(item),
                 ),
               )),
-          Divider(height: 1, color: Colors.white10),
+          Divider(height: 1, color: Manset.rule),
         ],
         Padding(
           padding: EdgeInsets.fromLTRB(MockupDesign.screenPadding, 16, MockupDesign.screenPadding, 8),
@@ -299,7 +299,7 @@ class _SearchPageState extends State<SearchPage> {
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w700,
-              color: Colors.grey.shade400,
+              color: Manset.muted,
             ),
           ),
         ),
@@ -312,7 +312,7 @@ class _SearchPageState extends State<SearchPage> {
                 Text(
                   AppLocalizations.of(context)!.errorTryAgain,
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.grey.shade400, fontSize: 14),
+                  style: TextStyle(color: Manset.muted, fontSize: 14),
                 ),
                 SizedBox(height: 16),
                 TextButton.icon(
@@ -320,7 +320,7 @@ class _SearchPageState extends State<SearchPage> {
                     searchState.clearSearchError();
                     searchState.getDataFromDatabase();
                   },
-                  icon: Icon(Icons.refresh, size: 20, color: Colors.grey.shade400),
+                  icon: Icon(Icons.refresh, size: 20, color: Manset.muted),
                   label: Text(AppLocalizations.of(context)!.retry),
                 ),
               ],
@@ -331,7 +331,7 @@ class _SearchPageState extends State<SearchPage> {
             padding: EdgeInsets.all(24),
             child: Text(
               AppLocalizations.of(context)!.noResults,
-              style: TextStyle(color: Colors.grey.shade500, fontSize: 14),
+              style: TextStyle(color: Manset.muted, fontSize: 14),
             ),
           )
         else ...[
@@ -372,8 +372,8 @@ class _SearchPageState extends State<SearchPage> {
                 borderSide: BorderSide(width: 3, color: AppNeon.green),
               ),
               indicatorSize: TabBarIndicatorSize.label,
-              labelColor: Colors.white,
-              unselectedLabelColor: Colors.grey.shade600,
+              labelColor: Manset.ink,
+              unselectedLabelColor: Manset.muted,
               labelStyle: TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
               unselectedLabelStyle: TextStyle(fontWeight: FontWeight.w500, fontSize: 15),
               tabs: [
@@ -437,18 +437,18 @@ class _SuggestionUserTile extends StatelessWidget {
       onTap: onTap,
       leading: CircleAvatar(
         radius: 22,
-        backgroundColor: Colors.grey.shade800,
+        backgroundColor: Manset.tint,
         child: ClipOval(
           child: customProfileImage(context, user.profilePic, userId: user.userId, height: 44),
         ),
       ),
       title: Text(
         displayHandle.isEmpty ? AppLocalizations.of(context)!.user : displayHandle,
-        style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 15),
+        style: TextStyle(color: Manset.ink, fontWeight: FontWeight.w600, fontSize: 15),
       ),
       subtitle: Text(
         user.displayName ?? '',
-        style: TextStyle(color: Colors.grey.shade400, fontSize: 13),
+        style: TextStyle(color: Manset.muted, fontSize: 13),
         overflow: TextOverflow.ellipsis,
       ),
     );
@@ -478,7 +478,7 @@ class _SuggestionPredictionTile extends StatelessWidget {
       ),
       title: Text(
         short.isEmpty ? AppLocalizations.of(context)!.prediction : short,
-        style: TextStyle(color: Colors.white, fontSize: 14),
+        style: TextStyle(color: Manset.ink, fontSize: 14),
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
       ),
@@ -503,14 +503,14 @@ class _ResultsPredictionsTab extends StatelessWidget {
       searchState.getUserInBlackList(authState.userModel),
       query,
       Statu.statusLive,
-      topic_val: topic.gundem,
+      topicVal: Topic.gundem,
     );
 
     if (list.isEmpty) {
       return Center(
         child: Text(
           AppLocalizations.of(context)!.noPredictionResult,
-          style: TextStyle(color: Colors.grey.shade500, fontSize: 14),
+          style: TextStyle(color: Manset.muted, fontSize: 14),
         ),
       );
     }
@@ -546,7 +546,7 @@ class _ResultsPeopleTabState extends State<_ResultsPeopleTab> {
       return Center(
         child: Text(
           AppLocalizations.of(context)!.noPersonResult,
-          style: TextStyle(color: Colors.grey.shade500, fontSize: 14),
+          style: TextStyle(color: Manset.muted, fontSize: 14),
         ),
       );
     }
@@ -574,7 +574,7 @@ class _ResultsPeopleTabState extends State<_ResultsPeopleTab> {
                   },
                   child: CircleAvatar(
                     radius: 24,
-                    backgroundColor: Colors.grey.shade800,
+                    backgroundColor: Manset.tint,
                     child: ClipOval(
                       child: customProfileImage(
                           context, user.profilePic, userId: user.userId, height: 48),
@@ -594,7 +594,7 @@ class _ResultsPeopleTabState extends State<_ResultsPeopleTab> {
                         Text(
                           user.displayName ?? user.userName ?? AppLocalizations.of(context)!.user,
                           style: TextStyle(
-                            color: Colors.white,
+                            color: Manset.ink,
                             fontWeight: FontWeight.w700,
                             fontSize: 15,
                           ),
@@ -602,7 +602,7 @@ class _ResultsPeopleTabState extends State<_ResultsPeopleTab> {
                         ),
                         Text(
                           formatHandle(user.userName, user.displayName),
-                          style: TextStyle(color: Colors.grey.shade400, fontSize: 13),
+                          style: TextStyle(color: Manset.muted, fontSize: 13),
                           overflow: TextOverflow.ellipsis,
                         ),
                       ],
