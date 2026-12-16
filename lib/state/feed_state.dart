@@ -23,6 +23,7 @@ import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'dart:developer' as developer;
 import 'package:toldya/helper/analytics_events.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
+import 'package:firebase_auth/firebase_auth.dart' show FirebaseAuth;
 
 class FeedState extends AppState {
   static const int kFeedPageSize = 10;
@@ -625,9 +626,13 @@ class FeedState extends AppState {
     try {
       await createToldya(model);
       final source = _toldyaRetoldyaSourceModel;
-      if (source != null) {
+      final sourceKey = source?.key;
+      if (source != null && sourceKey != null && sourceKey.isNotEmpty) {
         source.retoldyaCount = (source.retoldyaCount ?? 0) + 1;
-        await updateToldya(source);
+        // Kaynak tahmin genelde başkasına ait; güvenlik kuralları başkasının tahmininde
+        // yalnızca sayaç gibi alanlara izin verir. Paylaşım zaten oluştu, sayaç hatası
+        // kullanıcıya hata olarak yansımasın.
+        await _adjustRetoldyaCount(sourceKey, 1);
       }
     } catch (error) {
       cprint(error, errorIn: 'createReToldya');
@@ -695,6 +700,29 @@ class FeedState extends AppState {
     }
   }
 
+  /// Başkasının tahmininde istemcinin yazabildiği alanlar (database.rules.json ile aynı).
+  static const Set<String> _kNonOwnerWritableToldyaFields = {
+    'commentCount',
+    'retoldyaCount',
+    'replyToldyaKeyList',
+    'reportList',
+    'reportReasons',
+    'favList',
+  };
+
+  /// `toldya/{id}/retoldyaCount` sayacını yarışsız günceller (0'ın altına inmez).
+  Future<void> _adjustRetoldyaCount(String toldyaId, int delta) async {
+    try {
+      await kDatabase.child('toldya/$toldyaId/retoldyaCount').runTransaction((cur) {
+        final current = cur is num ? cur.toInt() : 0;
+        final next = current + delta;
+        return Transaction.success(next < 0 ? 0 : next);
+      });
+    } catch (error) {
+      cprint(error, errorIn: '_adjustRetoldyaCount');
+    }
+  }
+
   /// [update] tweet
   Future<void> updateToldya(FeedModel model) async {
     try {
@@ -735,6 +763,18 @@ class FeedState extends AppState {
       raw.remove('childRetoldyaKey');
       raw.remove('createdAt');
       raw.remove('userId');
+      // Kullanılmayan eski oy alanları; kurallar değiştirilmesine izin vermez.
+      raw.remove('upvoteCount');
+      raw.remove('downvoteCount');
+      raw.remove('upvoteUserIds');
+      raw.remove('downvoteUserIds');
+
+      // Başkasının tahmininde yalnızca sayaç/liste alanları yazılabilir; metin, görsel,
+      // etiket ve gömülü kullanıcı bilgisi tahmin sahibine aittir.
+      final currentUid = FirebaseAuth.instance.currentUser?.uid;
+      if (currentUid == null || model.userId != currentUid) {
+        raw.removeWhere((k, _) => !_kNonOwnerWritableToldyaFields.contains(k));
+      }
 
       // If nothing left, don't write.
       if (raw.isEmpty) return;
@@ -1265,15 +1305,10 @@ class FeedState extends AppState {
 
       /// If a retoldya is deleted then retoldyaCount of original toldya should be decrease by 1.
       if (deletedToldya.childRetoldyaKey != null) {
-        await fetchToldya(deletedToldya.childRetoldyaKey!).then((retoldyaModel) {
-          if (retoldyaModel == null) {
-            return;
-          }
-          if ((retoldyaModel.retoldyaCount ?? 0) > 0) {
-            retoldyaModel.retoldyaCount = (retoldyaModel.retoldyaCount ?? 0) - 1;
-          }
-          updateToldya(retoldyaModel);
-        });
+        // Silme olayını dinleyen her istemci değil, yalnızca paylaşımı silen kişi sayacı azaltır.
+        if (deletedToldya.userId == FirebaseAuth.instance.currentUser?.uid) {
+          await _adjustRetoldyaCount(deletedToldya.childRetoldyaKey!, -1);
+        }
       }
 
       /// Delete notification related to deleted Toldya.

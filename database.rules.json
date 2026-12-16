@@ -1,0 +1,258 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "toldya": {
+      ".read": "auth != null",
+      ".indexOn": [
+        "userId",
+        "statu",
+        "disputeStatus"
+      ],
+      "$toldyaId": {
+        ".write": "((auth != null && (root.child('profile').child(auth.uid).child('isAdmin').val() === true || root.child('profile').child(auth.uid).child('isAdmin').val() === 'true' || root.child('profile').child(auth.uid).child('isAdmin').val() === 1))) || ((auth != null) && (!data.exists()) && (newData.child('userId').val() === auth.uid) && ((newData.child('statu').val() === 6) || (newData.child('statu').val() === 0 && newData.child('childRetoldyaKey').isString() && !newData.child('endDate').exists()))) || ((auth != null) && (data.exists()) && (!newData.exists()) && (data.child('userId').val() === auth.uid) && (!data.child('likeList').exists()) && (!data.child('unlikeList').exists()))",
+        "userId": {
+          ".validate": "((auth != null && (root.child('profile').child(auth.uid).child('isAdmin').val() === true || root.child('profile').child(auth.uid).child('isAdmin').val() === 'true' || root.child('profile').child(auth.uid).child('isAdmin').val() === 1))) || (newData.val() === auth.uid && !data.exists())"
+        },
+        "createdAt": {
+          ".validate": "newData.isString() && newData.val().length <= 64"
+        },
+        "statu": {
+          ".validate": "((auth != null && (root.child('profile').child(auth.uid).child('isAdmin').val() === true || root.child('profile').child(auth.uid).child('isAdmin').val() === 'true' || root.child('profile').child(auth.uid).child('isAdmin').val() === 1))) || (!data.exists() && (newData.val() === 6 || (newData.val() === 0 && newData.parent().child('childRetoldyaKey').isString() && !newData.parent().child('endDate').exists())))"
+        },
+        "endDate": {
+          ".validate": "newData.isString() && newData.val().length <= 64"
+        },
+        "topic": {
+          ".validate": "newData.isString() && newData.val().length <= 100"
+        },
+        "resolutionCriteria": {
+          ".validate": "newData.isString() && newData.val().length <= 280"
+        },
+        "resolutionCriteriaSourceUrl": {
+          ".validate": "newData.isString() && newData.val().length <= 500"
+        },
+        "parentkey": {
+          ".validate": "newData.isString() && newData.val().length <= 128"
+        },
+        "childRetoldyaKey": {
+          ".validate": "newData.isString() && newData.val().length <= 128"
+        },
+        "challengeeUserId": {
+          ".validate": "newData.isString() && newData.val().length <= 128"
+        },
+        "distributionDone": {
+          ".validate": "((auth != null && (root.child('profile').child(auth.uid).child('isAdmin').val() === true || root.child('profile').child(auth.uid).child('isAdmin').val() === 'true' || root.child('profile').child(auth.uid).child('isAdmin').val() === 1))) || (newData.val() === false)"
+        },
+        "upvoteCount": {
+          ".write": "data.parent().child('userId').val() === auth.uid",
+          ".validate": "((auth != null && (root.child('profile').child(auth.uid).child('isAdmin').val() === true || root.child('profile').child(auth.uid).child('isAdmin').val() === 'true' || root.child('profile').child(auth.uid).child('isAdmin').val() === 1))) || ((!data.exists() && newData.val() === 0) || newData.val() === data.val())"
+        },
+        "downvoteCount": {
+          ".write": "data.parent().child('userId').val() === auth.uid",
+          ".validate": "((auth != null && (root.child('profile').child(auth.uid).child('isAdmin').val() === true || root.child('profile').child(auth.uid).child('isAdmin').val() === 'true' || root.child('profile').child(auth.uid).child('isAdmin').val() === 1))) || ((!data.exists() && newData.val() === 0) || newData.val() === data.val())"
+        },
+        "upvoteUserIds": {
+          ".write": "data.parent().child('userId').val() === auth.uid",
+          ".validate": "(auth != null && (root.child('profile').child(auth.uid).child('isAdmin').val() === true || root.child('profile').child(auth.uid).child('isAdmin').val() === 'true' || root.child('profile').child(auth.uid).child('isAdmin').val() === 1))"
+        },
+        "downvoteUserIds": {
+          ".write": "data.parent().child('userId').val() === auth.uid",
+          ".validate": "(auth != null && (root.child('profile').child(auth.uid).child('isAdmin').val() === true || root.child('profile').child(auth.uid).child('isAdmin').val() === 'true' || root.child('profile').child(auth.uid).child('isAdmin').val() === 1))"
+        },
+        "description": {
+          ".write": "data.parent().child('userId').val() === auth.uid",
+          ".validate": "newData.isString() && newData.val().length <= 2000"
+        },
+        "imagePath": {
+          ".write": "data.parent().child('userId').val() === auth.uid",
+          ".validate": "newData.isString() && newData.val().length <= 1000"
+        },
+        "tags": {
+          ".write": "data.parent().child('userId').val() === auth.uid",
+          ".validate": "newData.hasChildren()",
+          "$i": {
+            ".validate": "newData.isString() && newData.val().length <= 100"
+          }
+        },
+        "user": {
+          ".write": "data.parent().child('userId').val() === auth.uid",
+          ".validate": "newData.child('userId').val() === newData.parent().child('userId').val()"
+        },
+        "reportList": {
+          ".write": "(auth != null) && (data.parent().exists())",
+          ".validate": "newData.hasChildren()",
+          "$i": {
+            ".validate": "newData.isString() && newData.val().length <= 128"
+          }
+        },
+        "reportReasons": {
+          ".write": "(auth != null) && (data.parent().exists())",
+          "$uid": {
+            ".validate": "newData.isString() && newData.val().length <= 64"
+          }
+        },
+        "favList": {
+          ".write": "(auth != null) && (data.parent().exists())",
+          ".validate": "newData.hasChildren()",
+          "$i": {
+            ".validate": "newData.isString() && newData.val().length <= 128"
+          }
+        },
+        "replyToldyaKeyList": {
+          ".write": "(auth != null) && (data.parent().exists())",
+          ".validate": "newData.hasChildren()",
+          "$i": {
+            ".validate": "newData.isString() && newData.val().length <= 128"
+          }
+        },
+        "commentCount": {
+          ".write": "(auth != null) && (data.parent().exists())",
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "retoldyaCount": {
+          ".write": "(auth != null) && (data.parent().exists())",
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "$other": {
+          ".validate": "(auth != null && (root.child('profile').child(auth.uid).child('isAdmin').val() === true || root.child('profile').child(auth.uid).child('isAdmin').val() === 'true' || root.child('profile').child(auth.uid).child('isAdmin').val() === 1))"
+        }
+      }
+    },
+    "profile": {
+      ".read": "auth != null",
+      "$uid": {
+        "key": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.val() === $uid"
+        },
+        "userId": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.val() === $uid"
+        },
+        "email": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 320"
+        },
+        "displayName": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 100"
+        },
+        "userName": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 100"
+        },
+        "profilePic": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 2000"
+        },
+        "bannerImage": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 2000"
+        },
+        "contact": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 50"
+        },
+        "dob": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 50"
+        },
+        "bio": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 500"
+        },
+        "location": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 200"
+        },
+        "webSite": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 500"
+        },
+        "createdAt": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 64"
+        },
+        "fcmToken": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 4096"
+        },
+        "fcmFid": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 512"
+        },
+        "blackList": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren()",
+          "$i": {
+            ".validate": "newData.isString() && newData.val().length <= 128"
+          }
+        },
+        "mutedPostIds": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren()",
+          "$i": {
+            ".validate": "newData.isString() && newData.val().length <= 128"
+          }
+        },
+        "pegCount": {
+          ".write": "(auth != null && auth.uid === $uid) && ((!data.exists() && (!newData.exists() || newData.val() === 50000)) || (data.exists() && newData.val() === data.val()))"
+        },
+        "stashCount": {
+          ".write": "(auth != null && auth.uid === $uid) && ((!data.exists() && (!newData.exists() || newData.val() === 0)) || (data.exists() && newData.val() === data.val()))"
+        },
+        "xp": {
+          ".write": "(auth != null && auth.uid === $uid) && ((!data.exists() && (!newData.exists() || newData.val() === 0)) || (data.exists() && newData.val() === data.val()))"
+        },
+        "rank": {
+          ".write": "(auth != null && auth.uid === $uid) && ((!data.exists() && (!newData.exists() || newData.val() === 1)) || (data.exists() && newData.val() === data.val()))"
+        },
+        "predictorScore": {
+          ".write": "(auth != null && auth.uid === $uid) && ((!data.exists() && (!newData.exists() || newData.val() === 0)) || (data.exists() && newData.val() === data.val()))"
+        },
+        "currentStreak": {
+          ".write": "(auth != null && auth.uid === $uid) && ((!data.exists() && (!newData.exists() || newData.val() === 0)) || (data.exists() && newData.val() === data.val()))"
+        },
+        "role": {
+          ".write": "(auth != null && auth.uid === $uid) && ((!data.exists() && (!newData.exists() || newData.val() === 1)) || (data.exists() && newData.val() === data.val()))"
+        },
+        "isVerified": {
+          ".write": "(auth != null && auth.uid === $uid) && ((!data.exists() && (!newData.exists() || newData.val() === false)) || (data.exists() && newData.val() === data.val()))"
+        },
+        "$other": {
+          ".write": "(auth != null && auth.uid === $uid) && (!data.exists()) && (!newData.exists())"
+        }
+      }
+    },
+    "notification": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$toldyaId": {
+          ".write": "(auth != null && auth.uid === $uid) && (!newData.exists())"
+        }
+      }
+    },
+    "chats": {
+      "$channel": {
+        ".read": "auth != null && ($channel.beginsWith(auth.uid + '-') || $channel.endsWith('-' + auth.uid))",
+        "$messageId": {
+          ".write": "(auth != null && ($channel.beginsWith(auth.uid + '-') || $channel.endsWith('-' + auth.uid))) && (!data.exists())",
+          ".validate": "(newData.child('sender_id').val() === auth.uid) && ($channel === auth.uid + '-' + newData.child('receiverId').val() || $channel === newData.child('receiverId').val() + '-' + auth.uid)"
+        }
+      }
+    },
+    "chatUsers": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$otherId": {
+          ".write": "auth != null && (auth.uid === $uid || auth.uid === $otherId)",
+          ".validate": "newData.child('sender_id').val() === auth.uid"
+        }
+      }
+    },
+    "leagues": {
+      ".read": "auth != null"
+    }
+  }
+}
