@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
@@ -10,7 +10,7 @@ import 'package:toldya/widgets/customWidgets.dart';
 
 /// Language selection page. Saves choice to AppState + SharedPreferences.
 class LanguagePage extends StatelessWidget {
-  const LanguagePage({Key? key}) : super(key: key);
+  const LanguagePage({super.key});
 
   static const List<LocaleOption> _options = [
     LocaleOption('tr'),
@@ -58,8 +58,8 @@ class LanguagePage extends StatelessWidget {
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
                         color: isSelected
-                            ? selectedNeonGreen.withOpacity(0.65)
-                            : MockupDesign.cardBorder.withOpacity(0.9),
+                            ? selectedNeonGreen.withValues(alpha: 0.65)
+                            : MockupDesign.cardBorder.withValues(alpha: 0.9),
                       ),
                     ),
                     child: Row(

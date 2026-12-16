@@ -1,9 +1,8 @@
 import 'dart:io';
 
 import 'package:firebase_storage/firebase_storage.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:toldya/helper/constant.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:toldya/widgets/toldya_logo.dart';
 import 'DataHolder.dart';
 
@@ -11,7 +10,7 @@ class ImageGridItem extends StatefulWidget {
   final int index; //each grid item index
   final Function onImageSelected;
   final int type;
-  const ImageGridItem({Key? key, required this.index, required this.onImageSelected, required this.type}) : super(key: key);
+  const ImageGridItem({super.key, required this.index, required this.onImageSelected, required this.type});
 
   @override
   _ImageGridItemState createState() => _ImageGridItemState();
@@ -26,7 +25,6 @@ class _ImageGridItemState extends State<ImageGridItem> {
     if (!requestedIndex.contains(widget.index)) {
       //when requested index does not cotain in the list
 
-      int MAX_SIZE = 7 * 1024 * 1024; //maximum file size for an image
       //firebase storage reference
       var photosReference =
       FirebaseStorage.instance.ref().child("ortak").child("profil").child(type ==0 ?"profilePic": "banner");
@@ -37,7 +35,7 @@ class _ImageGridItemState extends State<ImageGridItem> {
           .child(path).getDownloadURL()
           .then((value) {
         //value is image reference
-        this.setState(() {
+        setState(() {
           imageFile = value; //updating imageFile
         });
         //insert image file to the imageData map

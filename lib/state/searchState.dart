@@ -1,4 +1,3 @@
-import 'package:firebase_database/firebase_database.dart';
 import 'package:toldya/helper/enum.dart';
 import 'package:toldya/helper/network_utils.dart';
 import 'package:toldya/helper/utility.dart';
@@ -127,9 +126,6 @@ class SearchState extends AppState {
             (y.isVerified ?? false).toString().compareTo((x.isVerified ?? false).toString()));
         notifyListeners();
         return "verifiedUserFirst";
-
-      default:
-        return "unknown";
     }
   }
 

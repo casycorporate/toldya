@@ -1,10 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CustomCheckBox extends StatefulWidget {
   final bool? isChecked;
   final bool? visibleSwitch;
-  CustomCheckBox({Key? key, this.isChecked, this.visibleSwitch})
-      : super(key: key);
+  const CustomCheckBox({super.key, this.isChecked, this.visibleSwitch});
 
   @override
   _CustomCheckBoxState createState() => _CustomCheckBoxState();
@@ -41,7 +40,7 @@ class _CustomCheckBoxState extends State<CustomCheckBox> {
                 builder: (context, value, child) {
                   return Switch(
                     onChanged: (val) {
-                      visibleSwitch.value = val ?? false;
+                      visibleSwitch.value = val;
                     },
                     value: value,
                   );

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:toldya/helper/enum.dart';
 import 'package:toldya/model/feedModel.dart';
 import 'package:toldya/state/feedState.dart';
@@ -7,8 +7,7 @@ import 'package:provider/provider.dart';
 
 class ToldyaImage extends StatelessWidget {
   const ToldyaImage(
-      {Key? key, required this.model, required this.type, this.isNestedRetoldya = false})
-      : super(key: key);
+      {super.key, required this.model, required this.type, this.isNestedRetoldya = false});
 
   final FeedModel model;
   final ToldyaType type;

@@ -115,9 +115,9 @@ class UserModel {
 
     if (map['blackList'] != null) {
       blackList = <String>[];
-      (map['blackList'] as Iterable).forEach((value) {
+      for (var value in (map['blackList'] as Iterable)) {
         blackList!.add(value.toString());
-      });
+      }
     }
     else{
       blackList=[];
@@ -214,12 +214,12 @@ class UserModel {
         blackList: blackList ?? this.blackList,
         rank: rank ?? this.rank,
         predictorScore: predictorScore ?? this.predictorScore,
-        currentStreak: currentStreak ?? this.currentStreak,
+        currentStreak: currentStreak ?? currentStreak,
         role: role ?? this.role);
   }
 
   String getLevel() {
-    return "${((this.rank ?? 0) / 100).toStringAsFixed(0)} ";
+    return "${((rank ?? 0) / 100).toStringAsFixed(0)} ";
     // if (num > 999 && num < 99999) {
     //   return "${(num / 1000).toStringAsFixed(1)} K";
     // } else if (num > 99999 && num < 999999) {
@@ -234,10 +234,10 @@ class UserModel {
   }
 
   String getFollower() {
-    return '${this.followers ?? 0}';
+    return '${followers ?? 0}';
   }
 
   String getFollowing() {
-    return '${this.following ?? 0}';
+    return '${following ?? 0}';
   }
 }

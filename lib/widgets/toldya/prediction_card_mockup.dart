@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:toldya/widgets/animated_bounce_button.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
 import 'package:toldya/helper/enum.dart';
@@ -14,7 +13,6 @@ import 'package:toldya/state/authState.dart';
 import 'package:toldya/state/feedState.dart';
 import 'package:toldya/widgets/customWidgets.dart';
 import 'package:toldya/widgets/newWidget/customUrlText.dart';
-import 'package:toldya/widgets/toldya/prediction_shared_ui.dart';
 import 'package:toldya/widgets/toldya/widgets/toldya_bottom_sheet.dart';
 import 'package:toldya/helper/toldya_stake_flow.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -27,10 +25,10 @@ class PredictionCardMockup extends StatelessWidget {
   final GlobalKey<ScaffoldState> scaffoldKey;
 
   const PredictionCardMockup({
-    Key? key,
+    super.key,
     required this.model,
     required this.scaffoldKey,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -167,7 +165,7 @@ class PredictionCardMockup extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  '${AppLocalizations.of(context)!.amountPlayed(k_m_b_generator(total) + ' token')}',
+                  AppLocalizations.of(context)!.amountPlayed('${k_m_b_generator(total)} token'),
                   style: TextStyle(
                     fontSize: 12,
                     color: Manset.muted,
@@ -224,27 +222,6 @@ class PredictionCardMockup extends StatelessWidget {
     );
   }
 
-  Widget _statusTag(String label, Color color) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-      decoration: BoxDecoration(
-        color: color.withOpacity(0.25),
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: color.withOpacity(0.7)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (label == 'LIVE') Icon(Icons.circle, size: 5, color: color),
-          if (label == 'LIVE') SizedBox(width: 4),
-          if (label == 'TREND') Icon(Icons.thumb_up_alt_outlined, size: 10, color: color),
-          if (label == 'TREND') SizedBox(width: 3),
-          Text(label, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: color)),
-        ],
-      ),
-    );
-  }
-
   Widget _buildAvatar(BuildContext context, UserModel? user) {
     final userId = user?.userId ?? model.user?.userId ?? '';
     final profilePic = user?.profilePic ?? '';
@@ -269,120 +246,5 @@ class PredictionCardMockup extends StatelessWidget {
     );
   }
 
-  Widget _countdownChip(BuildContext context) {
-    final text = getEndTime(model.endDate ?? '');
-    if (text.isEmpty) return SizedBox.shrink();
-    final isUrgent = text == 'bitti' || text.contains('sn') || text.contains('dk');
-    final color = isUrgent ? AppNeon.red : Theme.of(context).primaryColor;
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        color: color.withOpacity(0.15),
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.withOpacity(0.5), width: 1),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.schedule, size: 12, color: color),
-          SizedBox(width: 4),
-          Text(
-            text,
-            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: color),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _iconBtn(BuildContext context, IconData icon, Color color, VoidCallback onPressed) {
-    return CupertinoButton(
-      padding: EdgeInsets.all(4),
-      minSize: 0,
-      onPressed: onPressed,
-      child: Icon(icon, size: 18, color: color),
-    );
-  }
-
-  Widget _voteButton(
-    BuildContext context, {
-    required String label,
-    required IconData icon,
-    required Color color,
-    required VoidCallback onPressed,
-    required bool closed,
-  }) {
-    return AnimatedBounceButton(
-      enabled: !closed,
-      child: Material(
-        color: color.withOpacity(0.15),
-        borderRadius: BorderRadius.circular(12),
-        child: InkWell(
-          onTap: () {
-            HapticFeedback.mediumImpact();
-            onPressed();
-          },
-          borderRadius: BorderRadius.circular(12),
-          child: Container(
-            padding: EdgeInsets.symmetric(vertical: 12),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: color.withOpacity(0.4), width: 1),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(icon, size: 20, color: color),
-                SizedBox(width: 8),
-                Text(
-                  label,
-                  style: TextStyle(
-                    fontWeight: FontWeight.w700,
-                    color: color,
-                    fontSize: 14,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  void _openToldyaStakeSheet(BuildContext context, AuthState authState, int commentFlag) {
-    final closed = isToldyaStakeClosed(model.statu, model.endDate);
-    if (closed || (authState.userModel?.pegCount ?? 0) == 0) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        behavior: SnackBarBehavior.floating,
-        content: Text(
-          closed ? 'Kapandığı için seçim yapılamaz' : 'Token yetersiz',
-          style: TextStyle(color: Colors.white),
-        ),
-        duration: Duration(seconds: 2),
-        backgroundColor: Colors.black87,
-      ));
-      return;
-    }
-    if (userAlreadyStakedOtherSide(model, authState.userId, commentFlag)) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        behavior: SnackBarBehavior.floating,
-        content: Text(
-          AppLocalizations.of(context)!.stakeOneSideOnly,
-          style: TextStyle(color: Colors.white),
-        ),
-        duration: Duration(seconds: 4),
-        backgroundColor: Colors.orange.shade800,
-      ));
-      return;
-    }
-    ToldyaBottomSheet().openRetoldyabottomSheet(
-      commentFlag,
-      context,
-      type: ToldyaType.Toldya,
-      model: model,
-      scaffoldKey: scaffoldKey,
-    );
-  }
 }
 

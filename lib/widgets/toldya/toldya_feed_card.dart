@@ -1,7 +1,7 @@
 import 'package:toldya/model/user.dart';
 import 'package:toldya/state/authState.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
 import 'package:toldya/helper/enum.dart';
@@ -59,13 +59,13 @@ class Toldya extends StatelessWidget {
   final GlobalKey<ScaffoldState>? scaffoldKey;
 
   const Toldya({
-    Key? key,
+    super.key,
     required this.model,
     this.trailing,
     this.type = ToldyaType.Toldya,
     this.isDisplayOnProfile = false,
     this.scaffoldKey,
-  }) : super(key: key);
+  });
 
   void onLongPressedToldya(BuildContext context) {
     if (type == ToldyaType.Detail || type == ToldyaType.ParentToldya) {
@@ -88,7 +88,7 @@ class Toldya extends StatelessWidget {
       feedstate.clearAllDetailToldyaStack();
     }
     feedstate.getpostDetailFromDatabase(model.key ?? '', model: model);
-    Navigator.of(context).pushNamed('/FeedPostDetail/' + (model.key ?? ''));
+    Navigator.of(context).pushNamed('/FeedPostDetail/${model.key ?? ''}');
   }
 
   @override
@@ -189,34 +189,18 @@ class _ToldyaBody extends StatelessWidget {
   final GlobalKey<ScaffoldState>? scaffoldKey;
 
   const _ToldyaBody({
-    Key? key,
     required this.model,
     Widget? trailing,
     required this.type,
     required this.isDisplayOnProfile,
     this.scaffoldKey,
-  })  : trailing = trailing ?? const SizedBox.shrink(),
-        super(key: key);
+  })  : trailing = trailing ?? const SizedBox.shrink();
 
   @override
   Widget build(BuildContext context) {
     var authstate = Provider.of<AuthState>(context, listen: false);
 
-    void addFavToldya(BuildContext context) {
-      var state = Provider.of<FeedState>(context, listen: false);
-      // var authState = Provider.of<AuthState>(context, listen: false);
-      state.addFavToToldya(model, authstate.userId);
-    }
-
-    void shareToldya(BuildContext context) async {
-      Utility.createLinkToShare(
-        context,
-        "toldya/${model.key}",
-        text: model.description,
-      );
-    }
-
-    Widget _userAvater(String userId) {
+    Widget userAvater(String userId) {
       return FutureBuilder<UserModel?>(
         future: authstate.getuserDetail(userId),
         builder: (BuildContext context, AsyncSnapshot<UserModel?> snapshot) {
@@ -227,7 +211,7 @@ class _ToldyaBody extends StatelessWidget {
           return GestureDetector(
             onTap: () {
               Navigator.of(context)
-                  .pushNamed('/ProfilePage/' + (data.userId ?? ''));
+                  .pushNamed('/ProfilePage/${data.userId ?? ''}');
             },
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -238,12 +222,12 @@ class _ToldyaBody extends StatelessWidget {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: AppNeon.orange.withOpacity(0.8),
+                      color: AppNeon.orange.withValues(alpha: 0.8),
                       width: 2,
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: AppNeon.orange.withOpacity(0.2),
+                        color: AppNeon.orange.withValues(alpha: 0.2),
                         blurRadius: 8,
                         spreadRadius: 0,
                       ),
@@ -288,7 +272,7 @@ class _ToldyaBody extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             SizedBox(width: 14),
-            Container(width: 52, height: 78, child: _userAvater(authorUserId)),
+            SizedBox(width: 52, height: 78, child: userAvater(authorUserId)),
             SizedBox(width: 14),
             Expanded(
               child: Column(
@@ -339,7 +323,7 @@ class _ToldyaBody extends StatelessWidget {
                   child: Container(
                     padding: EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                     decoration: BoxDecoration(
-                      color: AppColor.primary.withOpacity(0.12),
+                      color: AppColor.primary.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
@@ -360,7 +344,7 @@ class _ToldyaBody extends StatelessWidget {
                       Container(
                         padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                         decoration: BoxDecoration(
-                          color: _statuAccent(model.statu).withOpacity(0.18),
+                          color: _statuAccent(model.statu).withValues(alpha: 0.18),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Row(
@@ -424,8 +408,7 @@ class _ToldyaDetailBody extends StatelessWidget {
   final bool isDisplayOnProfile;
 
   const _ToldyaDetailBody(
-      {Key? key, required this.model, required this.trailing, required this.type, required this.isDisplayOnProfile})
-      : super(key: key);
+      {required this.model, required this.trailing, required this.type, required this.isDisplayOnProfile});
 
   @override
   Widget build(BuildContext context) {
@@ -456,7 +439,7 @@ class _ToldyaDetailBody extends StatelessWidget {
         text: model.description,
       );
     }
-    Widget _userAvater(String userId) {
+    Widget userAvater(String userId) {
       return FutureBuilder(
         future: authstate.getuserDetail(userId),
         //  initialData: InitialData,
@@ -466,7 +449,7 @@ class _ToldyaDetailBody extends StatelessWidget {
             return GestureDetector(
               onTap: () {
                 Navigator.of(context)
-                    .pushNamed('/ProfilePage/' + (data.userId ?? ''));
+                    .pushNamed('/ProfilePage/${data.userId ?? ''}');
               },
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -510,7 +493,7 @@ class _ToldyaDetailBody extends StatelessWidget {
                 isImageAvailable: false,
                 trailing: trailing)
             : SizedBox.shrink(),
-        Container(
+        SizedBox(
           width: fullWidth(context),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -525,14 +508,14 @@ class _ToldyaDetailBody extends StatelessWidget {
                     leading: GestureDetector(
                       onTap: () {
                         Navigator.of(context)
-                            .pushNamed('/ProfilePage/' + (authorUserId.isNotEmpty ? authorUserId : model?.userId ?? ''));
+                            .pushNamed('/ProfilePage/${authorUserId.isNotEmpty ? authorUserId : model.userId ?? ''}');
                       },
-                      child: Container(
+                      child: SizedBox(
                         width: 40,
                         height: 60,
                         child: authorSnap.hasData && authorSnap.data != null
                             ? customProfileImage(context, authorSnap.data!.profilePic, userId: authorSnap.data!.userId, height: 40)
-                            : _userAvater(model.ownerId),
+                            : userAvater(model.ownerId),
                       ),
                     ),
                     title: Row(
@@ -567,7 +550,7 @@ class _ToldyaDetailBody extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: <Widget>[
                       CupertinoButton(
-                        minSize: double.minPositive,
+                        minimumSize: Size.zero,
                         padding: EdgeInsets.all(5.0),
                         child: Icon(
                             (model.favList ?? [])
@@ -582,7 +565,7 @@ class _ToldyaDetailBody extends StatelessWidget {
                         },
                       ),
                       CupertinoButton(
-                        minSize: double.minPositive,
+                        minimumSize: Size.zero,
                         padding: EdgeInsets.all(5.0),
                         child: Icon(
                             Icons.send_to_mobile,
@@ -593,7 +576,7 @@ class _ToldyaDetailBody extends StatelessWidget {
                           shareToldya(context);
                         },
                       ),
-                      Container(child: trailing == null ? SizedBox() : trailing),
+                      Container(child: trailing),
                     ],
                   ),
                 ),
@@ -608,7 +591,7 @@ class _ToldyaDetailBody extends StatelessWidget {
                       Container(
                         padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                         decoration: BoxDecoration(
-                          color: _statuAccent(model.statu).withOpacity(0.18),
+                          color: _statuAccent(model.statu).withValues(alpha: 0.18),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Row(
@@ -638,7 +621,7 @@ class _ToldyaDetailBody extends StatelessWidget {
                             model.manualModerationReason!,
                             style: TextStyle(
                               fontSize: 12,
-                              color: Theme.of(context).colorScheme.onSurface.withOpacity(0.65),
+                              color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.65),
                             ),
                           ),
                         ),
@@ -673,44 +656,6 @@ class _ToldyaDetailBody extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-/// Belirgin geri sayım chip'i (acil hissi, okunaklı)
-class _CountdownChip extends StatelessWidget {
-  final String? endDate;
-
-  const _CountdownChip({Key? key, this.endDate}) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    final text = getEndTime(endDate ?? '');
-    if (text.isEmpty) return SizedBox.shrink();
-    final isUrgent = text == 'bitti' || text.contains('sn') || text.contains('dk');
-    final color = isUrgent ? AppNeon.red : Theme.of(context).primaryColor;
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        color: color.withOpacity(0.15),
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.withOpacity(0.5), width: 1),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.schedule, size: 12, color: color),
-          SizedBox(width: 4),
-          Text(
-            text,
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
-              color: color,
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

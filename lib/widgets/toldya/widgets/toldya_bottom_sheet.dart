@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:toldya/widgets/animated_bounce_button.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
 import 'package:toldya/helper/enum.dart';
@@ -41,7 +40,6 @@ class ToldyaBottomSheet {
         ));
   }
 
-  static const Color _destructiveColor = Manset.danger;
   static const Color _sheetBackground = _kToldyaSheetBackground;
 
   void _openbottomSheet(BuildContext context,
@@ -73,92 +71,6 @@ class ToldyaBottomSheet {
         );
       },
     );
-  }
-
-  Widget _actionRow(BuildContext context,
-      {required IconData icon,
-        required String label,
-        required bool isDestructive,
-        required VoidCallback? onTap,
-        bool isBusy = false}) {
-    final color = isDestructive ? _destructiveColor : AppColor.textPrimaryDark;
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: isBusy ? null : onTap,
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-          child: Row(
-            children: <Widget>[
-              Icon(icon, size: 24, color: color),
-              SizedBox(width: 16),
-              Expanded(
-                child: Text(
-                  label,
-                  style: TextStyle(
-                    color: color,
-                    fontSize: 16,
-                    fontWeight: isDestructive ? FontWeight.w500 : FontWeight.w400,
-                  ),
-                ),
-              ),
-              if (isBusy)
-                SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(strokeWidth: 2, color: color),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  void _deleteToldya(BuildContext context, ToldyaType type, String toldyaId,
-      {String? parentkey}) async {
-    var state = Provider.of<FeedState>(context, listen: false);
-    if (Navigator.canPop(context)) Navigator.of(context).pop();
-    try {
-      await state.deleteToldya(toldyaId, type, parentkey: parentkey);
-      if (type == ToldyaType.Detail && context.mounted) {
-        if (Navigator.canPop(context)) Navigator.of(context).pop();
-        state.removeLastToldyaDetail(toldyaId);
-      }
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(AppLocalizations.of(context)!.predictionDeleted)),
-        );
-      }
-    } catch (_) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(AppLocalizations.of(context)!.errorDeleteFailed),
-            backgroundColor: Colors.red,
-          ),
-        );
-      }
-    }
-  }
-
-  void _addBlackList(BuildContext context, ToldyaType type, String userId,
-      {String? parentkey}) {
-    var authState = Provider.of<AuthState>(context, listen: false);
-    try {
-      authState.addBlackList(userId);
-      if (Navigator.canPop(context)) Navigator.of(context).pop();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context)!.userBlocked)),
-      );
-    } catch (_) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context)!.errorGeneric),
-          backgroundColor: Colors.red,
-        ),
-      );
-    }
   }
 
   void openRetoldyabottomSheet(int commentFlag, BuildContext context,
@@ -273,10 +185,10 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
     if (!mounted) return;
     if (Navigator.canPop(context)) Navigator.pop(context);
     final description = widget.model.description?.trim() ?? '';
-    Share.share(
-      description.isEmpty ? uri.toString() : '$description\n$uri',
+    SharePlus.instance.share(ShareParams(
+      text: description.isEmpty ? uri.toString() : '$description\n$uri',
       subject: l10n.appTitle,
-    );
+    ));
   }
 
   Future<void> _handleCopyLink() async {
@@ -333,7 +245,7 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
     final l10n = AppLocalizations.of(context)!;
     final feedState = Provider.of<FeedState>(context, listen: false);
     final authState = Provider.of<AuthState>(context, listen: false);
-    final userId = authState.userId ?? '';
+    final userId = authState.userId;
     if (userId.isEmpty) return;
 
     final reasons = [
@@ -590,14 +502,13 @@ class SliderInNavigationBar extends StatefulWidget {
   final int yesPercent;
   final int noPercent;
 
-  SliderInNavigationBar({
-    Key? key,
+  const SliderInNavigationBar({
+    super.key,
     required this.model,
     this.commentFlag = 0,
     required this.yesPercent,
     required this.noPercent,
-  })
-      : super(key: key);
+  });
 
   @override
   _SliderInNavigationBarScreenState createState() =>
@@ -688,11 +599,9 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
         final totalPool = sumOfVote(widget.model.likeList ?? []) +
             sumOfVote(widget.model.unlikeList ?? []);
         final maxVal = _maxVal(bal.peg, bal.xp, totalPool);
-        final canYes = userId == null ||
-            !userAlreadyStakedOtherSide(
+        final canYes = !userAlreadyStakedOtherSide(
                 widget.model, userId, AppIcon.evetCommentFlag);
-        final canNo = userId == null ||
-            !userAlreadyStakedOtherSide(
+        final canNo = !userAlreadyStakedOtherSide(
                 widget.model, userId, AppIcon.hayirCommentFlag);
 
         if (!canYes && _side == _StakeSide.yes && canNo) {
@@ -729,7 +638,7 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
             await state.submitStake(
               authState,
               widget.model,
-              authState.userId ?? '',
+              authState.userId,
               amount,
               flag,
               context: context,
@@ -747,7 +656,7 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
               setState(() {
                 _isPlacingStake = false;
                 _inlineError = l10n.gmsError(
-                    e.message ?? e.code ?? l10n.unknownError);
+                    e.message ?? e.code);
               });
             }
           } on FirebaseFunctionsException catch (e) {
@@ -781,7 +690,7 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
         final stake = _parseAmount();
         final est = _estimateReturn(stake, _side, widget.model);
         final estRounded =
-            est != null ? est.round().clamp(0, 999999999).toString() : null;
+            est?.round().clamp(0, 999999999).toString();
         final busy = _isPlacingStake || stakeInFlight;
         final textSecondary = AppColor.textSecondaryDark;
         final surfaceColor = MockupDesign.card;
@@ -922,7 +831,7 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
-                        color: textSecondary.withOpacity(0.85),
+                        color: textSecondary.withValues(alpha: 0.85),
                         letterSpacing: 0.5,
                       ),
                     ),
@@ -1075,7 +984,7 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                         l10n.potentialReturnDisclaimer,
                         style: TextStyle(
                           fontSize: 10,
-                          color: textSecondary.withOpacity(0.8),
+                          color: textSecondary.withValues(alpha: 0.8),
                         ),
                         textAlign: TextAlign.center,
                       ),

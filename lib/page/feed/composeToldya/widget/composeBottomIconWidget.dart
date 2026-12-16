@@ -1,7 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
-import 'package:toldya/helper/constant.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:toldya/widgets/customWidgets.dart';
 
 /// Alt çubuk: karakter sayacı. Kamera/galeri kaldırıldı (izin yok); görsel ekleme şimdilik kapalı.
@@ -9,11 +8,11 @@ class ComposeBottomIconWidget extends StatefulWidget {
   final TextEditingController textEditingController;
   final Function(File) onImageIconSelcted;
 
-  ComposeBottomIconWidget({
-    Key? key,
+  const ComposeBottomIconWidget({
+    super.key,
     required this.textEditingController,
     required this.onImageIconSelcted,
-  }) : super(key: key);
+  });
 
   @override
   _ComposeBottomIconWidgetState createState() => _ComposeBottomIconWidgetState();

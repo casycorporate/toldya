@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/enum.dart';
 import 'package:toldya/helper/theme.dart';
@@ -9,10 +9,12 @@ import 'package:toldya/widgets/customWidgets.dart';
 import 'package:toldya/widgets/newWidget/title_text.dart';
 import 'package:provider/provider.dart';
 
+// TODO(K7): sortBy alanı build sonrası atanıyor; StatefulWidget olmalı.
+// ignore: must_be_immutable
 class TrendsPage extends StatelessWidget {
   String sortBy = "";
 
-  TrendsPage({Key? key}) : super(key: key);
+  TrendsPage({super.key});
 
   void openBottomSheet(
       BuildContext context, double height, Widget child) async {
@@ -73,16 +75,18 @@ class TrendsPage extends StatelessWidget {
     final state = Provider.of<SearchState>(context,listen: false);
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 0, horizontal: 5),
-      child: RadioListTile<SortUser>(
-        value: sortBy,
-        activeColor: ToldyaColor.dodgetBlue,
+      child: RadioGroup<SortUser>(
         groupValue: state.sortBy,
         onChanged: (val) {
           if (val != null) state.updateUserSortPrefrence = val;
           if (Navigator.canPop(context)) Navigator.pop(context);
         },
-        title: Text(text, style: subtitleStyle),
-        controlAffinity: ListTileControlAffinity.trailing,
+        child: RadioListTile<SortUser>(
+          value: sortBy,
+          activeColor: ToldyaColor.dodgetBlue,
+          title: Text(text, style: subtitleStyle),
+          controlAffinity: ListTileControlAffinity.trailing,
+        ),
       ),
     );
   }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
 import 'package:toldya/helper/theme.dart';
@@ -9,10 +9,10 @@ import 'package:provider/provider.dart';
 /// Profil > Bakiye sekmesi ile tam sayfa [TokenEarnPage] için ortak içerik.
 class TokenEarnPageContent extends StatelessWidget {
   const TokenEarnPageContent({
-    Key? key,
+    super.key,
     this.onAfterBonusClaim,
     this.embedInProfile = false,
-  }) : super(key: key);
+  });
 
   /// Günlük bonus başarıyla işlendikten sonra (profilde bakiyeyi yenilemek için).
   final VoidCallback? onAfterBonusClaim;
@@ -113,7 +113,7 @@ class TokenEarnPageContent extends StatelessWidget {
 }
 
 class TokenEarnPage extends StatelessWidget {
-  const TokenEarnPage({Key? key}) : super(key: key);
+  const TokenEarnPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -150,14 +150,13 @@ class _EarnCard extends StatelessWidget {
   final VoidCallback? onPressed;
 
   const _EarnCard({
-    Key? key,
     required this.icon,
     required this.iconColor,
     required this.title,
     required this.subtitle,
     required this.buttonLabel,
     this.onPressed,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -167,11 +166,11 @@ class _EarnCard extends StatelessWidget {
         color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: Theme.of(context).brightness == Brightness.dark ? AppColor.cardDarkBorder : Colors.black.withOpacity(0.06),
+          color: Theme.of(context).brightness == Brightness.dark ? AppColor.cardDarkBorder : Colors.black.withValues(alpha: 0.06),
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: Offset(0, 2),
           ),
@@ -182,7 +181,7 @@ class _EarnCard extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: iconColor.withOpacity(0.15),
+              color: iconColor.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(icon, size: 32, color: iconColor),
@@ -205,7 +204,7 @@ class _EarnCard extends StatelessWidget {
                   subtitle,
                   style: TextStyle(
                     fontSize: 14,
-                    color: Theme.of(context).colorScheme.onSurface.withOpacity(0.8),
+                    color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.8),
                   ),
                 ),
               ],
@@ -234,12 +233,11 @@ class _TokenPackCard extends StatelessWidget {
   final VoidCallback onPressed;
 
   const _TokenPackCard({
-    Key? key,
     required this.amount,
     required this.price,
     this.badge,
     required this.onPressed,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -254,7 +252,7 @@ class _TokenPackCard extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: Theme.of(context).brightness == Brightness.dark ? AppColor.cardDarkBorder : Colors.black.withOpacity(0.06),
+              color: Theme.of(context).brightness == Brightness.dark ? AppColor.cardDarkBorder : Colors.black.withValues(alpha: 0.06),
             ),
           ),
           child: Row(
@@ -280,7 +278,7 @@ class _TokenPackCard extends StatelessWidget {
                           Container(
                             padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                             decoration: BoxDecoration(
-                              color: Theme.of(context).primaryColor.withOpacity(0.2),
+                              color: Theme.of(context).primaryColor.withValues(alpha: 0.2),
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
@@ -296,7 +294,7 @@ class _TokenPackCard extends StatelessWidget {
                       price,
                       style: TextStyle(
                         fontSize: 14,
-                        color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
+                        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
                       ),
                     ),
                   ],

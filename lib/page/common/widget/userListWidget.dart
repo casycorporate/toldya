@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:toldya/helper/theme.dart';
 import 'package:toldya/model/user.dart';
 import 'package:toldya/state/authState.dart';
@@ -11,12 +11,12 @@ class UserListWidget extends StatelessWidget {
   final List<UserModel> list;
   final String emptyScreenText;
   final String emptyScreenSubTileText;
-  UserListWidget({
-    Key? key,
+  const UserListWidget({
+    super.key,
     required this.list,
     this.emptyScreenText = '',
     this.emptyScreenSubTileText = '',
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +41,7 @@ class UserListWidget extends StatelessWidget {
 }
 
 class UserTile extends StatelessWidget {
-  const UserTile({Key? key, required this.user, required this.myId}) : super(key: key);
+  const UserTile({super.key, required this.user, required this.myId});
   final UserModel user;
   final String myId;
 
@@ -50,7 +50,7 @@ class UserTile extends StatelessWidget {
   String getBio(String? bio) {
     if (bio != null && bio.isNotEmpty && bio != "Edit profile to update bio") {
       if (bio.length > 100) {
-        return bio.substring(0, 100) + '...';
+        return '${bio.substring(0, 100)}...';
       }
       return bio;
     }
@@ -67,11 +67,11 @@ class UserTile extends StatelessWidget {
         children: <Widget>[
           ListTile(
             onTap: () {
-              Navigator.of(context).pushNamed('/ProfilePage/' + (user.userId ?? ''));
+              Navigator.of(context).pushNamed('/ProfilePage/${user.userId ?? ''}');
             },
             leading: RippleButton(
               onPressed: () {
-                Navigator.of(context).pushNamed('/ProfilePage/' + (user.userId ?? ''));
+                Navigator.of(context).pushNamed('/ProfilePage/${user.userId ?? ''}');
               },
               borderRadius: BorderRadius.all(Radius.circular(60)),
               child: customProfileImage(context, user.profilePic, userId: user.userId, height: 55),
@@ -136,9 +136,7 @@ class UserTile extends StatelessWidget {
             //   ),
             // ),
           ),
-          getBio(user.bio) == null
-              ? SizedBox.shrink()
-              : Padding(
+          Padding(
                   padding: EdgeInsets.only(left: 90),
                   child: Text(
                     getBio(user.bio),

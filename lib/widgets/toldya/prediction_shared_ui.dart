@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/theme.dart';
 import 'package:toldya/helper/utility.dart';
@@ -11,12 +11,12 @@ class YesNoProgressWithTooltip extends StatelessWidget {
   final Color noColor;
 
   const YesNoProgressWithTooltip({
-    Key? key,
+    super.key,
     required this.yesPercent,
     required this.totalStaked,
     required this.yesColor,
     required this.noColor,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +55,7 @@ class YesNoProgressWithTooltip extends StatelessWidget {
             borderRadius: BorderRadius.circular(barHeight / 2),
             boxShadow: [
               BoxShadow(
-                color: yesColor.withOpacity(0.3),
+                color: yesColor.withValues(alpha: 0.3),
                 blurRadius: 8,
                 spreadRadius: 0,
                 offset: Offset(0, 0),
@@ -64,7 +64,7 @@ class YesNoProgressWithTooltip extends StatelessWidget {
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(barHeight / 2),
-            child: Container(
+            child: SizedBox(
               height: barHeight,
               child: Row(
                 children: [
@@ -100,12 +100,11 @@ class _TooltipInfo extends StatelessWidget {
   final Color noColor;
 
   const _TooltipInfo({
-    Key? key,
     required this.yesPercent,
     required this.totalStaked,
     required this.yesColor,
     required this.noColor,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -224,54 +223,16 @@ class _TooltipArrowPainter extends CustomPainter {
       oldDelegate.arrowPosition != arrowPosition;
 }
 
-class _DonutChartPainter extends CustomPainter {
-  final double yesPercent;
-  final Color yesColor;
-  final Color noColor;
-
-  _DonutChartPainter({required this.yesPercent, required this.yesColor, required this.noColor});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width / 2, size.height / 2);
-    final radius = size.width / 2 - 2;
-    const pi = 3.14159265359;
-    final sweepYes = 2 * pi * yesPercent;
-    final sweepNo = 2 * pi * (1 - yesPercent);
-    final paintYes = Paint()
-      ..color = yesColor
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 4
-      ..strokeCap = StrokeCap.round;
-    final paintNo = Paint()
-      ..color = noColor
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 4
-      ..strokeCap = StrokeCap.round;
-    canvas.drawArc(Rect.fromCircle(center: center, radius: radius), -pi / 2, sweepYes, false, paintYes);
-    canvas.drawArc(Rect.fromCircle(center: center, radius: radius), -pi / 2 + sweepYes, sweepNo, false, paintNo);
-    final outlinePaint = Paint()
-      ..color = Manset.rule
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1;
-    canvas.drawCircle(center, radius, outlinePaint);
-  }
-
-  @override
-  bool shouldRepaint(covariant _DonutChartPainter oldDelegate) =>
-      oldDelegate.yesPercent != yesPercent;
-}
-
 /// Kalan süre: daire göstergesi + kırmızı metin
 class CountdownWithCircle extends StatelessWidget {
   final String countdownText;
   final double progress;
 
   const CountdownWithCircle({
-    Key? key,
+    super.key,
     required this.countdownText,
     required this.progress,
-  }) : super(key: key);
+  });
 
   static const Color _countdownRed = Manset.danger;
   static const Color _countdownGlow = Manset.no;
@@ -303,12 +264,12 @@ class CountdownWithCircle extends StatelessWidget {
             letterSpacing: 0.8,
             shadows: [
               Shadow(
-                color: _countdownGlow.withOpacity(0.8),
+                color: _countdownGlow.withValues(alpha: 0.8),
                 blurRadius: 8,
                 offset: Offset(0, 0),
               ),
               Shadow(
-                color: _countdownGlow.withOpacity(0.4),
+                color: _countdownGlow.withValues(alpha: 0.4),
                 blurRadius: 14,
                 offset: Offset(0, 0),
               ),
@@ -343,7 +304,7 @@ class _CountdownRingPainter extends CustomPainter {
     final startAngle = -pi / 2 + gapAtTop / 2;
 
     final paintOuter = Paint()
-      ..color = color.withOpacity(0.35)
+      ..color = color.withValues(alpha: 0.35)
       ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth
       ..strokeCap = StrokeCap.round;
@@ -372,7 +333,7 @@ class _CountdownRingPainter extends CustomPainter {
     final innerRadius = outerRadius - 8;
     final innerSweep = sweepAngle * 0.7;
     final paintInner = Paint()
-      ..color = color.withOpacity(0.85)
+      ..color = color.withValues(alpha: 0.85)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2.0
       ..strokeCap = StrokeCap.round;

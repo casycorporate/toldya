@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
@@ -23,14 +23,14 @@ import 'package:provider/provider.dart';
 import 'package:flutter/services.dart';
 
 class ComposeToldyaPage extends StatefulWidget {
-  ComposeToldyaPage({Key? key, bool? isRetoldya, bool? isToldya = true})
+  const ComposeToldyaPage({super.key, bool? isRetoldya, bool? isToldya = true})
       : isRetoldya = isRetoldya ?? false,
-        isToldya = isToldya ?? true,
-        super(key: key);
+        isToldya = isToldya ?? true;
 
   final bool isRetoldya;
   final bool isToldya;
 
+  @override
   _ComposeToldyaReplyPageState createState() => _ComposeToldyaReplyPageState();
 }
 
@@ -86,7 +86,7 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
       _textEditingController = TextEditingController();
     }
     scrollcontroller = ScrollController();
-    scrollcontroller..addListener(_scrollListener);
+    scrollcontroller.addListener(_scrollListener);
 
     // Default selected: 24s (24 hours) for create prediction.
     if (widget.isToldya) {
@@ -122,12 +122,6 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
   void _onCrossIconPressed() {
     setState(() {
       _image = null;
-    });
-  }
-
-  void _onImageIconSelcted(File file) {
-    setState(() {
-      _image = file;
     });
   }
 
@@ -256,7 +250,7 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
               fontWeight: FontWeight.w600,
               color: isSelected
                   ? Colors.white
-                  : _textColor.withOpacity(0.9),
+                  : _textColor.withValues(alpha: 0.9),
             ),
           ),
           selected: isSelected,
@@ -268,7 +262,7 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
             side: BorderSide(
               color: isSelected
                   ? _primary
-                  : _textColor.withOpacity(0.15),
+                  : _textColor.withValues(alpha: 0.15),
             ),
           ),
           pressElevation: 0,
@@ -304,7 +298,7 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
                   l10n.composeToldyaDateSectionTitle,
                   style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w600,
-                    color: _textColor.withOpacity(0.95),
+                    color: _textColor.withValues(alpha: 0.95),
                   ),
                 ),
               ],
@@ -318,7 +312,7 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
                 style: OutlinedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                   side: BorderSide(
-                    color: _primary.withOpacity(0.65),
+                    color: _primary.withValues(alpha: 0.65),
                     width: 1.1,
                   ),
                   shape: RoundedRectangleBorder(
@@ -499,36 +493,34 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
       body: GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
         behavior: HitTestBehavior.opaque,
-        child: Container(
-          child: Stack(
-            children: <Widget>[
-              SingleChildScrollView(
-                controller: scrollcontroller,
-                child: Padding(
-                  padding: EdgeInsets.only(
-                    bottom: widget.isToldya ? 96 : 0,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      widget.isRetoldya
-                          ? _ComposeRetoldya(this)
-                          : _ComposeToldya(this),
-                    ],
-                  ),
+        child: Stack(
+          children: <Widget>[
+            SingleChildScrollView(
+              controller: scrollcontroller,
+              child: Padding(
+                padding: EdgeInsets.only(
+                  bottom: widget.isToldya ? 96 : 0,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    widget.isRetoldya
+                        ? _ComposeRetoldya(this)
+                        : _ComposeToldya(this),
+                  ],
                 ),
               ),
-            // Align(
-            //   alignment: Alignment.bottomCenter,
-            //   child: ComposeBottomIconWidget(
-            //     textEditingController: _textEditingController,
-            //     onImageIconSelcted: _onImageIconSelcted,
-            //   ),
-            // ),
-          ],
-        ),
-        ),
+            ),
+          // Align(
+          //   alignment: Alignment.bottomCenter,
+          //   child: ComposeBottomIconWidget(
+          //     textEditingController: _textEditingController,
+          //     onImageIconSelcted: _onImageIconSelcted,
+          //   ),
+          // ),
+        ],
+                ),
       ),
     );
   }
@@ -559,7 +551,7 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
                       },
                 style: ElevatedButton.styleFrom(
                   backgroundColor:
-                      isDisabled ? _primary.withOpacity(0.25) : _primary,
+                      isDisabled ? _primary.withValues(alpha: 0.25) : _primary,
                   foregroundColor: Colors.white,
                   elevation: 0,
                   shape: RoundedRectangleBorder(
@@ -584,7 +576,7 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
 
 class _ComposeRetoldya
     extends WidgetView<ComposeToldyaPage, _ComposeToldyaReplyPageState> {
-  _ComposeRetoldya(this.viewState) : super(viewState);
+  const _ComposeRetoldya(this.viewState) : super(viewState);
 
   final _ComposeToldyaReplyPageState viewState;
 
@@ -595,7 +587,7 @@ class _ComposeRetoldya
         // SizedBox(width: 10),
 
         SizedBox(width: 20),
-        Container(
+        SizedBox(
           width: fullWidth(context) - 12,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -604,7 +596,7 @@ class _ComposeRetoldya
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 mainAxisSize: MainAxisSize.max,
                 children: <Widget>[
-                  Container(
+                  SizedBox(
                     width: 25,
                     height: 25,
                     child: customProfileImage(context, model.user?.profilePic, userId: model.user?.userId),
@@ -632,7 +624,7 @@ class _ComposeRetoldya
                   SizedBox(width: (model.user?.isVerified ?? false) ? 5 : 0),
                   Flexible(
                     child: customText(
-                      '${model.user?.userName ?? ''}',
+                      model.user?.userName ?? '',
                       style: userNameStyle,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -662,7 +654,7 @@ class _ComposeRetoldya
   @override
   Widget build(BuildContext context) {
     var authState = Provider.of<AuthState>(context);
-    return Container(
+    return SizedBox(
       height: fullHeight(context),
       child: Column(
         children: <Widget>[
@@ -727,7 +719,7 @@ class _ComposeRetoldya
 
 class _ComposeToldya
     extends WidgetView<ComposeToldyaPage, _ComposeToldyaReplyPageState> {
-  _ComposeToldya(this.viewState) : super(viewState);
+  const _ComposeToldya(this.viewState) : super(viewState);
 
   final _ComposeToldyaReplyPageState viewState;
 
@@ -752,7 +744,7 @@ class _ComposeToldya
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Container(
+                  SizedBox(
                     width: fullWidth(context) - 72,
                     child: UrlText(
                       text: viewState.model.description ?? '',
@@ -773,7 +765,7 @@ class _ComposeToldya
                     text:
                         '${viewState.model.user?.userName ?? viewState.model.user?.displayName ?? ""} tahminine yanıt',
                     style: TextStyle(
-                      color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
+                      color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
                       fontSize: 13,
                     ),
                   ),
@@ -807,7 +799,7 @@ class _ComposeToldya
                       )
                     : SizedBox(width: 0),
                 SizedBox(width: (viewState.model.user?.isVerified ?? false) ? 5 : 0),
-                customText('${viewState.model.user?.userName ?? ''}',
+                customText(viewState.model.user?.userName ?? '',
                     style: userNameStyle.copyWith(fontSize: 15)),
                 SizedBox(width: 5),
                 Padding(
@@ -908,12 +900,10 @@ class _ComposeToldya
 
 class _TextField extends StatelessWidget {
   const _TextField(
-      {Key? key,
-      required this.textEditingController,
+      {required this.textEditingController,
       this.isToldya = false,
       this.isRetoldya = false,
-      this.enableMentions = true})
-      : super(key: key);
+      this.enableMentions = true});
   final TextEditingController textEditingController;
   final bool isToldya;
   final bool isRetoldya;
@@ -951,7 +941,7 @@ class _TextField extends StatelessWidget {
                       : 'Bu tahmine yorum yap',
               hintStyle: TextStyle(
                 fontSize: 18,
-                color: _ComposeToldyaReplyPageState._textColor.withOpacity(0.6),
+                color: _ComposeToldyaReplyPageState._textColor.withValues(alpha: 0.6),
               )),
         ),
         if (isToldya)
@@ -961,7 +951,7 @@ class _TextField extends StatelessWidget {
                   ? theme.colorScheme.error
                   : state.isNearLimit
                       ? Colors.orange
-                      : _ComposeToldyaReplyPageState._textColor.withOpacity(0.7);
+                      : _ComposeToldyaReplyPageState._textColor.withValues(alpha: 0.7);
               return Padding(
                 padding: const EdgeInsets.only(top: 6),
                 child: Align(
@@ -996,8 +986,7 @@ class _TextField extends StatelessWidget {
 }
 
 class _UserList extends StatelessWidget {
-  const _UserList({Key? key, required this.list, required this.textEditingController})
-      : super(key: key);
+  const _UserList({required this.list, required this.textEditingController});
   final List<UserModel> list;
   final TextEditingController textEditingController;
 
@@ -1018,9 +1007,8 @@ class _UserList extends StatelessWidget {
                   user: list[index],
                   onUserSelected: (user) {
                     textEditingController.text =
-                        (Provider.of<ComposeToldyaState>(context, listen: false)
-                                .getDescription(user.userName ?? '') ?? '') +
-                            " ";
+                        "${Provider.of<ComposeToldyaState>(context, listen: false)
+                                .getDescription(user.userName ?? '')} ";
                     textEditingController.selection = TextSelection.collapsed(
                         offset: textEditingController.text.length);
                     Provider.of<ComposeToldyaState>(context, listen: false)
@@ -1034,7 +1022,7 @@ class _UserList extends StatelessWidget {
 }
 
 class _UserTile extends StatelessWidget {
-  const _UserTile({Key? key, required this.user, required this.onUserSelected}) : super(key: key);
+  const _UserTile({required this.user, required this.onUserSelected});
   final UserModel user;
   final ValueChanged<UserModel> onUserSelected;
 

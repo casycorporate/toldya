@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/theme.dart';
 import 'package:toldya/page/settings/widgets/headerWidget.dart';
@@ -8,7 +8,7 @@ import 'package:toldya/widgets/customWidgets.dart';
 import 'package:toldya/widgets/newWidget/title_text.dart';
 
 class AccessibilityPage extends StatelessWidget {
-  const AccessibilityPage({Key? key}) : super(key: key);
+  const AccessibilityPage({super.key});
 
   void openBottomSheet(
     BuildContext context,
@@ -95,12 +95,14 @@ class AccessibilityPage extends StatelessWidget {
   Widget _row(String text) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 0, horizontal: 5),
-      child: RadioListTile(
-        value: false,
+      child: RadioGroup<bool>(
         groupValue: true,
         onChanged: (val) {},
-        title: Text(text),
-        controlAffinity: ListTileControlAffinity.trailing,
+        child: RadioListTile<bool>(
+          value: false,
+          title: Text(text),
+          controlAffinity: ListTileControlAffinity.trailing,
+        ),
       ),
     );
   }

@@ -1,16 +1,14 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
-import 'package:toldya/helper/constant.dart';
 import 'package:toldya/helper/theme.dart';
 import 'package:toldya/state/appState.dart';
 import 'package:provider/provider.dart';
-import '../customWidgets.dart';
 
 class BottomMenubar extends StatefulWidget{
   final IconData? iconData;
   final PageController? pageController;
-  const BottomMenubar({this.pageController, this.iconData});
+  const BottomMenubar({super.key, this.pageController, this.iconData});
+  @override
   _BottomMenubarState createState() => _BottomMenubarState();
 }
 class _BottomMenubarState extends State<BottomMenubar>  with TickerProviderStateMixin{

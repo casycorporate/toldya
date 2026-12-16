@@ -117,14 +117,12 @@ class NotificationState extends AppState {
       final newList = <NotificationModel>[];
       if (snapshot.value != null) {
         var map = snapshot.value as Map<dynamic, dynamic>;
-        if (map != null) {
-          map.forEach((toldyaKey, value) {
-            var mapVal = value as Map<dynamic, dynamic>;
-            var model = NotificationModel.fromJson(toldyaKey.toString(), mapVal);
-            newList.add(model);
-          });
-          newList.sort((x, y) => (x.timeStamp ?? DateTime(0)).compareTo(y.timeStamp ?? DateTime(0)));
-        }
+        map.forEach((toldyaKey, value) {
+          var mapVal = value as Map<dynamic, dynamic>;
+          var model = NotificationModel.fromJson(toldyaKey.toString(), mapVal);
+          newList.add(model);
+        });
+        newList.sort((x, y) => (x.timeStamp ?? DateTime(0)).compareTo(y.timeStamp ?? DateTime(0)));
       }
       _notificationList = newList;
       isBusy = false;
@@ -145,9 +143,9 @@ class NotificationState extends AppState {
     var event = await kDatabase.child('toldya').child(toldyaId).once();
     if (event.snapshot.value != null) {
       var map = event.snapshot.value as Map<dynamic, dynamic>;
-      var _toldyaDetail = FeedModel.fromJson(map);
-      _toldyaDetail.key = event.snapshot.key;
-      return _toldyaDetail;
+      var toldyaDetail = FeedModel.fromJson(map);
+      toldyaDetail.key = event.snapshot.key;
+      return toldyaDetail;
     }
     return null;
   }

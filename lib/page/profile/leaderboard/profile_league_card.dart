@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/theme.dart';
 import 'package:toldya/model/league.dart';
@@ -9,7 +9,7 @@ import 'package:toldya/helper/analytics_events.dart';
 /// Profilde haftalık lig özeti: lig, grup içi sıra, haftalık XP ve terfi/düşme durumu.
 /// Dokununca liderlik tablosunun "Haftalık lig" sekmesi açılır.
 class ProfileLeagueCard extends StatefulWidget {
-  const ProfileLeagueCard({Key? key, required this.user}) : super(key: key);
+  const ProfileLeagueCard({super.key, required this.user});
 
   final UserModel user;
 
@@ -81,9 +81,9 @@ class _ProfileLeagueCardState extends State<ProfileLeagueCard> {
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               decoration: BoxDecoration(
-                color: MockupDesign.card.withOpacity(0.6),
+                color: MockupDesign.card.withValues(alpha: 0.6),
                 borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
-                border: Border.all(color: MockupDesign.cardBorder.withOpacity(0.5)),
+                border: Border.all(color: MockupDesign.cardBorder.withValues(alpha: 0.5)),
               ),
               child: Row(
                 children: [

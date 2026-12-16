@@ -1,17 +1,16 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
-import 'package:toldya/helper/theme.dart';
 
 class XpProgressBarWidget extends StatelessWidget {
   final int xp;
   final bool showHint;
 
   const XpProgressBarWidget({
-    Key? key,
+    super.key,
     required this.xp,
     this.showHint = true,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +35,7 @@ class XpProgressBarWidget extends StatelessWidget {
                   value: progress,
                   minHeight: 8,
                   backgroundColor:
-                      theme.colorScheme.onSurface.withOpacity(0.10),
+                      theme.colorScheme.onSurface.withValues(alpha: 0.10),
                   valueColor: AlwaysStoppedAnimation<Color>(baseColor),
                 ),
               ),
@@ -58,7 +57,7 @@ class XpProgressBarWidget extends StatelessWidget {
             _xpHintForXp(l10n, safeXp),
             style: TextStyle(
               fontSize: 11,
-              color: theme.colorScheme.onSurface.withOpacity(0.7),
+              color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
             ),
           ),
         ],

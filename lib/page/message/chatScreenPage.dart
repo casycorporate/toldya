@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:toldya/helper/theme.dart';
@@ -13,10 +13,11 @@ import 'package:toldya/widgets/newWidget/customUrlText.dart';
 import 'package:provider/provider.dart';
 
 class ChatScreenPage extends StatefulWidget {
-  ChatScreenPage({Key? key, this.userProfileId}) : super(key: key);
+  const ChatScreenPage({super.key, this.userProfileId});
 
   final String? userProfileId;
 
+  @override
   _ChatScreenPageState createState() => _ChatScreenPageState();
 }
 
@@ -45,9 +46,9 @@ class _ChatScreenPageState extends State<ChatScreenPage> {
     final authState = Provider.of<AuthState>(context, listen: false);
     state = chatState;
     chatState.setIsChatScreenOpen = true;
-    senderId = authState.userId ?? '';
+    senderId = authState.userId;
     userImage = authState.userModel?.profilePic ?? '';
-    chatState.databaseInit(chatState.chatUser?.userId ?? '', authState.userId ?? '');
+    chatState.databaseInit(chatState.chatUser.userId ?? '', authState.userId);
     chatState.getchatDetailAsync();
   }
 
@@ -58,7 +59,7 @@ class _ChatScreenPageState extends State<ChatScreenPage> {
         child: Text(
           'No message found',
           style: TextStyle(
-            color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
+            color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -75,13 +76,11 @@ class _ChatScreenPageState extends State<ChatScreenPage> {
   }
 
   Widget chatMessage(ChatMessage message) {
-    if (senderId == null) {
-      return Container();
-    }
-    if (message.senderId == senderId)
+    if (message.senderId == senderId) {
       return _message(message, true);
-    else
+    } else {
       return _message(message, false);
+    }
   }
 
   Widget _message(ChatMessage chat, bool myMessage) {
@@ -105,7 +104,7 @@ class _ChatScreenPageState extends State<ChatScreenPage> {
                     child: customProfileImage(
                       context,
                       userImage.isEmpty ? null : userImage,
-                      userId: state.chatUser?.userId,
+                      userId: state.chatUser.userId,
                       height: 36,
                     ),
                   ),
@@ -222,7 +221,7 @@ class _ChatScreenPageState extends State<ChatScreenPage> {
               alignLabelWithHint: true,
               hintText: AppLocalizations.of(context)!.writeMessageHint,
               hintStyle: TextStyle(
-                color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5),
+                color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
                 fontSize: 16,
               ),
               suffixIcon: IconButton(
@@ -268,7 +267,7 @@ class _ChatScreenPageState extends State<ChatScreenPage> {
         message: messageController.text,
         createdAt: DateTime.now().toUtc().toString(),
         senderId: authstate.userModel?.userId ?? '',
-        receiverId: state.chatUser?.userId ?? '',
+        receiverId: state.chatUser.userId ?? '',
         seen: false,
         timeStamp: DateTime.now().toUtc().millisecondsSinceEpoch.toString(),
         senderName: authstate.user?.displayName ?? '');
@@ -278,10 +277,10 @@ class _ChatScreenPageState extends State<ChatScreenPage> {
         userName: authstate.userModel?.userName,
         profilePic: authstate.userModel?.profilePic);
     UserModel secondUser = UserModel(
-      displayName: state.chatUser?.displayName,
-      userId: state.chatUser?.userId,
-      userName: state.chatUser?.userName,
-      profilePic: state.chatUser?.profilePic,
+      displayName: state.chatUser.displayName,
+      userId: state.chatUser.userId,
+      userName: state.chatUser.userName,
+      profilePic: state.chatUser.profilePic,
     );
 
     setState(() => _isSendingMessage = true);
@@ -313,7 +312,7 @@ class _ChatScreenPageState extends State<ChatScreenPage> {
   @override
   Widget build(BuildContext context) {
     state = Provider.of<ChatState>(context, listen: false);
-    userImage = state.chatUser?.profilePic ?? '';
+    userImage = state.chatUser.profilePic ?? '';
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: _onPopInvoked,
@@ -336,9 +335,9 @@ class _ChatScreenPageState extends State<ChatScreenPage> {
                     fontWeight: FontWeight.bold),
               ),
               Text(
-                state.chatUser?.userName ?? '',
+                state.chatUser.userName ?? '',
                 style: TextStyle(
-                    color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
+                    color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
                     fontSize: 15),
               )
             ],

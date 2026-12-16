@@ -1,5 +1,4 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:toldya/widgets/animated_bounce_button.dart';
 import 'package:toldya/helper/constant.dart';
@@ -22,9 +21,10 @@ import 'package:provider/provider.dart';
 import 'package:toldya/widgets/toldya/resolution_panel.dart';
 
 class FeedPostDetail extends StatefulWidget {
-  FeedPostDetail({Key? key, this.postId}) : super(key: key);
+  const FeedPostDetail({super.key, this.postId});
   final String? postId;
 
+  @override
   _FeedPostDetailState createState() => _FeedPostDetailState();
 }
 
@@ -115,7 +115,7 @@ class _PredictionDetailBody extends StatelessWidget {
   final FeedModel model;
   final GlobalKey<ScaffoldState> scaffoldKey;
 
-  const _PredictionDetailBody({Key? key, required this.model, required this.scaffoldKey}) : super(key: key);
+  const _PredictionDetailBody({required this.model, required this.scaffoldKey});
 
   @override
   Widget build(BuildContext context) {
@@ -372,7 +372,7 @@ class _RecentStakesList extends StatelessWidget {
   final List<UserPegModel> unlikeList;
   final VoidCallback? emptyCta;
 
-  const _RecentStakesList({Key? key, required this.likeList, required this.unlikeList, this.emptyCta}) : super(key: key);
+  const _RecentStakesList({required this.likeList, required this.unlikeList, this.emptyCta});
 
   @override
   Widget build(BuildContext context) {

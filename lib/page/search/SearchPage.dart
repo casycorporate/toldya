@@ -1,11 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
 import 'package:toldya/helper/theme.dart';
 import 'package:toldya/helper/utility.dart';
 import 'package:toldya/helper/topicMap.dart';
-import 'package:toldya/helper/enum.dart';
 import 'package:toldya/model/feedModel.dart';
 import 'package:toldya/model/user.dart';
 import 'package:toldya/state/authState.dart';
@@ -16,7 +15,7 @@ import 'package:toldya/widgets/toldya/prediction_card_mockup.dart';
 import 'package:provider/provider.dart';
 
 class SearchPage extends StatefulWidget {
-  const SearchPage({Key? key, this.scaffoldKey}) : super(key: key);
+  const SearchPage({super.key, this.scaffoldKey});
 
   final GlobalKey<ScaffoldState>? scaffoldKey;
 
@@ -69,8 +68,6 @@ class _SearchPageState extends State<SearchPage> {
   bool get _isActiveSearch =>
       !_searchSubmitted && (_searchController.text.isNotEmpty || _focusNode.hasFocus);
 
-  bool get _isResults => _searchSubmitted;
-
   void _submitSearch() {
     final query = _searchController.text.trim();
     if (query.isNotEmpty) {
@@ -118,7 +115,7 @@ class _SearchPageState extends State<SearchPage> {
       child: Container(
         height: 48,
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.08),
+          color: Colors.white.withValues(alpha: 0.08),
           borderRadius: BorderRadius.circular(16),
         ),
         child: TextField(
@@ -135,7 +132,7 @@ class _SearchPageState extends State<SearchPage> {
             contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             prefixIcon: Icon(
               Icons.search_rounded,
-              color: Colors.white.withOpacity(0.7),
+              color: Colors.white.withValues(alpha: 0.7),
               size: 24,
             ),
             suffixIcon: hasText
@@ -225,7 +222,7 @@ class _SearchPageState extends State<SearchPage> {
               child: Container(
                 padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 decoration: BoxDecoration(
-                  color: selected ? Colors.transparent : Colors.white.withOpacity(0.06),
+                  color: selected ? Colors.transparent : Colors.white.withValues(alpha: 0.06),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
                     color: selected ? AppNeon.green : Colors.transparent,
@@ -407,8 +404,7 @@ class _CompactPredictionCard extends StatelessWidget {
   final FeedModel model;
   final GlobalKey<ScaffoldState> scaffoldKey;
 
-  const _CompactPredictionCard({Key? key, required this.model, required this.scaffoldKey})
-      : super(key: key);
+  const _CompactPredictionCard({required this.model, required this.scaffoldKey});
 
   @override
   Widget build(BuildContext context) {
@@ -432,7 +428,7 @@ class _SuggestionUserTile extends StatelessWidget {
   final UserModel user;
   final VoidCallback onTap;
 
-  const _SuggestionUserTile({Key? key, required this.user, required this.onTap}) : super(key: key);
+  const _SuggestionUserTile({required this.user, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -464,8 +460,7 @@ class _SuggestionPredictionTile extends StatelessWidget {
   final FeedModel model;
   final VoidCallback onTap;
 
-  const _SuggestionPredictionTile({Key? key, required this.model, required this.onTap})
-      : super(key: key);
+  const _SuggestionPredictionTile({required this.model, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -476,7 +471,7 @@ class _SuggestionPredictionTile extends StatelessWidget {
       leading: Container(
         padding: EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color: AppNeon.green.withOpacity(0.2),
+          color: AppNeon.green.withValues(alpha: 0.2),
           borderRadius: BorderRadius.circular(10),
         ),
         child: Icon(Icons.analytics_outlined, color: AppNeon.green, size: 22),
@@ -496,8 +491,7 @@ class _ResultsPredictionsTab extends StatelessWidget {
   final String query;
   final GlobalKey<ScaffoldState> scaffoldKey;
 
-  const _ResultsPredictionsTab({Key? key, required this.query, required this.scaffoldKey})
-      : super(key: key);
+  const _ResultsPredictionsTab({required this.query, required this.scaffoldKey});
 
   @override
   Widget build(BuildContext context) {
@@ -536,7 +530,7 @@ class _ResultsPredictionsTab extends StatelessWidget {
 class _ResultsPeopleTab extends StatefulWidget {
   final String query;
 
-  const _ResultsPeopleTab({Key? key, required this.query}) : super(key: key);
+  const _ResultsPeopleTab({required this.query});
 
   @override
   State<_ResultsPeopleTab> createState() => _ResultsPeopleTabState();

@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
-import 'package:toldya/helper/theme.dart';
 import 'package:toldya/page/settings/widgets/headerWidget.dart';
 import 'package:toldya/page/settings/widgets/settingsRowWidget.dart';
 import 'package:toldya/widgets/customAppBar.dart';
@@ -8,7 +7,7 @@ import 'package:toldya/widgets/customWidgets.dart';
 import 'package:toldya/widgets/newWidget/title_text.dart';
 
 class DisplayAndSoundPage extends StatelessWidget {
-  const DisplayAndSoundPage({Key? key}) : super(key: key);
+  const DisplayAndSoundPage({super.key});
 
   void openBottomSheet(
     BuildContext context,
@@ -45,7 +44,7 @@ class DisplayAndSoundPage extends StatelessWidget {
             width: 40,
             height: 5,
             decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.onSurface.withOpacity(0.3),
+              color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.3),
               borderRadius: BorderRadius.circular(10),
             ),
           ),
@@ -75,7 +74,7 @@ class DisplayAndSoundPage extends StatelessWidget {
             width: 40,
             height: 5,
             decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.onSurface.withOpacity(0.3),
+              color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.3),
               borderRadius: BorderRadius.circular(10),
             ),
           ),
@@ -95,12 +94,14 @@ class DisplayAndSoundPage extends StatelessWidget {
   Widget _row(String text) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 0, horizontal: 5),
-      child: RadioListTile(
-        value: false,
+      child: RadioGroup<bool>(
         groupValue: true,
         onChanged: (val) {},
-        title: Text(text),
-        controlAffinity: ListTileControlAffinity.trailing,
+        child: RadioListTile<bool>(
+          value: false,
+          title: Text(text),
+          controlAffinity: ListTileControlAffinity.trailing,
+        ),
       ),
     );
   }

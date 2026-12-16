@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
@@ -10,7 +10,7 @@ import 'package:toldya/widgets/customWidgets.dart';
 import 'package:toldya/widgets/rank/rankBadgeWidget.dart';
 
 class SettingsAndPrivacyPage extends StatelessWidget {
-  const SettingsAndPrivacyPage({Key? key}) : super(key: key);
+  const SettingsAndPrivacyPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -220,7 +220,7 @@ class _SettingsTile extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w500,
-                          color: MockupDesign.textSecondary.withOpacity(0.75),
+                          color: MockupDesign.textSecondary.withValues(alpha: 0.75),
                         ),
                       ),
                     ],
@@ -253,7 +253,7 @@ class _LogoutTile extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: danger.withOpacity(0.35)),
+            border: Border.all(color: danger.withValues(alpha: 0.35)),
           ),
           child: Row(
             children: <Widget>[
