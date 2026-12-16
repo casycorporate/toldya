@@ -165,7 +165,7 @@ class _TooltipInfo extends StatelessWidget {
               ),
               SizedBox(height: 4),
               Text(
-                AppLocalizations.of(context)!.totalStakedPointsLabel(k_m_b_generator(totalStaked)),
+                AppLocalizations.of(context)!.totalStakedPointsLabel(kmbGenerator(totalStaked)),
                 style: TextStyle(
                   color: Manset.ink,
                   fontSize: 11,

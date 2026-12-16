@@ -26,6 +26,7 @@ class AppleLoginButton extends StatelessWidget {
 
     state.handleAppleSignIn().then((_) {
       loader.hideLoader();
+      if (!context.mounted) return;
       if (state.user != null) {
         if (Navigator.canPop(context)) Navigator.pop(context);
         loginCallback?.call();
@@ -35,6 +36,7 @@ class AppleLoginButton extends StatelessWidget {
     }).catchError((Object error, StackTrace stackTrace) {
       loader.hideLoader();
       cprint(error, errorIn: '_appleLogin');
+      if (!context.mounted) return;
 
       final l10n = AppLocalizations.of(context)!;
       String message = l10n.appleSignInFailed;

@@ -6,7 +6,7 @@ class CustomCheckBox extends StatefulWidget {
   const CustomCheckBox({super.key, this.isChecked, this.visibleSwitch});
 
   @override
-  _CustomCheckBoxState createState() => _CustomCheckBoxState();
+  State<CustomCheckBox> createState() => _CustomCheckBoxState();
 }
 
 class _CustomCheckBoxState extends State<CustomCheckBox> {

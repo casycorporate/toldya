@@ -31,7 +31,7 @@ class ComposeToldyaPage extends StatefulWidget {
   final bool isToldya;
 
   @override
-  _ComposeToldyaReplyPageState createState() => _ComposeToldyaReplyPageState();
+  State<ComposeToldyaPage> createState() => _ComposeToldyaReplyPageState();
 }
 
 class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
@@ -104,7 +104,7 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
     }
   }
 
-  _scrollListener() {
+  void _scrollListener() {
     if (scrollcontroller.position.userScrollDirection ==
         ScrollDirection.reverse) {
       if (!isScrollingDown) {
@@ -161,7 +161,7 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
       firstDate: firstDate,
       lastDate: lastDate,
     );
-    if (pickedDate == null) return;
+    if (pickedDate == null || !context.mounted) return;
 
     final pickedTime = await showTimePicker(
       context: context,

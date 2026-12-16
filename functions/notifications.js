@@ -2,66 +2,81 @@
  * Ben Demiştim - FCM Bildirim Cloud Functions (Realtime Database Triggers)
  *
  * Firestore Native olmadığı için tetikleyiciler Realtime Database üzerinden çalışır.
- * FCM token: profile/{userId}/fcmToken (mevcut yapı).
+ * FCM hedefi: profile/{userId}/fcmFid (Firebase Installation ID, yeni istemci),
+ * yoksa eski sürümlerin yazdığı profile/{userId}/fcmToken.
  *
  * RTDB yapısı (mevcut):
- * - profile/{userId}           → fcmToken, displayName, ...
+ * - profile/{userId}           → fcmFid, fcmToken (eski), displayName, ...
  * - toldya/{toldyaId}          → statu (0=Live, 5=Locked, 2=Ok), feedResult, userId (creator), description, likeList, unlikeList
  * - notification/{userId}/{toldyaId} → submitStake callable yazınca type: Like/UnLike (tahmin sahibine yeni katılım)
  */
 
 const functions = require("firebase-functions/v1");
-const admin = require("firebase-admin");
+const { getDatabase } = require("firebase-admin/database");
+const { getMessaging: getAdminMessaging } = require("firebase-admin/messaging");
 
 const STATU_OK = 2;
 const STATU_REJECTED_BY_ADMIN = 7;
 
 function getDb() {
-  return admin.database();
+  return getDatabase();
 }
 
 function getMessaging() {
-  return admin.messaging();
+  return getAdminMessaging();
 }
 
 /**
- * Realtime Database profile/{userId} içinden FCM token alır.
- * @param {string} userId
- * @returns {Promise<string|null>}
+ * Profil verisinden FCM hedefini seçer: önce FID (firebase_messaging 17+
+ * register()), yoksa eski uygulama sürümlerinin yazdığı token.
+ * @param {object|null} profile
+ * @returns {{fid: string}|{token: string}|null}
  */
-async function getFcmToken(userId) {
+function pickFcmTarget(profile) {
+  if (!profile || typeof profile !== "object") return null;
+  const fid = profile.fcmFid ? String(profile.fcmFid).trim() : "";
+  if (fid) return { fid };
+  const token = profile.fcmToken ? String(profile.fcmToken).trim() : "";
+  if (token) return { token };
+  return null;
+}
+
+/**
+ * Realtime Database profile/{userId} içinden FCM hedefini alır.
+ * @param {string} userId
+ * @returns {Promise<{fid: string}|{token: string}|null>}
+ */
+async function getFcmTarget(userId) {
   if (!userId) {
-    console.log("[notifications] getFcmToken: userId boş");
+    console.log("[notifications] getFcmTarget: userId boş");
     return null;
   }
   try {
     const snap = await getDb().ref("profile").child(userId).once("value");
-    const data = snap.val();
-    const token = data && data.fcmToken ? String(data.fcmToken).trim() : null;
-    const hasToken = token && token.length > 0;
-    if (!hasToken) {
-      console.log("[notifications] getFcmToken: profile/" + userId + " için FCM token yok (cihaz uygulamayı açıp giriş yapmış olmalı)");
+    const target = pickFcmTarget(snap.val());
+    if (!target) {
+      console.log("[notifications] getFcmTarget: profile/" + userId + " için FCM kaydı yok (cihaz uygulamayı açıp giriş yapmış olmalı)");
     }
-    return hasToken ? token : null;
+    return target;
   } catch (e) {
-    console.warn("[notifications] getFcmToken error for", userId, e.message);
+    console.warn("[notifications] getFcmTarget error for", userId, e.message);
     return null;
   }
 }
 
 /**
  * Tek bir cihaza FCM bildirimi gönderir.
- * @param {string} token
+ * @param {{fid: string}|{token: string}} target
  * @param {string} title
  * @param {string} body
  * @param {Record<string, string>} data
  * @returns {Promise<boolean>}
  */
-async function sendFcm(token, title, body, data) {
-  if (!token || !title) return false;
+async function sendFcm(target, title, body, data) {
+  if (!target || !title) return false;
   try {
     const message = {
-      token,
+      ...target,
       notification: {
         title: String(title).trim() || "Bildirim",
         body: body ? String(body).trim() : "",
@@ -130,9 +145,9 @@ exports.onPredictionResolved = functions.database
       let sent = 0;
       console.log("[onPredictionResolved] toldyaId=" + toldyaId + ", hedef kullanıcı sayısı=" + userIds.size);
       for (const uid of userIds) {
-        const token = await getFcmToken(uid);
-        if (token) {
-          const ok = await sendFcm( token, notifTitle, notifBody, dataPayload );
+        const target = await getFcmTarget(uid);
+        if (target) {
+          const ok = await sendFcm(target, notifTitle, notifBody, dataPayload );
           if (ok) sent++;
         }
       }
@@ -175,12 +190,12 @@ exports.onStakeCreated = functions.database
       // Katılım -> open toldya detail
       const dataPayload = { type: "toldya", id: toldyaId, toldyaId: toldyaId, legacyType: "prediction_stake" };
 
-      const token = await getFcmToken(ownerId);
-      if (token) {
-        const ok = await sendFcm( token, notifTitle, notifBody, dataPayload );
+      const target = await getFcmTarget(ownerId);
+      if (target) {
+        const ok = await sendFcm(target, notifTitle, notifBody, dataPayload );
         console.log("[onStakeCreated] tahmin sahibine gönderildi: ownerId=" + ownerId + ", toldyaId=" + toldyaId + ", ok=" + ok);
       } else {
-        console.log("[onStakeCreated] tahmin sahibi (" + ownerId + ") FCM token yok, bildirim gönderilmedi");
+        console.log("[onStakeCreated] tahmin sahibi (" + ownerId + ") FCM kaydı yok, bildirim gönderilmedi");
       }
       return null;
     } catch (e) {
@@ -222,12 +237,12 @@ exports.onToldyaRejectedByAdmin = functions.database
     };
 
     try {
-      const token = await getFcmToken(ownerId);
-      if (token) {
-        const ok = await sendFcm(token, notifTitle, notifBody, dataPayload);
+      const target = await getFcmTarget(ownerId);
+      if (target) {
+        const ok = await sendFcm(target, notifTitle, notifBody, dataPayload);
         console.log("[onToldyaRejectedByAdmin] toldyaId=" + toldyaId + ", ownerId=" + ownerId + ", ok=" + ok);
       } else {
-        console.log("[onToldyaRejectedByAdmin] no FCM token, ownerId=" + ownerId);
+        console.log("[onToldyaRejectedByAdmin] no FCM target, ownerId=" + ownerId);
       }
       return null;
     } catch (e) {
@@ -262,9 +277,9 @@ exports.onChatMessageCreated = functions.database
     };
 
     try {
-      const token = await getFcmToken(receiverId);
-      if (!token) return null;
-      const ok = await sendFcm(token, senderName, notifBody, dataPayload);
+      const target = await getFcmTarget(receiverId);
+      if (!target) return null;
+      const ok = await sendFcm(target, senderName, notifBody, dataPayload);
       console.log("[onChatMessageCreated] channel=" + context.params.channelId + ", ok=" + ok);
       return null;
     } catch (e) {
@@ -272,3 +287,6 @@ exports.onChatMessageCreated = functions.database
       return null;
     }
   });
+
+// Testler için.
+exports.pickFcmTarget = pickFcmTarget;

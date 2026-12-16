@@ -13,7 +13,7 @@ class ImageGridItem extends StatefulWidget {
   const ImageGridItem({super.key, required this.index, required this.onImageSelected, required this.type});
 
   @override
-  _ImageGridItemState createState() => _ImageGridItemState();
+  State<ImageGridItem> createState() => _ImageGridItemState();
 }
 
 class _ImageGridItemState extends State<ImageGridItem> {
@@ -21,7 +21,7 @@ class _ImageGridItemState extends State<ImageGridItem> {
 
 
   //getting image from the firestore
-  getImage(int type) {
+  void getImage(int type) {
     if (!requestedIndex.contains(widget.index)) {
       //when requested index does not cotain in the list
 

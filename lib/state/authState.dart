@@ -19,7 +19,7 @@ import 'package:toldya/model/user.dart';
 import 'package:toldya/services/notification_service.dart';
 import 'package:toldya/widgets/customWidgets.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:path/path.dart' as Path;
+import 'package:path/path.dart' as path;
 import 'appState.dart';
 import 'package:firebase_database/firebase_database.dart' as dabase;
 import 'package:cloud_functions/cloud_functions.dart';
@@ -657,8 +657,9 @@ class AuthState extends AppState {
         notifyListeners();
       }
       AnalyticsEvents.dailyBonusClaimed();
-      return data["message"] as String? ??
-          AppLocalizations.of(context)!.dailyBonusClaimed;
+      final message = data["message"] as String?;
+      if (message != null || !context.mounted) return message;
+      return AppLocalizations.of(context)!.dailyBonusClaimed;
     } on FirebaseFunctionsException catch (e) {
       return e.message;
     } catch (_) {
@@ -669,7 +670,7 @@ class AuthState extends AppState {
   /// `Create` and `Update` user
   /// IF `newUser` is true new user is created
   /// Else existing user will update with new values
-  createUser(UserModel user, {bool newUser = false}) {
+  void createUser(UserModel user, {bool newUser = false}) {
     final normalizedUserId = (user.userId ?? '').trim();
     if (normalizedUserId.isEmpty) {
       cprint('createUser blocked: empty userId', errorIn: 'createUser');
@@ -738,7 +739,7 @@ class AuthState extends AppState {
   }
 
   /// Reload user to get refresh user data
-  reloadUser() async {
+  Future<void> reloadUser() async {
     if (user == null) return;
     await user!.reload();
     user = _firebaseAuth.currentUser;
@@ -844,7 +845,7 @@ class AuthState extends AppState {
       logEvent('email_verifcation_sent',
           parameter: {_userModel?.displayName ?? '': currentUser.email ?? ''});
       final ctx = scaffoldKey.currentContext;
-      if (ctx != null) {
+      if (ctx != null && ctx.mounted) {
         customSnackBar(
             scaffoldKey, AppLocalizations.of(ctx)!.emailVerificationSent);
       }
@@ -885,7 +886,7 @@ class AuthState extends AppState {
         actionCodeSettings: _passwordResetActionCodeSettings,
       );
       final ctx = scaffoldKey?.currentContext;
-      if (scaffoldKey != null && ctx != null) {
+      if (scaffoldKey != null && ctx != null && ctx.mounted) {
         customSnackBar(
             scaffoldKey, AppLocalizations.of(ctx)!.resetPasswordSent);
       }
@@ -910,7 +911,7 @@ class AuthState extends AppState {
         if (image != null) {
           /// get image storage path from server
           userModel.profilePic = await _uploadFileToStorage(image,
-              'user/profile/${userModel.userName}/${Path.basename(image.path)}');
+              'user/profile/${userModel.userName}/${path.basename(image.path)}');
           // print(fileURL);
           var name = userModel.displayName ?? user?.displayName ?? '';
           _firebaseAuth.currentUser?.updateProfile(
@@ -921,7 +922,7 @@ class AuthState extends AppState {
         if (bannerImage != null) {
           /// get banner storage path from server
           userModel.bannerImage = await _uploadFileToStorage(bannerImage,
-              'user/profile/${userModel.userName}/${Path.basename(bannerImage.path)}');
+              'user/profile/${userModel.userName}/${path.basename(bannerImage.path)}');
         }
 
         createUser(userModel);
@@ -929,7 +930,7 @@ class AuthState extends AppState {
 
       logEvent('update_user');
       final ctx = scaffoldKey.currentContext;
-      if (ctx != null) {
+      if (ctx != null && ctx.mounted) {
         customSnackBar(scaffoldKey, AppLocalizations.of(ctx)!.changesSaved);
       }
     } catch (error) {
@@ -966,7 +967,7 @@ class AuthState extends AppState {
 
       logEvent('update_user');
       final ctx = scaffoldKey.currentContext;
-      if (ctx != null) {
+      if (ctx != null && ctx.mounted) {
         customSnackBar(scaffoldKey,
             successMessage ?? AppLocalizations.of(ctx)!.changesSaved);
       }
@@ -978,7 +979,7 @@ class AuthState extends AppState {
   Future<String> _uploadFileToStorage(File file, path) async {
     var task = _firebaseStorage.ref().child(path);
     var status = await task.putFile(file);
-    print(status.state);
+    debugPrint(status.state.toString());
 
     /// get file storage path from server
     return await task.getDownloadURL();
@@ -1078,7 +1079,7 @@ class AuthState extends AppState {
   /// Fetch user profile
   /// If `userProfileId` is null then logged in user's profile will fetched.
   /// Does not clear _profileUserModelList; keeps previous data until new data or error.
-  getProfileUser({String? userProfileId}) {
+  void getProfileUser({String? userProfileId}) {
     _profileError = null;
     loading = true;
     _profileUserModelList ??= [];
@@ -1129,21 +1130,14 @@ class AuthState extends AppState {
     });
   }
 
-  /// if firebase token not available in profile
-  /// Then get token from firebase and save it to profile
-  /// When someone sends you a message FCM token is used
+  /// Giriş sonrası bu cihazın FCM kaydını (FID) profile yazdırır.
+  /// Kayıt NotificationService'te; aynı FID tekrar yazılmaz.
   void updateFCMToken() {
-    // Token persistence is owned by NotificationService (single responsibility).
-    // Keep this method for backward compatibility with existing call sites.
     if (user?.uid == null || user!.uid.isEmpty) return;
-    // If profile already has a token, don't spam getToken() / logs at startup.
-    if ((_userModel?.fcmToken ?? '').isNotEmpty) return;
-    // Fire-and-forget: NotificationService will skip redundant writes.
-    // ignore: unawaited_futures
-    NotificationService.instance.getTokenAndPersist();
+    unawaited(NotificationService.instance.registerAndPersist());
   }
 
-  addBlackList(String userId) {
+  void addBlackList(String userId) {
     final currentUser = userModel;
     if (currentUser == null) return;
     final currentUserId = (currentUser.userId ?? '').trim();

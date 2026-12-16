@@ -9,7 +9,7 @@ class BottomMenubar extends StatefulWidget{
   final PageController? pageController;
   const BottomMenubar({super.key, this.pageController, this.iconData});
   @override
-  _BottomMenubarState createState() => _BottomMenubarState();
+  State<BottomMenubar> createState() => _BottomMenubarState();
 }
 class _BottomMenubarState extends State<BottomMenubar>  with TickerProviderStateMixin{
 

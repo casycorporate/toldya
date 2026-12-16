@@ -1,7 +1,8 @@
 const log = require("./logger");
 const {
   getDb,
-  admin,
+  ServerValue,
+  getAuth,
   safeString,
   deepSanitize,
   sumOfVote,
@@ -144,7 +145,7 @@ function registerCallables(functions) {
         listTx = { committed: false, error: e };
       }
       if (!listTx.committed) {
-        await getDb().ref(`profile/${userId}/pegCount`).set(admin.database.ServerValue.increment(amount));
+        await getDb().ref(`profile/${userId}/pegCount`).set(ServerValue.increment(amount));
         log.error("submitStake list transaction failed; refunded", { toldyaId, userId, err: listTx.error && listTx.error.message });
         throw new functions.https.HttpsError("aborted", "Katılım kaydedilemedi, puanınız iade edildi. Tekrar deneyin.");
       }
@@ -152,7 +153,7 @@ function registerCallables(functions) {
       const notifUserId = safeString(tweet.userId || "").trim() || "unknown";
       const updates = {};
       if (isFirstEntry) {
-        updates[`toldya/${toldyaId}/${listKey === "likeList" ? "likeCount" : "unlikeCount"}`] = admin.database.ServerValue.increment(1);
+        updates[`toldya/${toldyaId}/${listKey === "likeList" ? "likeCount" : "unlikeCount"}`] = ServerValue.increment(1);
       }
 
       // Bildirim: sadece başkası katılım gösterdiğinde yaz
@@ -170,7 +171,7 @@ function registerCallables(functions) {
           profile,
           amount: XP_RULES.PARTICIPATE,
           currentWeekId: await readCurrentWeekId(),
-          increment: (n) => admin.database.ServerValue.increment(n),
+          increment: (n) => ServerValue.increment(n),
         }));
       }
 
@@ -266,7 +267,7 @@ function registerCallables(functions) {
       await db.ref().update(updates);
 
       // Delete Firebase Auth user last (server-side admin).
-      await admin.auth().deleteUser(uid);
+      await getAuth().deleteUser(uid);
 
       return { ok: true };
     } catch (err) {

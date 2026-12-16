@@ -1,6 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:flutter/services.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
 import 'package:toldya/helper/enum.dart';
@@ -37,7 +35,7 @@ class PredictionCardMockup extends StatelessWidget {
     final total = totalYes + totalNo;
     final percent = total == 0 ? 0.5 : totalYes / total;
     final closed = isToldyaStakeClosed(model.statu, model.endDate);
-    final topicLabel = topic.topicMap[model.topic ?? ''] ?? model.topic ?? 'Genel';
+    final topicLabel = Topic.topicMap[model.topic ?? ''] ?? model.topic ?? 'Genel';
 
     final isLive = !closed && (model.statu == Statu.statusLive);
     final countdownLong = getCountdownLong(model.endDate);
@@ -165,7 +163,7 @@ class PredictionCardMockup extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  AppLocalizations.of(context)!.amountPlayed('${k_m_b_generator(total)} token'),
+                  AppLocalizations.of(context)!.amountPlayed('${kmbGenerator(total)} token'),
                   style: TextStyle(
                     fontSize: 12,
                     color: Manset.muted,

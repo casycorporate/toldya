@@ -50,4 +50,7 @@ class SharedPreferenceHelper {
   // }
 }
 
+// Anahtarlar cihazda toString() ("UserPreferenceKey.UserProfile") olarak
+// saklanıyor; yeniden adlandırmak kayıtlı oturum verisini kaybettirir.
+// ignore: constant_identifier_names
 enum UserPreferenceKey { AccessToken, UserProfile, UserName, IsFirstTimeApp }

@@ -262,7 +262,7 @@ class _ToldyaBody extends StatelessWidget {
         type == ToldyaType.Toldya || type == ToldyaType.Toldya
             ? FontWeight.w400
             : FontWeight.w400;
-    final topicLabel = topic.topicMap[model.topic ?? ''] ?? model.topic ?? 'Genel';
+    final topicLabel = Topic.topicMap[model.topic ?? ''] ?? model.topic ?? 'Genel';
     final authorUserId = model.ownerId;
     return FutureBuilder<UserModel?>(
       future: authorUserId.isEmpty ? Future.value(null) : authstate.getuserDetail(authorUserId),

@@ -417,11 +417,12 @@ class _SignupState extends State<Signup> {
       scaffoldKey: _scaffoldKey,
     )
         .then((status) {
-      print(status);
+      debugPrint(status);
     }).whenComplete(
       () {
         loader.hideLoader();
         if (state.authStatus == AuthStatus.LOGGED_IN) {
+          if (!mounted) return;
           if (Navigator.canPop(context)) Navigator.pop(context);
           widget.loginCallback?.call();
         }

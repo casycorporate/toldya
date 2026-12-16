@@ -223,7 +223,7 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
       } else {
         await authState.addMutedPostId(postId);
       }
-      if (!mounted) return;
+      if (!mounted || !widget.parentContext.mounted) return;
       if (Navigator.canPop(context)) Navigator.pop(context);
       final l10n = AppLocalizations.of(widget.parentContext)!;
       ScaffoldMessenger.of(widget.parentContext).showSnackBar(
@@ -511,7 +511,7 @@ class SliderInNavigationBar extends StatefulWidget {
   });
 
   @override
-  _SliderInNavigationBarScreenState createState() =>
+  State<SliderInNavigationBar> createState() =>
       _SliderInNavigationBarScreenState();
 }
 

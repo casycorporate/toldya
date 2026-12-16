@@ -11,7 +11,7 @@ class UpdateApp extends StatefulWidget {
   const UpdateApp({super.key});
 
   @override
-  _UpdateAppState createState() => _UpdateAppState();
+  State<UpdateApp> createState() => _UpdateAppState();
 }
 
 class _UpdateAppState extends State<UpdateApp> with WidgetsBindingObserver {

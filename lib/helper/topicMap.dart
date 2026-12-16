@@ -1,5 +1,5 @@
 
-class topic{
+class Topic {
   // Internal keys for topics – these are NOT user-facing strings.
   static const String gundem = 'flow';
   static const String followList = 'follow';

@@ -8,7 +8,7 @@ class UserPegModel {
       : userId = map['userId']?.toString() ?? '',
         pegCount = (map['pegCount'] is int) ? map['pegCount'] as int : int.tryParse(map['pegCount']?.toString() ?? '0') ?? 0;
 
-  toJson() {
+  Map<String, Object> toJson() {
     return {
       "userId": userId,
       'pegCount': pegCount

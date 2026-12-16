@@ -18,7 +18,7 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:http/http.dart' as http;
-import 'package:path/path.dart' as Path;
+import 'package:path/path.dart' as path;
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'dart:developer' as developer;
 import 'package:toldya/helper/analytics_events.dart';
@@ -143,9 +143,9 @@ class FeedState extends AppState {
   }
 
   List<FeedModel> getToldyaListByTopic(UserModel? userModel, List<String> inBlackList, String searchWord, int statu,
-      {String topic_val = topic.gundem}) {
+      {String topicVal = Topic.gundem}) {
     if (_feedDebug) {
-      debugPrint("[FeedDebug] getToldyaListByTopic: feedlist==null=${feedlist == null}, feedlist!.length=${feedlist?.length ?? -1}, topic_val=$topic_val, statu=$statu, userModel?.userId=${userModel?.userId}, inBlackList.length=${inBlackList.length}");
+      debugPrint("[FeedDebug] getToldyaListByTopic: feedlist==null=${feedlist == null}, feedlist!.length=${feedlist?.length ?? -1}, topicVal=$topicVal, statu=$statu, userModel?.userId=${userModel?.userId}, inBlackList.length=${inBlackList.length}");
     }
     if (feedlist == null) return [];
     List<FeedModel> filterList = feedlist!;
@@ -185,31 +185,31 @@ class FeedState extends AppState {
 
       // Feed'de netlik: Yayında filtredeyken kendi "incelemede / yönetici reddi" gönderilerini de göster.
       if (statu == Statu.statusLive && (isPublished || (isMine && isAdminReviewOrRejected))) {
-        if (topic_val == topic.gundem || topic_val == topic.followList) return true;
+        if (topicVal == Topic.gundem || topicVal == Topic.followList) return true;
         if (userModel == null) return false;
-        if (topic_val == topic.favList) {
+        if (topicVal == Topic.favList) {
           return x.favList?.contains(userModel.userId) ?? false;
         }
-        return x.topic == topic_val;
+        return x.topic == topicVal;
       }
       if (x.statu == statu) {
-        if (topic_val == topic.gundem || topic_val == topic.followList) return true;
+        if (topicVal == Topic.gundem || topicVal == Topic.followList) return true;
         if (userModel == null) return false;
-        if (topic_val == topic.favList) {
+        if (topicVal == Topic.favList) {
           return x.favList?.contains(userModel.userId) ?? false;
         }
-        return x.topic == topic_val;
+        return x.topic == topicVal;
       }
       return false;
     }).toList();
     if (_feedDebug) {
-      debugPrint("[FeedDebug] getToldyaListByTopic: result list.length=${list.length} (topic_val=$topic_val, statu=$statu)");
+      debugPrint("[FeedDebug] getToldyaListByTopic: result list.length=${list.length} (topicVal=$topicVal, statu=$statu)");
     }
     return list;
   }
 
   void getToldyaListByTopicAndSearch(UserModel? userModel, String searchWord,
-      {String topic_val = topic.gundem}) {
+      {String topicVal = Topic.gundem}) {
     if (userModel == null || feedlist == null) {
       _feedlist = [];
       return;
@@ -240,8 +240,8 @@ class FeedState extends AppState {
         }
         final isPublished = x.statu == Statu.statusLive || x.statu == Statu.statusLocked;
         if (isPublished) {
-          if (topic_val == topic.gundem || topic_val == topic.followList) return true;
-          return x.topic == topic_val;
+          if (topicVal == Topic.gundem || topicVal == Topic.followList) return true;
+          return x.topic == topicVal;
         }
         return false;
       }).toList();
@@ -258,13 +258,9 @@ class FeedState extends AppState {
   set setFeedModel(FeedModel model) {
     _toldyaDetailModelList ??= [];
 
-    /// [Skip if any duplicate tweet already present]
-    if (_toldyaDetailModelList!.length >= 0) {
-      _toldyaDetailModelList!.add(model);
-      cprint(
-          "Detail Tweet added. Total Tweet: ${_toldyaDetailModelList!.length}");
-      notifyListeners();
-    }
+    _toldyaDetailModelList!.add(model);
+    cprint("Detail Tweet added. Total Tweet: ${_toldyaDetailModelList!.length}");
+    notifyListeners();
   }
 
   /// `remove` last Tweet from tweet detail page stack
@@ -669,7 +665,7 @@ class FeedState extends AppState {
       var storageReference = FirebaseStorage.instance
           .ref()
           .child("toldyaImage")
-          .child(Path.basename(file.path));
+          .child(path.basename(file.path));
       await storageReference.putFile(file);
 
       var url = await storageReference.getDownloadURL();
@@ -690,7 +686,7 @@ class FeedState extends AppState {
       cprint('[Path]$filePath');
       var storageReference = FirebaseStorage.instance.ref();
       await storageReference.child(filePath).delete().catchError((val) {
-        cprint('[Error]' + val);
+        cprint('[Error]$val');
       }).then((_) {
         cprint('[Sucess] Image deleted');
       });
@@ -808,6 +804,9 @@ class FeedState extends AppState {
       notifyListeners();
     }
 
+    // Hata mesajları için çeviriler await'lerden önce alınır (async gap'te context kullanılmaz).
+    final stakeL10n = context != null ? AppLocalizations.of(context) : null;
+
     // Snapshot: rollback için önceki bakiye ve listelerin kopyası (optimistic güncellemeden önce alınır)
     final previousPegCount = authState.userModel?.pegCount ?? 0;
     final previousStashCount = authState.userModel?.stashCount ?? 0;
@@ -859,7 +858,7 @@ class FeedState extends AppState {
           .timeout(
             const Duration(seconds: 30),
             onTimeout: () {
-              final l10n = context != null ? AppLocalizations.of(context) : null;
+              final l10n = stakeL10n;
               throw FirebaseFunctionsException(
                 code: "deadline-exceeded",
                 message: l10n?.stakeErrorDeadlineExceeded ??
@@ -872,7 +871,7 @@ class FeedState extends AppState {
       if (body.containsKey('error')) {
         final err = body['error'] as Map<String, dynamic>? ?? {};
         final code = (err['status'] as String?)?.toLowerCase().replaceAll('_', '-') ?? 'unknown';
-        final l10n = context != null ? AppLocalizations.of(context) : null;
+        final l10n = stakeL10n;
         final message = err['message'] as String? ?? l10n?.stakeErrorGeneric ?? 'Tahmin gönderilemedi.';
         throw FirebaseFunctionsException(
           code: code,
@@ -883,7 +882,7 @@ class FeedState extends AppState {
       final result = body['result'] as Map<String, dynamic>?;
       final data = result;
       if (data == null || data['ok'] != true) {
-        final l10n = context != null ? AppLocalizations.of(context) : null;
+        final l10n = stakeL10n;
         throw FirebaseFunctionsException(
           code: "unknown",
           message: l10n?.stakeErrorGeneric ?? "Tahmin gönderilemedi.",
@@ -912,7 +911,7 @@ class FeedState extends AppState {
         stackTrace: StackTrace.current,
       );
       _rollbackStake(authState, model, previousPegCount, previousStashCount, previousLikeList, previousUnlikeList);
-      final l10n = context != null ? AppLocalizations.of(context) : null;
+      final l10n = stakeL10n;
       if (l10n == null) rethrow;
       final code = e.code;
       final msg = _mapStakeError(l10n, code, e.message);
@@ -1027,7 +1026,7 @@ class FeedState extends AppState {
     }
   }
 
-  addReportToToldya(FeedModel model, String userId) {
+  void addReportToToldya(FeedModel model, String userId) {
     try {
       model.reportList ??= [];
       if (model.reportList!.any((id) => id == userId)) {
@@ -1071,7 +1070,7 @@ class FeedState extends AppState {
     }
   }
 
-  addFavToToldya(FeedModel model, String userId) {
+  void addFavToToldya(FeedModel model, String userId) {
     try {
       model.favList ??= [];
       if (model.favList!.any((id) => id == userId)) {
@@ -1172,7 +1171,7 @@ class FeedState extends AppState {
   /// Trigger when new tweet added
   /// It will add new Tweet in home page list.
   /// IF Tweet is comment it will be added in comment section too.
-  _onToldyaAdded(DatabaseEvent event) {
+  void _onToldyaAdded(DatabaseEvent event) {
     if (_feedDebug) debugPrint("[FeedDebug] _onToldyaAdded: key=${event.snapshot.key}, value exists=${event.snapshot.value != null}");
     final value = event.snapshot.value;
     if (value == null) return;
@@ -1200,7 +1199,7 @@ class FeedState extends AppState {
 
   /// Trigger when Tweet `Deleted`
   /// It removed Tweet from home page list, Tweet detail page list and from comment section if present
-  _onToldyaRemoved(DatabaseEvent event) async {
+  Future<void> _onToldyaRemoved(DatabaseEvent event) async {
     final value = event.snapshot.value;
     if (value == null) return;
     final map = Map<String, dynamic>.from(value as Map);

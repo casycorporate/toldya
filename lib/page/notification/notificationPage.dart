@@ -21,7 +21,7 @@ class NotificationPage extends StatefulWidget {
   final GlobalKey<ScaffoldState>? scaffoldKey;
 
   @override
-  _NotificationPageState createState() => _NotificationPageState();
+  State<NotificationPage> createState() => _NotificationPageState();
 }
 
 class _NotificationPageState extends State<NotificationPage> {

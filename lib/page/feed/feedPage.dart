@@ -109,7 +109,7 @@ class _FeedPage extends State<FeedPage> {
         searchState.getUserInBlackList(authstate.userModel),
         textController.text,
         statu,
-        topic_val: topic.gundem,
+        topicVal: Topic.gundem,
       );
       // Boş ekranı sadece veri yüklendikten sonra ve gerçekten tahmin yoksa göster
       final showEmptyState = !feedState.isBusy &&
@@ -137,10 +137,10 @@ class _FeedPage extends State<FeedPage> {
         );
       }
       // Feature flag: kategori tabları şimdilik kapalı (sadece akış).
-      final List<String> tabValues = [topic.gundem];
+      final List<String> tabValues = [Topic.gundem];
       final l10n = AppLocalizations.of(context)!;
       final tabLabels = tabValues.map((String val) {
-        if (val == topic.gundem) return l10n.categoryFlow;
+        if (val == Topic.gundem) return l10n.categoryFlow;
         return val;
       }).toList();
       final feedStateForScroll = Provider.of<FeedState>(context, listen: false);
@@ -358,15 +358,15 @@ class _FeedPage extends State<FeedPage> {
             final tabIndex = entry.key;
             final name = entry.value;
             return Consumer<FeedState>(builder: (context, state, child) {
-              final topicVal = (name == topic.gundem || name == topic.favList || name == topic.followList)
+              final topicVal = (name == Topic.gundem || name == Topic.favList || name == Topic.followList)
                   ? name
-                  : topic.getKeyFromVal(name);
+                  : Topic.getKeyFromVal(name);
               final tabList = state.getToldyaListByTopic(
                 authstate.userModel,
                 searchState.getUserInBlackList(authstate.userModel),
                 textController.text,
                 statu,
-                topic_val: topicVal,
+                topicVal: topicVal,
               );
               final hasData = state.feedlist != null;
               final waitingForDb = state.feedlist == null;
@@ -511,7 +511,6 @@ class _FeedPage extends State<FeedPage> {
                     var feedState = Provider.of<FeedState>(context, listen: false);
                     feedState.clearFeedError();
                     feedState.getDataFromDatabase();
-                    return Future.value(true);
                   });
             });
           }).toList(),

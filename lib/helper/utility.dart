@@ -118,17 +118,17 @@ String getStatuLabel(int? statu) {
   }
 }
 
-String k_m_b_generator(num) {
-  if (num > 999 && num < 99999) {
-    return "${(num / 1000).toStringAsFixed(1)} K";
-  } else if (num > 99999 && num < 999999) {
-    return "${(num / 1000).toStringAsFixed(0)} K";
-  } else if (num > 999999 && num < 999999999) {
-    return "${(num / 1000000).toStringAsFixed(1)} M";
-  } else if (num > 999999999) {
-    return "${(num / 1000000000).toStringAsFixed(1)} B";
+String kmbGenerator(num value) {
+  if (value > 999 && value < 99999) {
+    return "${(value / 1000).toStringAsFixed(1)} K";
+  } else if (value > 99999 && value < 999999) {
+    return "${(value / 1000).toStringAsFixed(0)} K";
+  } else if (value > 999999 && value < 999999999) {
+    return "${(value / 1000000).toStringAsFixed(1)} M";
+  } else if (value > 999999999) {
+    return "${(value / 1000000000).toStringAsFixed(1)} B";
   } else {
-    return num.toString();
+    return value.toString();
   }
 }
 
@@ -280,7 +280,7 @@ String? getSocialLinks(String? url) {
   return null;
 }
 
-launchURL(String url) async {
+Future<void> launchURL(String url) async {
   final uri = Uri.tryParse(url);
   if (uri != null && await canLaunchUrl(uri)) {
     await launchUrl(uri);

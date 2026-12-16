@@ -17,7 +17,7 @@ class SidebarMenu extends StatefulWidget {
   final GlobalKey<ScaffoldState>? scaffoldKey;
 
   @override
-  _SidebarMenuState createState() => _SidebarMenuState();
+  State<SidebarMenu> createState() => _SidebarMenuState();
 }
 
 class _SidebarMenuState extends State<SidebarMenu> {

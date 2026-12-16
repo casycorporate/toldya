@@ -437,7 +437,7 @@ Widget loader(BuildContext context) {
 }
 
 Widget customSwitcherWidget(
-    {required child, Duration duraton = const Duration(milliseconds: 500)}) {
+    {required Widget child, Duration duraton = const Duration(milliseconds: 500)}) {
   return AnimatedSwitcher(
     duration: duraton,
     transitionBuilder: (Widget child, Animation<double> animation) {
@@ -492,7 +492,7 @@ Widget customExtendedText(String text, bool isExpanded,
   );
 }
 
-double getDimention(context, double unit) {
+double getDimention(BuildContext context, double unit) {
   if (fullWidth(context) <= 360.0) {
     return unit / 1.3;
   } else {
@@ -553,7 +553,7 @@ Widget customListTile(BuildContext context,
   );
 }
 
-openImagePicker(BuildContext context, Function onImageSelected,int type) {
+void openImagePicker(BuildContext context, Function onImageSelected,int type) {
 
   showModalBottomSheet(backgroundColor: Colors.transparent,
     context: context,
@@ -596,6 +596,6 @@ openImagePicker(BuildContext context, Function onImageSelected,int type) {
   ).whenComplete(() {
     requestedIndex.clear();
     imageData.clear();
-    print('Hey there, I\'m calling after hide bottomSheet');
+    debugPrint('Hey there, I\'m calling after hide bottomSheet');
   });
 }
