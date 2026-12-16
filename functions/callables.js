@@ -20,6 +20,8 @@ const {
 const { distributeWinningsForToldyaIdLogic, readCurrentWeekId } = require("./tokenomics");
 const { XP_RULES, xpUpdates } = require("./xp");
 const { resolutionFields, buildDispute, buildReviewDecision } = require("./disputes");
+const { runAiResolutionLogic } = require("./ai_resolution_job");
+const { askAgent } = require("./ai_agent");
 
 /** disputes.js hata kodlarını kullanıcıya gösterilecek HttpsError'a çevirir. */
 function disputeError(functions, err) {
@@ -645,6 +647,27 @@ function registerCallables(functions) {
     return { ok: true, toldyaId, decision: data?.decision };
   });
 
+  /** Admin: tek bir kilitli tahmin için AI ajanını hemen çalıştırır (deneme sınırı ve beklemeler atlanır). */
+  const adminRunAiResolution = functions
+    .runWith({ enforceAppCheck: false, secrets: ["ANTHROPIC_API_KEY"], timeoutSeconds: 300, memory: "512MB" })
+    .https.onCall(async (data, context) => {
+      if (!context?.auth) throw new functions.https.HttpsError("unauthenticated", "Oturum açmanız gerekir.");
+      const uid = safeString(context.auth.uid).trim() || context.auth.uid;
+      await _requireAdmin(uid);
+      const toldyaId = safeString(String(data?.toldyaId || "")).trim();
+      if (!toldyaId) throw new functions.https.HttpsError("invalid-argument", "toldyaId zorunludur.");
+      const out = await runAiResolutionLogic({
+        db: getDb(),
+        askAgent,
+        onlyKey: toldyaId,
+        constants: { FEED_RESULT_LIKE, FEED_RESULT_UNLIKE, STATU_OK },
+      });
+      const r = out.results[0] || {};
+      if (r.skipped) throw new functions.https.HttpsError("failed-precondition", `AI çalıştırılamadı: ${r.skipped}`);
+      if (r.error) throw new functions.https.HttpsError("unavailable", "AI ajanı şu an yanıt veremedi, sonra tekrar deneyin.");
+      return { ok: true, toldyaId, mode: out.mode, ...r };
+    });
+
   return {
     submitStake,
     claimDailyBonus,
@@ -654,6 +677,7 @@ function registerCallables(functions) {
     adminDistributeWinningsForToldya,
     disputeToldya,
     adminReviewDispute,
+    adminRunAiResolution,
   };
 }
 
