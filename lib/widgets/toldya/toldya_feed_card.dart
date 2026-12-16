@@ -1,16 +1,16 @@
 import 'package:toldya/model/user.dart';
-import 'package:toldya/state/authState.dart';
+import 'package:toldya/state/auth_state.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
 import 'package:toldya/helper/enum.dart';
 import 'package:toldya/helper/theme.dart';
-import 'package:toldya/helper/topicMap.dart';
+import 'package:toldya/helper/topic_map.dart';
 import 'package:toldya/helper/utility.dart';
-import 'package:toldya/model/feedModel.dart';
-import 'package:toldya/state/feedState.dart';
-import 'package:toldya/widgets/newWidget/customUrlText.dart';
+import 'package:toldya/model/feed_model.dart';
+import 'package:toldya/state/feed_state.dart';
+import 'package:toldya/widgets/newWidget/custom_url_text.dart';
 import 'package:toldya/widgets/newWidget/title_text.dart';
 import 'package:toldya/widgets/toldya/widgets/parent_toldya.dart';
 import 'package:toldya/widgets/toldya/widgets/toldya_icons_row.dart';
@@ -18,7 +18,7 @@ import 'package:toldya/widgets/toldya/widgets/toldya_bottom_sheet.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
-import '../customWidgets.dart';
+import '../custom_widgets.dart';
 import 'widgets/retoldya_widget.dart';
 import 'widgets/toldya_image.dart';
 

@@ -7,7 +7,7 @@ import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/theme.dart';
 import 'package:toldya/model/league.dart';
 import 'package:toldya/model/user.dart';
-import 'package:toldya/widgets/customWidgets.dart';
+import 'package:toldya/widgets/custom_widgets.dart';
 
 /// Tek bir lig satırı: sıra, avatar, isim, haftalık XP; yeşil/kırmızı bölge ve mevcut kullanıcı border.
 const double _kLeagueTileHeight = 72.0;

@@ -8,10 +8,10 @@ import 'package:toldya/helper/theme.dart';
 import 'package:toldya/helper/utility.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:cloud_functions/cloud_functions.dart';
-import 'package:toldya/model/feedModel.dart';
-import 'package:toldya/state/authState.dart';
-import 'package:toldya/state/feedState.dart';
-import 'package:toldya/widgets/customWidgets.dart';
+import 'package:toldya/model/feed_model.dart';
+import 'package:toldya/state/auth_state.dart';
+import 'package:toldya/state/feed_state.dart';
+import 'package:toldya/widgets/custom_widgets.dart';
 import 'package:provider/provider.dart';
 
 const Color _kToldyaSheetBackground = Manset.surface;

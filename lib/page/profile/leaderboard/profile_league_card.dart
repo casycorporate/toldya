@@ -3,7 +3,7 @@ import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/theme.dart';
 import 'package:toldya/model/league.dart';
 import 'package:toldya/model/user.dart';
-import 'package:toldya/page/profile/leaderboard/leaderboardPage.dart';
+import 'package:toldya/page/profile/leaderboard/leaderboard_page.dart';
 import 'package:toldya/helper/analytics_events.dart';
 
 /// Profilde haftalık lig özeti: lig, grup içi sıra, haftalık XP ve terfi/düşme durumu.

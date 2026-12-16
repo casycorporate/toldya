@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:toldya/helper/constant.dart';
 import 'package:toldya/helper/enum.dart';
-import 'package:toldya/model/feedModel.dart';
-import 'package:toldya/state/feedState.dart';
+import 'package:toldya/model/feed_model.dart';
+import 'package:toldya/state/feed_state.dart';
 import 'package:toldya/widgets/toldya/toldya_feed_card.dart';
 import 'package:toldya/widgets/toldya/widgets/unavailable_toldya.dart';
 import 'package:provider/provider.dart';

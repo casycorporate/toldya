@@ -10,14 +10,14 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/theme.dart';
-import 'package:toldya/state/searchState.dart';
+import 'package:toldya/state/search_state.dart';
 import 'helper/routes.dart';
-import 'state/appState.dart';
+import 'state/app_state.dart';
 import 'package:provider/provider.dart';
-import 'state/authState.dart';
-import 'state/chats/chatState.dart';
-import 'state/feedState.dart';
-import 'state/notificationState.dart';
+import 'state/auth_state.dart';
+import 'state/chats/chat_state.dart';
+import 'state/feed_state.dart';
+import 'state/notification_state.dart';
 
 /// Navigator key for FCM deep linking (NotificationService uses this).
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();

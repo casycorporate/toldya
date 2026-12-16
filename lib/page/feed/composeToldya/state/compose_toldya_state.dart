@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:toldya/state/searchState.dart';
+import 'package:toldya/state/search_state.dart';
 
 class ComposeToldyaState extends ChangeNotifier {
   static const int kToldyaMaxLength = 120;

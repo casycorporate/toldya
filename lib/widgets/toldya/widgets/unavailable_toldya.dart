@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/enum.dart';
 import 'package:toldya/helper/theme.dart';
-import 'package:toldya/model/feedModel.dart';
-import 'package:toldya/widgets/newWidget/customLoader.dart';
+import 'package:toldya/model/feed_model.dart';
+import 'package:toldya/widgets/newWidget/custom_loader.dart';
 
 class UnavailableToldya extends StatelessWidget {
   const UnavailableToldya({super.key, required this.snapshot, required this.type});

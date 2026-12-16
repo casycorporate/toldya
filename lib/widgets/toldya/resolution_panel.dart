@@ -4,8 +4,8 @@ import 'package:provider/provider.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
 import 'package:toldya/helper/theme.dart';
-import 'package:toldya/model/feedModel.dart';
-import 'package:toldya/state/authState.dart';
+import 'package:toldya/model/feed_model.dart';
+import 'package:toldya/state/auth_state.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:toldya/helper/analytics_events.dart';
 

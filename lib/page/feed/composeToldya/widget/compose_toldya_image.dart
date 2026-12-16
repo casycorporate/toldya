@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:toldya/widgets/customWidgets.dart';
+import 'package:toldya/widgets/custom_widgets.dart';
 
 class ComposeToldyaImage extends StatelessWidget {
   final File? image;

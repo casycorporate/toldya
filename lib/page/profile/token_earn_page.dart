@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
 import 'package:toldya/helper/theme.dart';
-import 'package:toldya/state/authState.dart';
+import 'package:toldya/state/auth_state.dart';
 import 'package:provider/provider.dart';
 
 /// Mockup’a uygun Puan Kazanma: Reklam izle, Günlük bonus, Puan paketleri.
