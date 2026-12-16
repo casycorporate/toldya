@@ -1,4 +1,5 @@
 const log = require("./logger");
+const { callableRunOptions, withAppCheckLog } = require("./app_check");
 const {
   getDb,
   ServerValue,
@@ -50,8 +51,8 @@ function disputeError(functions, err) {
 }
 
 function registerCallables(functions) {
-  // enforceAppCheck: false → App Check zorunluluğu kapalı (cihaz/GMS hatası geçene kadar)
-  const submitStake = functions.runWith({ enforceAppCheck: false }).https.onCall(async (data, context) => {
+  // App Check zorunluluğu `APP_CHECK_ENFORCE` ile açılır (bkz. app_check.js); varsayılan kapalı.
+  const submitStake = functions.runWith(callableRunOptions()).https.onCall(withAppCheckLog("submitStake", async (data, context) => {
     try {
       if (!context.auth) {
         throw new functions.https.HttpsError("unauthenticated", "Oturum açmanız gerekir.");
@@ -193,9 +194,9 @@ function registerCallables(functions) {
       log.error("submitStake callable error", err);
       throw new functions.https.HttpsError("internal", err.message || "Tahmin katılımı işlenirken hata oluştu.");
     }
-  });
+  }));
 
-  const claimDailyBonus = functions.runWith({ enforceAppCheck: false }).https.onCall(async (data, context) => {
+  const claimDailyBonus = functions.runWith(callableRunOptions()).https.onCall(withAppCheckLog("claimDailyBonus", async (data, context) => {
     if (!context.auth) {
       throw new functions.https.HttpsError("unauthenticated", "Oturum açmanız gerekir.");
     }
@@ -226,11 +227,11 @@ function registerCallables(functions) {
     await getDb().ref().update(updates);
 
     return { ok: true, newBalance: newPeg, message: `Günlük bonus: +${DAILY_BONUS_AMOUNT} token.` };
-  });
+  }));
 
   // --- Callable: deleteAccount – Kullanıcı hesabını güvenli şekilde sil ---
   // Store requirement: Risky/destructive action must be real + auth-protected.
-  const deleteAccount = functions.runWith({ enforceAppCheck: false }).https.onCall(async (data, context) => {
+  const deleteAccount = functions.runWith(callableRunOptions()).https.onCall(withAppCheckLog("deleteAccount", async (data, context) => {
     try {
       if (!context?.auth) {
         throw new functions.https.HttpsError("unauthenticated", "Oturum açmanız gerekir.");
@@ -280,10 +281,10 @@ function registerCallables(functions) {
       const message = err?.message || "Hesap silinirken hata oluştu.";
       throw new functions.https.HttpsError("internal", message);
     }
-  });
+  }));
 
   // --- Admin moderation: Manual approve/reject for statu=6 ---
-  const moderateToldya = functions.runWith({ enforceAppCheck: false }).https.onCall(async (data, context) => {
+  const moderateToldya = functions.runWith(callableRunOptions()).https.onCall(withAppCheckLog("moderateToldya", async (data, context) => {
     const reqId = safeString(String(context?.rawRequest?.headers?.["x-cloud-trace-context"] || "")).split("/")[0] || "";
     let _stage = "init";
     const stageLog = (stage, meta = {}) => {
@@ -522,7 +523,7 @@ function registerCallables(functions) {
       log.error("[moderateToldya]", deepSanitize({ stage: "error", lastStage: _stage, reqId, code, message, details }));
       throw e;
     }
-  });
+  }));
 
   async function _requireAdmin(uid) {
     let isAdmin = false;
@@ -534,7 +535,7 @@ function registerCallables(functions) {
     if (!isAdmin) throw new functions.https.HttpsError("permission-denied", "Yetkisiz işlem.");
   }
 
-  const adminResolveToldya = functions.runWith({ enforceAppCheck: false }).https.onCall(async (data, context) => {
+  const adminResolveToldya = functions.runWith(callableRunOptions()).https.onCall(withAppCheckLog("adminResolveToldya", async (data, context) => {
     if (!context?.auth) throw new functions.https.HttpsError("unauthenticated", "Oturum açmanız gerekir.");
     const uid = safeString(context.auth.uid).trim() || context.auth.uid;
     await _requireAdmin(uid);
@@ -607,9 +608,9 @@ function registerCallables(functions) {
     if (!tx.committed || conflict) throw new functions.https.HttpsError("failed-precondition", "Tahmin sonuçlandırma için uygun değil.");
 
     return { ok: true, toldyaId, feedResult, statu: STATU_OK };
-  });
+  }));
 
-  const adminDistributeWinningsForToldya = functions.runWith({ enforceAppCheck: false }).https.onCall(async (data, context) => {
+  const adminDistributeWinningsForToldya = functions.runWith(callableRunOptions()).https.onCall(withAppCheckLog("adminDistributeWinningsForToldya", async (data, context) => {
     if (!context?.auth) throw new functions.https.HttpsError("unauthenticated", "Oturum açmanız gerekir.");
     const uid = safeString(context.auth.uid).trim() || context.auth.uid;
     await _requireAdmin(uid);
@@ -620,10 +621,10 @@ function registerCallables(functions) {
 
     const result = await distributeWinningsForToldyaIdLogic(toldyaId);
     return { ok: true, toldyaId, ...deepSanitize(result) };
-  });
+  }));
 
   /** Katılımcının sonuca itirazı (gerekçeli, tahmin başına bir kez, pencere açıkken). */
-  const disputeToldya = functions.runWith({ enforceAppCheck: false }).https.onCall(async (data, context) => {
+  const disputeToldya = functions.runWith(callableRunOptions()).https.onCall(withAppCheckLog("disputeToldya", async (data, context) => {
     if (!context?.auth) throw new functions.https.HttpsError("unauthenticated", "Oturum açmanız gerekir.");
     const uid = safeString(context.auth.uid).trim() || context.auth.uid;
     const toldyaId = safeString(String(data?.toldyaId || "")).trim();
@@ -642,10 +643,10 @@ function registerCallables(functions) {
     await getDb().ref().update(deepSanitize(result.updates));
     if (result.triggersReview) log.info("[disputes] review started", { toldyaId, count: result.disputeCount });
     return { ok: true, disputeCount: result.disputeCount, threshold: result.threshold, underReview: result.triggersReview };
-  });
+  }));
 
   /** Admin: incelemedeki tahmin için sonucu onayla ya da tersine çevir. */
-  const adminReviewDispute = functions.runWith({ enforceAppCheck: false }).https.onCall(async (data, context) => {
+  const adminReviewDispute = functions.runWith(callableRunOptions()).https.onCall(withAppCheckLog("adminReviewDispute", async (data, context) => {
     if (!context?.auth) throw new functions.https.HttpsError("unauthenticated", "Oturum açmanız gerekir.");
     const uid = safeString(context.auth.uid).trim() || context.auth.uid;
     await _requireAdmin(uid);
@@ -673,12 +674,12 @@ function registerCallables(functions) {
     }
     await getDb().ref().update(deepSanitize(updates));
     return { ok: true, toldyaId, decision: data?.decision };
-  });
+  }));
 
   /** Admin: tek bir kilitli tahmin için AI ajanını hemen çalıştırır (deneme sınırı ve beklemeler atlanır). */
   const adminRunAiResolution = functions
-    .runWith({ enforceAppCheck: false, secrets: ["ANTHROPIC_API_KEY"], timeoutSeconds: 300, memory: "512MB" })
-    .https.onCall(async (data, context) => {
+    .runWith(callableRunOptions({ secrets: ["ANTHROPIC_API_KEY"], timeoutSeconds: 300, memory: "512MB" }))
+    .https.onCall(withAppCheckLog("adminRunAiResolution", async (data, context) => {
       if (!context?.auth) throw new functions.https.HttpsError("unauthenticated", "Oturum açmanız gerekir.");
       const uid = safeString(context.auth.uid).trim() || context.auth.uid;
       await _requireAdmin(uid);
@@ -694,7 +695,7 @@ function registerCallables(functions) {
       if (r.skipped) throw new functions.https.HttpsError("failed-precondition", `AI çalıştırılamadı: ${r.skipped}`);
       if (r.error) throw new functions.https.HttpsError("unavailable", "AI ajanı şu an yanıt veremedi, sonra tekrar deneyin.");
       return { ok: true, toldyaId, mode: out.mode, ...r };
-    });
+    }));
 
   return {
     submitStake,

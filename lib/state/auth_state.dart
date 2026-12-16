@@ -672,6 +672,15 @@ class AuthState extends AppState {
     }
   }
 
+  Future<void> _writeProfileDefaults(
+      DatabaseReference profileRef, Map<String, dynamic> defaults) async {
+    try {
+      await profileRef.update(defaults);
+    } catch (e) {
+      cprint(e, errorIn: 'createUser.defaults');
+    }
+  }
+
   /// `Create` and `Update` user
   /// IF `newUser` is true new user is created
   /// Else existing user will update with new values
@@ -693,14 +702,20 @@ class AuthState extends AppState {
     // RTDB'de `set(...)` tüm child'ları overwrite ettiği için bu alanlar silinip
     // admin flag yanlışlıkla `false`'a düşebiliyor. Bu yüzden merge/update yapıyoruz.
     final data = Map<String, dynamic>.from(user.toJson() as Map);
-    if (!newUser) {
-      // Bakiye, XP, skor ve rol sunucuya ait: istemcideki (eski olabilecek) kopya
-      // sunucunun atomik artışlarını ezmesin. Yalnızca yeni kayıtta başlangıç değerleri yazılır.
-      for (final k in kServerOwnedProfileFields) {
-        data.remove(k);
-      }
+    // Bakiye, XP, skor ve rol sunucuya ait: istemcideki (eski olabilecek) kopya
+    // sunucunun atomik artışlarını ezmesin. Güvenlik kuralları bu alanlara yalnızca
+    // ilk kayıtta varsayılan değerin yazılmasına izin verir; bu yüzden ayrı bir
+    // yazmada gönderilir ki reddedilirse profilin geri kalanı yine kaydedilsin.
+    final defaults = <String, dynamic>{};
+    for (final k in kServerOwnedProfileFields) {
+      final v = data.remove(k);
+      if (newUser && v != null) defaults[k] = v;
     }
-    kDatabase.child('profile').child(normalizedUserId).update(data);
+    final profileRef = kDatabase.child('profile').child(normalizedUserId);
+    profileRef.update(data);
+    if (defaults.isNotEmpty) {
+      _writeProfileDefaults(profileRef, defaults);
+    }
     _userModel = user;
     if (_profileUserModelList != null) {
       _profileUserModelList!.last = _userModel!;
