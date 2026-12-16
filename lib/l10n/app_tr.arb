@@ -738,5 +738,9 @@
   "disputeDialogTitle": "Sonuca itiraz et",
   "disputeDialogHint": "Neden yanlış? Varsa kaynak ekle (en az 5 karakter)",
   "composeCriteriaHint": "Nasıl sonuçlanacak? (ör. TFF resmi skoru) · isteğe bağlı",
-  "composeCriteriaSourceHint": "Kaynak linki · isteğe bağlı"
+  "composeCriteriaSourceHint": "Kaynak linki · isteğe bağlı",
+  "statuCancelledRefunded": "İptal edildi, puanlar iade edildi",
+  "resolutionCancelledTitle": "Tahmin iptal edildi",
+  "resolutionCancelledInfo": "Bu tahmin süresi içinde sonuçlandırılamadığı için iptal edildi. Ayrılan tüm puanlar sahiplerine iade edildi.",
+  "resolutionCancelledRefundPending": "Bu tahmin süresi içinde sonuçlandırılamadığı için iptal edildi. Puanlar iade ediliyor."
 }

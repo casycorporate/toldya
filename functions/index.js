@@ -7,6 +7,8 @@ const { runLockPredictionsLogic: runLockPredictionsLogicModule } = require("./jo
 const { runDistributeWinningsLogic: runDistributeWinningsLogicModule, runStashDripLogic: runStashDripLogicModule } = require("./tokenomics");
 const { runLeagueAssignmentLogic: runLeagueAssignmentLogicModule, runWeeklyLeagueResetLogic: runWeeklyLeagueResetLogicModule } = require("./leagues");
 const { registerCallables } = require("./callables");
+const { runAutoCancelLogic } = require("./auto_cancel");
+const { getDb } = require("./shared");
 
 // Cloud Functions ortamında default app yoksa hemen başlat (soğuk start'ta "default app does not exist" önlenir).
 // databaseURL, Cloud Functions ortamında FIREBASE_CONFIG'ten otomatik gelir. functions.config() (Runtime Config)
@@ -22,7 +24,8 @@ if (!getApps().length) {
 }
 
 /**
- * Zamanlanmış batch: kilit → kazanç dağıtımı → stash drip.
+ * Zamanlanmış batch: kilit → süre aşımı iptali + iade → kazanç dağıtımı → stash drip.
+ * İptal süresi: RTDB settings/autoCancel = { enabled, afterDays } (varsayılan açık, 7 gün; auto_cancel.js).
  * HTTP tetik: `runToldyaBatchJobs` (header `x-toldya-job-secret`).
  */
 const SCHEDULE_CRON = "every 30 minutes";
@@ -56,9 +59,10 @@ exports.runWeeklyLeagueReset = onRequestJob(async (req, res) => {
 exports.runToldyaBatchJobs = onRequestJob(async (req, res) => {
   try {
     const lock = await runLockPredictionsLogicModule();
+    const autoCancel = await runAutoCancelLogic({ db: getDb() });
     const distribute = await runDistributeWinningsLogicModule();
     const stash = await runStashDripLogicModule();
-    res.status(200).json({ ok: true, lock, distribute, stash });
+    res.status(200).json({ ok: true, lock, autoCancel, distribute, stash });
   } catch (e) {
     log.error("runToldyaBatchJobs error", e);
     res.status(500).json({ ok: false, error: e.message });
@@ -83,9 +87,10 @@ exports.scheduledToldyaBatchJobs = functions.pubsub
   .onRun(async () => {
     try {
       const lock = await runLockPredictionsLogicModule();
+      const autoCancel = await runAutoCancelLogic({ db: getDb() });
       const distribute = await runDistributeWinningsLogicModule();
       const stash = await runStashDripLogicModule();
-      log.info("[scheduledToldyaBatchJobs] done", { lock, distribute, stash });
+      log.info("[scheduledToldyaBatchJobs] done", { lock, autoCancel, distribute, stash });
     } catch (e) {
       log.error("[scheduledToldyaBatchJobs] error", e);
     }
@@ -98,7 +103,7 @@ exports.scheduledToldyaBatchJobs = functions.pubsub
  */
 const { runAiResolutionLogic } = require("./ai_resolution_job");
 const { askAgent } = require("./ai_agent");
-const { getDb, FEED_RESULT_LIKE, FEED_RESULT_UNLIKE, STATU_OK } = require("./shared");
+const { FEED_RESULT_LIKE, FEED_RESULT_UNLIKE, STATU_OK } = require("./shared");
 exports.scheduledAiResolution = functions
   .runWith({ secrets: ["ANTHROPIC_API_KEY"], timeoutSeconds: 540, memory: "512MB" })
   .pubsub.schedule("every 30 minutes")
@@ -133,4 +138,5 @@ const notifications = require("./notifications");
 exports.onPredictionResolved = notifications.onPredictionResolved;
 exports.onStakeCreated = notifications.onStakeCreated;
 exports.onToldyaRejectedByAdmin = notifications.onToldyaRejectedByAdmin;
+exports.onPredictionCancelled = notifications.onPredictionCancelled;
 exports.onChatMessageCreated = notifications.onChatMessageCreated;

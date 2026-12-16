@@ -26,8 +26,8 @@ import 'widgets/toldya_image.dart';
 bool _showStatuBadge(int? statu) {
   if (statu == null) return false;
   // NOTE: case labels must be compile-time constants; use literal statu values.
-  // 1=pending, 6=admin review, 7=admin rejected
-  return statu == 1 || statu == 6 || statu == 7;
+  // 1=pending, 6=admin review, 7=admin rejected, 8=cancelled (refunded)
+  return statu == 1 || statu == 6 || statu == 7 || statu == 8;
 }
 
 String _statuBadgeLabel(BuildContext context, int? statu) {
@@ -40,6 +40,8 @@ String _statuBadgeLabel(BuildContext context, int? statu) {
       return l10n.statuUnderReview;
     case 7:
       return l10n.statuRejectedByAdmin;
+    case 8:
+      return l10n.statuCancelledRefunded;
     default:
       return '';
   }
@@ -47,8 +49,16 @@ String _statuBadgeLabel(BuildContext context, int? statu) {
 
 Color _statuAccent(int? statu) {
   if (statu == 7) return const Color(0xFFFF6B6B);
+  // İptal + iade: nötr gri, uyarı değil.
+  if (statu == 8) return const Color(0xFF8A8A8A);
   // Pending + admin review: warm tone; main accent is used for rejected.
   return const Color(0xFFFFB74D);
+}
+
+IconData _statuIcon(int? statu) {
+  if (statu == 7) return Icons.block;
+  if (statu == 8) return Icons.undo;
+  return Icons.pending_actions;
 }
 
 class Toldya extends StatelessWidget {
@@ -351,7 +361,7 @@ class _ToldyaBody extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(
-                              Icons.pending_actions,
+                              _statuIcon(model.statu),
                               size: 14,
                               color: _statuAccent(model.statu),
                             ),
@@ -598,7 +608,7 @@ class _ToldyaDetailBody extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(
-                              model.statu == Statu.statusRejectedByAdmin ? Icons.block : Icons.pending_actions,
+                              _statuIcon(model.statu),
                               size: 14,
                               color: _statuAccent(model.statu),
                             ),

@@ -36,17 +36,23 @@ async function claim(db, key, nowMs, config, force) {
   return tx.committed ? attempts : null;
 }
 
-/** feedResult boşsa (admin bu arada girmediyse) sonucu ajan adına yazar. */
+/**
+ * Sonucu ajan adına yazar; yalnızca tahmin hâlâ sonuç bekliyorsa (feedResult boş, statu 5|1).
+ * Transaction tüm düğümde: admin bu arada sonucu girdiyse ya da tahmin süre aşımıyla iptal edildiyse
+ * (auto_cancel.js, statu 8) hiçbir şey yazılmaz.
+ */
 async function applyAutoResolve(db, key, fields) {
-  const tx = await db.ref(`toldya/${key}/feedResult`).transaction((cur) => {
-    if (cur != null) return undefined;
-    return fields.feedResult;
+  let applied = false;
+  const tx = await db.ref(`toldya/${key}`).transaction((cur) => {
+    applied = false;
+    // Admin SDK ilk denemeyi önbelleksiz (null) çalıştırabilir; null dönmek sunucu değeriyle yeniden dener.
+    if (cur === null) return null;
+    const statu = Number(cur.statu);
+    if (cur.feedResult != null || (statu !== 5 && statu !== 1)) return undefined;
+    applied = true;
+    return { ...cur, ...fields };
   });
-  if (!tx.committed) return false;
-  const rest = { ...fields };
-  delete rest.feedResult;
-  await db.ref(`toldya/${key}`).update(rest);
-  return true;
+  return !!(tx.committed && applied);
 }
 
 async function processOne({ db, key, toldya, config, askAgent, nowMs, force, like, unlike, statuOk }) {

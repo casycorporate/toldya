@@ -58,3 +58,23 @@ Admin ayrıca bir tahminin kartındaki "AI'a sor" düğmesiyle (`adminRunAiResol
 
 Tahmin başına 1-3 arama turu; kabaca birkaç on bin girdi tokenı ve birkaç bin çıktı tokenı. Kullanım her kayıtta
 `inputTokens`, `outputTokens`, `webSearches` alanlarında tutulur.
+
+## Sonuçsuz kalan tahminler: otomatik iptal ve iade
+
+Ne admin ne de ajan sonuç girerse, tahmin bitiş tarihinden `afterDays` gün sonra (varsayılan 7) otomatik iptal
+edilir ve her katılımcının ayırdığı puan bakiyesine geri yüklenir (`functions/auto_cancel.js`). İş, 30 dakikada bir
+çalışan `scheduledToldyaBatchJobs` içinde kilitleme adımından hemen sonra çalışır.
+
+- Tahmin `statu: 8` olur; `cancelledAt`, `cancelReason: "unresolved_timeout"`, `refundDone`, `refundedAt`,
+  `refundTotal`, `refundUserCount` yazılır. Komisyon kesilmez, XP ve seri (streak) değişmez.
+- Katılımcılara iade edilen tutarla, katılmamış tahmin sahibine kısa bir bildirim gider (`onPredictionCancelled`).
+- Ajan o an tahmin üzerinde çalışıyorsa iptal bir sonraki tura kalır. İptal, ajanın ve adminin sonuç yazımı aynı
+  tahmin düğümünde transaction ile yapılır; hangisi önce yazarsa o geçerli olur, iptal edilmiş tahmine sonuç girilemez.
+- Ayar (RTDB `settings/autoCancel`, düğüm yoksa varsayılanlar):
+
+  ```json
+  { "enabled": true, "afterDays": 7 }
+  ```
+
+  `afterDays` 1 ile 60 arasında sınırlanır. `enabled: false` yeni iptalleri durdurur; yarıda kalmış bir iade yine
+  tamamlanır.
