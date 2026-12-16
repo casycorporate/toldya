@@ -17,7 +17,6 @@ import 'package:toldya/widgets/newWidget/customUrlText.dart';
 import 'package:toldya/widgets/toldya/widgets/toldya_bottom_sheet.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/toldya_stake_flow.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:toldya/widgets/toldya/resolution_panel.dart';
 
@@ -58,7 +57,7 @@ class _FeedPostDetailState extends State<FeedPostDetail> {
         appBar: AppBar(
           leading: IconButton(
             icon: Icon(Icons.arrow_back_rounded),
-            color: Colors.white,
+            color: Manset.ink,
             onPressed: () {
               Provider.of<FeedState>(context, listen: false).removeLastToldyaDetail(postId);
               if (Navigator.canPop(context)) Navigator.of(context).pop();
@@ -67,19 +66,19 @@ class _FeedPostDetailState extends State<FeedPostDetail> {
           title: Text(
             AppLocalizations.of(context)!.predictionDetail,
             style: TextStyle(
-              color: Colors.grey.shade400,
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
+              color: Manset.muted,
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
             ),
           ),
           centerTitle: true,
           elevation: 0,
-          backgroundColor: Colors.transparent,
-          iconTheme: IconThemeData(color: Colors.white),
+          backgroundColor: Manset.paper,
+          iconTheme: IconThemeData(color: Manset.ink),
           actions: [
             IconButton(
               icon: Icon(Icons.share_outlined),
-              color: Colors.white,
+              color: Manset.ink,
               onPressed: () async {
                 await Utility.createLinkToShare(context, 'toldya/$postId');
               },
@@ -126,8 +125,8 @@ class _PredictionDetailBody extends StatelessWidget {
     final total = totalYes + totalNo;
     final percent = total == 0 ? 0.5 : totalYes / total;
     final closed = isToldyaStakeClosed(model.statu, model.endDate);
-    final evetColor = AppNeon.green;
-    final hayirColor = AppNeon.red;
+    final evetColor = Manset.yes;
+    final hayirColor = Manset.no;
     final balance = authState.userModel?.pegCount ?? 0;
     final maxStakeAmount = (balance * 0.75).floor();
     final topicLabel = topic.topicMap[model.topic ?? ''] ?? model.topic ?? AppLocalizations.of(context)!.topicGeneral;
@@ -146,12 +145,17 @@ class _PredictionDetailBody extends StatelessWidget {
             UrlText(
               text: model.description,
               onHashTagPressed: (_) {},
-              style: GoogleFonts.sawarabiMincho(
-                fontSize: 23,
+              style: MansetType.headline(
+                fontSize: 30,
+                height: 1.12,
                 fontWeight: FontWeight.w700,
-                color: Colors.white,
               ),
-              urlStyle: TextStyle(fontSize: 23, color: AppNeon.cyan, fontWeight: FontWeight.w700),
+              urlStyle: MansetType.headline(
+                fontSize: 30,
+                height: 1.12,
+                fontWeight: FontWeight.w700,
+                color: Manset.yes,
+              ),
             ),
           SizedBox(height: 16),
           // 2. Kullanıcı & bilgi satırı: güncel profil (getuserDetail) + formatHandle
@@ -168,7 +172,7 @@ class _PredictionDetailBody extends StatelessWidget {
                     onTap: () => Navigator.of(context).pushNamed('/ProfilePage/${model.userId}'),
                     child: CircleAvatar(
                       radius: 22,
-                      backgroundColor: Colors.grey.shade800,
+                      backgroundColor: Manset.tint,
                       child: ClipOval(
                         child: customProfileImage(context, author?.profilePic, userId: author?.userId ?? model.userId, height: 44),
                       ),
@@ -188,7 +192,7 @@ class _PredictionDetailBody extends StatelessWidget {
                                 style: TextStyle(
                                   fontWeight: FontWeight.w600,
                                   fontSize: 15,
-                                  color: Colors.white,
+                                  color: Manset.ink,
                                 ),
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -198,7 +202,7 @@ class _PredictionDetailBody extends StatelessWidget {
                         if (model.topic != null && (model.topic ?? '').isNotEmpty)
                           Text(
                             topicLabel,
-                            style: TextStyle(fontSize: 12, color: Colors.grey.shade400),
+                            style: TextStyle(fontSize: 12, color: Manset.muted),
                             overflow: TextOverflow.ellipsis,
                           ),
                       ],
@@ -210,54 +214,56 @@ class _PredictionDetailBody extends StatelessWidget {
                         : (kapanisText.isNotEmpty
                             ? AppLocalizations.of(context)!.closingAt(kapanisText)
                             : ''),
-                    style: TextStyle(fontSize: 12, color: Colors.grey.shade400),
+                    style: TextStyle(fontSize: 12, color: Manset.muted),
                     textAlign: TextAlign.end,
                   ),
                 ],
               );
             },
           ),
-          SizedBox(height: 20),
+          SizedBox(height: 14),
+          Divider(color: Manset.rule, height: 1),
+          SizedBox(height: 14),
           ResolutionPanel(model: model),
           // 3. Oran çubuğu: üstte YES % / NO %, altta bar
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                '${AppLocalizations.of(context)!.yes} ${(percent * 100).round()}%',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w800,
+                '${AppLocalizations.of(context)!.yes} %${(percent * 100).round()}',
+                style: MansetType.headline(
+                  fontSize: 26,
+                  fontWeight: FontWeight.w700,
                   color: evetColor,
                 ),
               ),
               Text(
-                '${AppLocalizations.of(context)!.no} ${(percentNo * 100).round()}%',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w800,
-                  color: hayirColor,
+                '${AppLocalizations.of(context)!.no} %${(percentNo * 100).round()}',
+                style: MansetType.headline(
+                  fontSize: 26,
+                  fontWeight: FontWeight.w700,
+                  color: Manset.noText,
                 ),
               ),
             ],
           ),
           SizedBox(height: 6),
           ClipRRect(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(5),
             child: SizedBox(
-              height: 14,
+              height: 10,
               child: LinearProgressIndicator(
                 value: percent,
                 backgroundColor: hayirColor,
                 valueColor: AlwaysStoppedAnimation<Color>(evetColor),
-                minHeight: 14,
+                minHeight: 10,
               ),
             ),
           ),
           SizedBox(height: 8),
           Text(
             AppLocalizations.of(context)!.maxStakeTokens(maxStakeAmount.toString()),
-            style: TextStyle(fontSize: 12, color: Colors.grey.shade400),
+            style: TextStyle(fontSize: 13, color: Manset.muted),
           ),
           SizedBox(height: 16),
           // 4. Ana eylem butonları: Evet / Hayır, 56px, stadium, tam renk (bounce + haptic)
@@ -268,15 +274,15 @@ class _PredictionDetailBody extends StatelessWidget {
                   enabled: !closed && (authState.userModel?.pegCount ?? 0) > 0,
                   child: Material(
                     color: evetColor,
-                    borderRadius: BorderRadius.circular(28),
+                    borderRadius: BorderRadius.circular(6),
                     child: InkWell(
                       onTap: () {
                         HapticFeedback.mediumImpact();
                         _openStakeSheet(context, authState, 0);
                       },
-                      borderRadius: BorderRadius.circular(28),
+                      borderRadius: BorderRadius.circular(6),
                       child: Container(
-                        height: 56,
+                        height: 48,
                         alignment: Alignment.center,
                         child: Text(
                           AppLocalizations.of(context)!.toldyaYesLabel,
@@ -297,15 +303,15 @@ class _PredictionDetailBody extends StatelessWidget {
                   enabled: !closed && (authState.userModel?.pegCount ?? 0) > 0,
                   child: Material(
                     color: hayirColor,
-                    borderRadius: BorderRadius.circular(28),
+                    borderRadius: BorderRadius.circular(6),
                     child: InkWell(
                       onTap: () {
                         HapticFeedback.mediumImpact();
                         _openStakeSheet(context, authState, 1);
                       },
-                      borderRadius: BorderRadius.circular(28),
+                      borderRadius: BorderRadius.circular(6),
                       child: Container(
-                        height: 56,
+                        height: 48,
                         alignment: Alignment.center,
                         child: Text(
                           AppLocalizations.of(context)!.toldyaNoLabel,
@@ -323,10 +329,12 @@ class _PredictionDetailBody extends StatelessWidget {
             ],
           ),
           SizedBox(height: 24),
+          Container(height: 2, color: Manset.ink),
+          SizedBox(height: 14),
           // 5. Son katılımlar başlığı
           Text(
             AppLocalizations.of(context)!.recentStakesTitle,
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white),
+            style: MansetType.headline(fontSize: 20, fontWeight: FontWeight.w700),
           ),
           SizedBox(height: 12),
           _RecentStakesList(
@@ -380,20 +388,20 @@ class _RecentStakesList extends StatelessWidget {
         decoration: BoxDecoration(
           color: Theme.of(context).brightness == Brightness.dark ? MockupDesign.card : Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Theme.of(context).brightness == Brightness.dark ? MockupDesign.cardBorder : Colors.black.withValues(alpha: 0.06)),
+          border: Border.all(color: Theme.of(context).brightness == Brightness.dark ? MockupDesign.cardBorder : Manset.rule),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
               AppLocalizations.of(context)!.noStakesYet,
-              style: TextStyle(color: Colors.grey.shade400, fontSize: 14),
+              style: TextStyle(color: Manset.muted, fontSize: 14),
               textAlign: TextAlign.center,
             ),
             SizedBox(height: 4),
             Text(
               AppLocalizations.of(context)!.noStakesYetHint,
-              style: TextStyle(color: Colors.grey.shade500, fontSize: 12),
+              style: TextStyle(color: Manset.muted, fontSize: 12),
               textAlign: TextAlign.center,
             ),
           ],
@@ -404,13 +412,13 @@ class _RecentStakesList extends StatelessWidget {
       decoration: BoxDecoration(
         color: Theme.of(context).brightness == Brightness.dark ? MockupDesign.card : Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Theme.of(context).brightness == Brightness.dark ? AppColor.cardDarkBorder : Colors.black.withValues(alpha: 0.06)),
+        border: Border.all(color: Theme.of(context).brightness == Brightness.dark ? AppColor.cardDarkBorder : Manset.rule),
       ),
       child: ListView.separated(
         shrinkWrap: true,
         physics: NeverScrollableScrollPhysics(),
         itemCount: top.length,
-        separatorBuilder: (_, __) => Divider(height: 1, color: Colors.white10),
+        separatorBuilder: (_, __) => Divider(height: 1, color: Manset.rule),
         itemBuilder: (context, i) {
           final e = top[i];
           return FutureBuilder(
@@ -419,14 +427,14 @@ class _RecentStakesList extends StatelessWidget {
               final user = snapshot.data;
               final name = user?.displayName ?? user?.userName ?? e.userId;
               final displayName = name.length > 1 ? name : AppLocalizations.of(context)!.user;
-              final tokenColor = e.isYes ? AppNeon.green : AppNeon.red;
+              final tokenColor = e.isYes ? Manset.yes : Manset.noText;
               return Padding(
                 padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                 child: Row(
                   children: [
                     CircleAvatar(
                       radius: 20,
-                      backgroundColor: Colors.grey.shade800,
+                      backgroundColor: Manset.tint,
                       child: ClipOval(
                         child: customProfileImage(context, user?.profilePic, userId: user?.userId, height: 40),
                       ),
@@ -438,7 +446,7 @@ class _RecentStakesList extends StatelessWidget {
                         style: TextStyle(
                           fontWeight: FontWeight.w600,
                           fontSize: 15,
-                          color: Colors.white,
+                          color: Manset.ink,
                         ),
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -456,7 +464,7 @@ class _RecentStakesList extends StatelessWidget {
                         ),
                         Text(
                           '—',
-                          style: TextStyle(fontSize: 11, color: Colors.grey.shade400),
+                          style: TextStyle(fontSize: 11, color: Manset.muted),
                         ),
                       ],
                     ),

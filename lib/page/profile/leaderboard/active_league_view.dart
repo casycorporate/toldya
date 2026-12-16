@@ -41,7 +41,7 @@ class _LeagueTile extends StatelessWidget {
       bgColor = AppNeon.red.withValues(alpha: 0.12);
       zoneIcon = Icon(Icons.arrow_downward, size: 16, color: AppNeon.red);
     }
-    const accentBorder = Color(0xFFFF6B6B);
+    const accentBorder = Manset.danger;
 
     return Material(
       color: Colors.transparent,
@@ -246,7 +246,7 @@ class _ActiveLeagueViewState extends State<ActiveLeagueView> {
                     children: [
                       Row(
                         children: [
-                          Icon(Icons.emoji_events, color: const Color(0xFFFF6B6B), size: 28),
+                          Icon(Icons.emoji_events, color: Manset.danger, size: 28),
                           SizedBox(width: 8),
                           Text(
                             tierName,

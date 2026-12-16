@@ -193,7 +193,7 @@ class _FeedPage extends State<FeedPage> {
                 scrolledUnderElevation: 0,
                 leading: IconButton(
                   icon: Icon(Icons.menu_rounded),
-                  color: Colors.white,
+                  color: Manset.ink,
                   onPressed: () {
                     widget.scaffoldKey?.currentState?.openDrawer();
                   },
@@ -202,22 +202,27 @@ class _FeedPage extends State<FeedPage> {
                   height: 38,
                   margin: EdgeInsets.only(right: 8),
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(12),
+                    color: Manset.surface,
+                    borderRadius: BorderRadius.circular(6),
+                    border: Border.all(color: Manset.ruleStrong),
                   ),
                   child: TextField(
                     controller: textController,
                     onChanged: (_) => setState(() {}),
-                    style: TextStyle(color: Colors.white, fontSize: 15),
+                    style: TextStyle(color: Manset.ink, fontSize: 15),
                     decoration: InputDecoration(
                       border: InputBorder.none,
                       hintText: AppLocalizations.of(context)!.searchHint,
-                      hintStyle: TextStyle(color: Colors.grey),
+                      hintStyle: TextStyle(color: Manset.muted),
                       prefixIcon: Icon(
                         Icons.search_rounded,
                         size: 22,
-                        color: Colors.white.withValues(alpha: 0.6),
+                        color: Manset.muted,
                       ),
+                      // Tema genelindeki dolgulu/kenarlıklı input stilini burada kapat.
+                      filled: false,
+                      enabledBorder: InputBorder.none,
+                      focusedBorder: InputBorder.none,
                       contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                       isDense: true,
                     ),
@@ -235,7 +240,7 @@ class _FeedPage extends State<FeedPage> {
                       builder: (context, notifState, _) {
                         final unreadCount = notifState.unreadCount;
                         final child = IconButton(
-                          icon: Icon(Icons.notifications_none, color: Colors.white, size: 24),
+                          icon: Icon(Icons.notifications_none, color: Manset.ink, size: 24),
                           onPressed: () => Navigator.pushNamed(context, '/NotificationFeedPage'),
                           tooltip: AppLocalizations.of(context)!.notificationsTitle,
                         );
@@ -244,7 +249,7 @@ class _FeedPage extends State<FeedPage> {
                           isLabelVisible: true,
                           label: Text(unreadCount > 99 ? '99+' : '$unreadCount'),
                           smallSize: 8,
-                          backgroundColor: Color(0xFFFF6B6B),
+                          backgroundColor: Manset.no,
                           child: child,
                         );
                       },
@@ -287,7 +292,7 @@ class _FeedPage extends State<FeedPage> {
                                   }
                                   setState(() {});
                                 },
-                                icon: Icon(Icons.more_vert, color: Colors.white),
+                                icon: Icon(Icons.more_vert, color: Manset.ink),
                                 itemBuilder: (BuildContext context) {
                                   return choices.map((Choice choice) {
                                     return PopupMenuItem<Choice>(
@@ -309,8 +314,8 @@ class _FeedPage extends State<FeedPage> {
                               icon: Icon(
                                 Icons.history,
                                 color: statu == Statu.statusLive
-                                    ? Colors.white70
-                                    : AppColor.primary,
+                                    ? Manset.muted
+                                    : Manset.yes,
                               ),
                             );
                           },
@@ -325,17 +330,20 @@ class _FeedPage extends State<FeedPage> {
                 pinned: true,
                 delegate: _SliverTabBarDelegate(
                   TabBar(
-                    indicatorColor: AppNeon.green,
-                    indicatorWeight: 3,
-                    unselectedLabelColor: Colors.grey,
-                    labelColor: Colors.white,
-                    unselectedLabelStyle: GoogleFonts.sawarabiMincho(
+                    indicatorColor: Manset.ink,
+                    indicatorWeight: 2,
+                    indicatorSize: TabBarIndicatorSize.label,
+                    dividerColor: Manset.rule,
+                    unselectedLabelColor: Manset.muted,
+                    labelColor: Manset.ink,
+                    tabAlignment: TabAlignment.start,
+                    unselectedLabelStyle: GoogleFonts.inter(
                       fontSize: 14,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w500,
                     ),
-                    labelStyle: GoogleFonts.sawarabiMincho(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w800,
+                    labelStyle: GoogleFonts.inter(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
                     ),
                     isScrollable: true,
                     labelPadding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 12),
@@ -434,15 +442,17 @@ class _FeedPage extends State<FeedPage> {
                           delegate: SliverChildBuilderDelegate(
                             (context, index) {
                               final model = tabList[index];
+                              // Manşet: kart kutusu yok; gazete sütunu gibi
+                              // ince çizgiyle ayrılan haber blokları.
                               return Padding(
-                                padding: EdgeInsets.fromLTRB(16, 8, 16, 0),
+                                padding: EdgeInsets.symmetric(horizontal: 20),
                                 child: Container(
-                                  margin: EdgeInsets.only(bottom: 16),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFF2C2C2E),
-                                    borderRadius: BorderRadius.circular(16),
+                                    border: Border(
+                                      bottom: BorderSide(color: Manset.rule, width: 1),
+                                    ),
                                   ),
-                                  padding: EdgeInsets.all(16),
+                                  padding: EdgeInsets.symmetric(vertical: 18),
                                   child: PredictionCardMockup(
                                     model: model,
                                     scaffoldKey: widget.scaffoldKey ?? GlobalKey<ScaffoldState>(),
@@ -530,11 +540,10 @@ class _SliverTabBarDelegate extends SliverPersistentHeaderDelegate {
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
     return Container(
       decoration: BoxDecoration(
+        color: Manset.paper,
         border: Border(
-          bottom: BorderSide(
-            color: Theme.of(context).dividerColor.withValues(alpha: 0.3),
-            width: 1,
-          ),
+          top: BorderSide(color: Manset.ink, width: 2),
+          bottom: BorderSide(color: Manset.rule, width: 1),
         ),
       ),
       child: tabBar,

@@ -71,25 +71,16 @@ class _SolidStakeButton extends StatelessWidget {
     final bg = enabled ? background : background.withValues(alpha: 0.35);
     return Material(
       color: Colors.transparent,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(6),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(6),
         child: Container(
           height: height,
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: bg,
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: enabled
-                ? [
-                    BoxShadow(
-                      color: background.withValues(alpha: 0.35),
-                      blurRadius: 8,
-                      offset: const Offset(0, 2),
-                    ),
-                  ]
-                : null,
+            borderRadius: BorderRadius.circular(6),
           ),
           child: Text(
             label,
@@ -97,8 +88,8 @@ class _SolidStakeButton extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontWeight: FontWeight.w800,
-              color: Colors.white.withValues(alpha: enabled ? 1.0 : 0.65),
+              fontWeight: FontWeight.w600,
+              color: Colors.white.withValues(alpha: enabled ? 1.0 : 0.85),
               fontSize: 15,
             ),
           ),

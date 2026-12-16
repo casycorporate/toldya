@@ -230,14 +230,7 @@ class _HomePageState extends State<HomePage> {
       width: 52,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: AppNeon.green,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.25),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
+        color: Manset.ink,
       ),
       child: Material(
         color: Colors.transparent,
@@ -247,8 +240,8 @@ class _HomePageState extends State<HomePage> {
           onTap: () => Navigator.of(context).pushNamed('/CreateFeedPage/toldya'),
           child: Center(
             child: Icon(
-              Icons.bolt,
-              color: Colors.white,
+              Icons.add,
+              color: Manset.paper,
               size: 26,
             ),
           ),

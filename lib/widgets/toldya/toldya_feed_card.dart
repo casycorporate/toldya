@@ -379,7 +379,7 @@ class _ToldyaBody extends StatelessWidget {
                         onHashTagPressed: (tag) {
                           cprint(tag);
                         },
-                        style: GoogleFonts.sawarabiMincho(
+                        style: GoogleFonts.fraunces(
                           fontSize: descriptionFontSize,
                           fontWeight: descriptionFontWeight,
                           color: Theme.of(context).colorScheme.onSurface,

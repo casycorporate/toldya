@@ -570,7 +570,7 @@ class _AnimatedRing extends StatelessWidget {
           Icon(
             Icons.mark_email_read_outlined,
             size: 38,
-            color: Colors.white,
+            color: accent,
           ).animate(onPlay: (c) => c.repeat(reverse: true)).moveY(
               begin: -2, end: 2, duration: 1400.ms, curve: Curves.easeInOut),
         ],

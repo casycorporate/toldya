@@ -1,3 +1,4 @@
+import 'package:toldya/helper/theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
@@ -22,7 +23,7 @@ class RankBadgeWidget extends StatelessWidget {
     final _RankVisual visual = _rankVisualForXp(context, safeXp, l10n);
 
     final baseColor = visual.color;
-    final textColor = Colors.white;
+    final textColor = Manset.ink;
     final padding = EdgeInsets.symmetric(
       horizontal: compact ? 8 : 10,
       vertical: compact ? 2 : 4,
@@ -80,7 +81,7 @@ class RankBadgeWidget extends StatelessWidget {
   ) {
     if (xp < AppIcon.xpCaylakMax) {
       // Çaylak / Rookie
-      final color = Colors.brown[300] ?? Colors.grey.shade500;
+      final color = Colors.brown[300] ?? Manset.muted;
       return _RankVisual(
         tier: _RankTier.rookie,
         color: color,
@@ -91,7 +92,7 @@ class RankBadgeWidget extends StatelessWidget {
     }
     if (xp < AppIcon.xpUstaMin) {
       // Tahminci / Forecaster
-      const color = Color(0xFFFF6B6B);
+      const color = Manset.danger;
       return const _RankVisual(
         tier: _RankTier.predictor,
         color: color,

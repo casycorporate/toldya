@@ -128,7 +128,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
       height: 90,
       width: 90,
       decoration: BoxDecoration(
-        border: Border.all(color: const Color(0xFF1A1F2E), width: 4),
+        border: Border.all(color: Manset.paper, width: 4),
         shape: BoxShape.circle,
       ),
       child: Stack(
@@ -378,7 +378,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           ),
           decoration: InputDecoration(
             filled: true,
-            fillColor: Colors.white.withValues(alpha: 0.05),
+            fillColor: Manset.tint,
             contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
             hintText: hint,
             hintStyle: TextStyle(
@@ -400,7 +400,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 ? null
                 : Icon(
                     suffixIcon,
-                    color: Colors.white.withValues(alpha: 0.5),
+                    color: Manset.muted,
                     size: 20,
                   ),
           ),
@@ -531,7 +531,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    const saveColor = Color(0xFF2ED573);
+    const saveColor = Manset.ink;
     final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       key: _scaffoldKey,
@@ -539,11 +539,11 @@ class _EditProfilePageState extends State<EditProfilePage> {
       resizeToAvoidBottomInset: true,
       appBar: AppBar(
         backgroundColor: theme.scaffoldBackgroundColor,
-        iconTheme: const IconThemeData(color: Colors.white),
+        iconTheme: const IconThemeData(color: Manset.ink),
         title: Text(
           l10n.editProfile,
           style: const TextStyle(
-            color: Colors.white,
+            color: Manset.ink,
             fontWeight: FontWeight.w700,
             fontSize: 20,
           ),

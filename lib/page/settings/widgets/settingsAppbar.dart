@@ -1,3 +1,4 @@
+import 'package:toldya/helper/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SettingsAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -15,7 +16,7 @@ class SettingsAppBar extends StatelessWidget implements PreferredSizeWidget {
           Text(
             title,
             style: const TextStyle(
-              color: Colors.white,
+              color: Manset.ink,
               fontFamily: 'HelveticaNeue',
               fontWeight: FontWeight.w900,
               fontSize: 20,
@@ -24,13 +25,13 @@ class SettingsAppBar extends StatelessWidget implements PreferredSizeWidget {
           Text(
             subtitle,
             style: TextStyle(
-              color: Colors.grey.shade400,
+              color: Manset.muted,
               fontSize: 18,
             ),
           )
         ],
       ),
-      iconTheme: const IconThemeData(color: Colors.white),
+      iconTheme: const IconThemeData(color: Manset.ink),
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
     );
   }
