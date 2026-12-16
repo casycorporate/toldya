@@ -37,8 +37,9 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      # Hatalar ve uyarılar CI'ı kırar; kalan ~190 info (dosya adları,
-      # async gap'te context kullanımı vb.) K7 kapsamında temizlenecek.
+      # Hatalar ve uyarılar CI'ı kırar. Kalan 71 info yalnızca camelCase
+      # dosya adları (file_names); tasarım PR'ı birleşince toplu yeniden
+      # adlandırılacak, ardından --no-fatal-infos kaldırılabilir.
       - run: flutter analyze --no-fatal-infos
       - run: flutter test
 
