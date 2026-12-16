@@ -2209,4 +2209,18 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get composeCriteriaSourceHint => 'Kaynak linki · isteğe bağlı';
+
+  @override
+  String get statuCancelledRefunded => 'İptal edildi, puanlar iade edildi';
+
+  @override
+  String get resolutionCancelledTitle => 'Tahmin iptal edildi';
+
+  @override
+  String get resolutionCancelledInfo =>
+      'Bu tahmin süresi içinde sonuçlandırılamadığı için iptal edildi. Ayrılan tüm puanlar sahiplerine iade edildi.';
+
+  @override
+  String get resolutionCancelledRefundPending =>
+      'Bu tahmin süresi içinde sonuçlandırılamadığı için iptal edildi. Puanlar iade ediliyor.';
 }

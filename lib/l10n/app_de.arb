@@ -722,5 +722,9 @@
   "disputeDialogTitle": "Ergebnis anfechten",
   "disputeDialogHint": "Warum ist es falsch? Quelle angeben, falls vorhanden (mind. 5 Zeichen)",
   "composeCriteriaHint": "Wie wird es aufgelöst? (z. B. offizielles Ergebnis) · optional",
-  "composeCriteriaSourceHint": "Quellenlink · optional"
+  "composeCriteriaSourceHint": "Quellenlink · optional",
+  "statuCancelledRefunded": "Storniert, Punkte erstattet",
+  "resolutionCancelledTitle": "Vorhersage storniert",
+  "resolutionCancelledInfo": "Diese Vorhersage konnte nicht rechtzeitig aufgelöst werden und wurde storniert. Alle eingesetzten Punkte wurden zurückerstattet.",
+  "resolutionCancelledRefundPending": "Diese Vorhersage konnte nicht rechtzeitig aufgelöst werden und wurde storniert. Die Punkte werden zurückerstattet."
 }

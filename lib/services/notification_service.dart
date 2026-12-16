@@ -95,6 +95,27 @@ class NotificationService {
     await _register();
   }
 
+  /// Çıkışta çağrılır (oturum kapanmadan önce): bu cihazın FID'sini [uid]
+  /// profilinden siler. Aksi halde aynı cihazda sonra giriş yapan hesap,
+  /// önceki kullanıcının bildirimlerini almaya devam ederdi. Profilde başka
+  /// bir cihazın FID'si varsa (kullanıcı oraya da giriş yaptıysa) dokunulmaz.
+  Future<void> clearFidForUser(String uid) async {
+    _lastSavedUid = null;
+    _lastSavedFid = null;
+    final fid = _currentFid;
+    if (uid.isEmpty || fid == null || fid.isEmpty) return;
+    try {
+      final ref = FirebaseDatabase.instance.ref().child('profile').child(uid).child('fcmFid');
+      final snap = await ref.get();
+      if (snap.value?.toString() == fid) {
+        await ref.remove();
+        cprint('FCM FID removed from profile/$uid', event: 'FCM_FID_CLEARED');
+      }
+    } catch (e) {
+      cprint(e, errorIn: 'clearFidForUser');
+    }
+  }
+
   Future<void> _register() async {
     try {
       // Sonuç onRegistered akışından gelir.

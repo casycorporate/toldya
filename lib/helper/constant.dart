@@ -238,6 +238,9 @@ class Statu {
 
   /// Yönetici incelemesinde reddedildi
   static final int statusRejectedByAdmin = 7;
+
+  /// Süresi içinde sonuçlandırılamadı; sunucu iptal etti ve puanları iade etti
+  static final int statusCancelled = 8;
 }
 
 class FeedResult {

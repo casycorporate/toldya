@@ -34,7 +34,8 @@ class _ResolutionPanelState extends State<ResolutionPanel> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final hasCriteria = (m.resolutionCriteria ?? '').trim().isNotEmpty;
-    if (!hasCriteria && !_isResolved) return const SizedBox.shrink();
+    final isCancelled = m.statu == Statu.statusCancelled;
+    if (!hasCriteria && !_isResolved && !isCancelled) return const SizedBox.shrink();
 
     final userId = Provider.of<AuthState>(context, listen: false).userId;
     final children = <Widget>[
@@ -58,7 +59,16 @@ class _ResolutionPanelState extends State<ResolutionPanel> {
       ]);
     }
 
-    if (!_isResolved) {
+    if (isCancelled) {
+      children.addAll([
+        const SizedBox(height: 12),
+        _status(Icons.undo, l10n.resolutionCancelledTitle, MockupDesign.textPrimary),
+        const SizedBox(height: 6),
+        _body(m.refundDone == false
+            ? l10n.resolutionCancelledRefundPending
+            : l10n.resolutionCancelledInfo),
+      ]);
+    } else if (!_isResolved) {
       children.addAll([
         const SizedBox(height: 8),
         Text(

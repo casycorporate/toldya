@@ -2228,4 +2228,18 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get composeCriteriaSourceHint => 'Quellenlink · optional';
+
+  @override
+  String get statuCancelledRefunded => 'Storniert, Punkte erstattet';
+
+  @override
+  String get resolutionCancelledTitle => 'Vorhersage storniert';
+
+  @override
+  String get resolutionCancelledInfo =>
+      'Diese Vorhersage konnte nicht rechtzeitig aufgelöst werden und wurde storniert. Alle eingesetzten Punkte wurden zurückerstattet.';
+
+  @override
+  String get resolutionCancelledRefundPending =>
+      'Diese Vorhersage konnte nicht rechtzeitig aufgelöst werden und wurde storniert. Die Punkte werden zurückerstattet.';
 }

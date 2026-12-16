@@ -45,6 +45,10 @@ class FeedModel {
   String? resolvedAt;
   /// "manual_admin" ya da "ai_agent" (sunucu yazar).
   String? resolutionSource;
+  /// Süre aşımı iptali (sunucu, statu 8): ne zaman, neden ve iade yazıldı mı
+  String? cancelledAt;
+  String? cancelReason;
+  bool? refundDone;
   /// İtiraz penceresinin bittiği an; bu ana kadar puan dağıtılmaz
   String? disputeWindowEndsAt;
   /// null | review | upheld | overturned
@@ -134,6 +138,9 @@ class FeedModel {
     resolutionSourceUrl = map['resolutionSourceUrl']?.toString();
     resolvedAt = map['resolvedAt']?.toString();
     resolutionSource = map['resolutionSource']?.toString();
+    cancelledAt = map['cancelledAt']?.toString();
+    cancelReason = map['cancelReason']?.toString();
+    refundDone = map['refundDone'] == true;
     disputeWindowEndsAt = map['disputeWindowEndsAt']?.toString();
     disputeStatus = map['disputeStatus']?.toString();
     disputeReviewNote = map['disputeReviewNote']?.toString();
