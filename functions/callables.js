@@ -3,6 +3,7 @@ const {
   getDb,
   admin,
   safeString,
+  cleanText,
   deepSanitize,
   sumOfVote,
   getRankMultiplier,
@@ -327,7 +328,7 @@ function registerCallables(functions) {
       stageLog("input_ok", { toldyaId, decision });
 
     const reasonRaw = data?.reason;
-    const reason = reasonRaw == null ? "" : safeString(String(reasonRaw)).trim();
+    const reason = reasonRaw == null ? "" : cleanText(reasonRaw).trim();
 
     const topicInput = data?.topic != null ? safeString(String(data.topic)).trim() : "";
     const endDateInput = data?.endDate != null ? safeString(String(data.endDate)).trim() : "";
