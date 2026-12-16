@@ -140,3 +140,7 @@ exports.onStakeCreated = notifications.onStakeCreated;
 exports.onToldyaRejectedByAdmin = notifications.onToldyaRejectedByAdmin;
 exports.onPredictionCancelled = notifications.onPredictionCancelled;
 exports.onChatMessageCreated = notifications.onChatMessageCreated;
+
+// --- Profil gizliliği: eski sürümün herkese açık yazdığı kişisel alanları taşır ---
+const privacy = require("./privacy");
+Object.assign(exports, privacy.triggers);

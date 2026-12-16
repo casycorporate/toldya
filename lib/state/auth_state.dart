@@ -40,6 +40,17 @@ const List<String> kServerOwnedProfileFields = [
   'isVerified',
 ];
 
+/// Herkese açık `profile/{uid}` yerine yalnızca sahibinin okuyabildiği
+/// `profilePrivate/{uid}` altında tutulan kişisel alanlar
+/// (database.rules.json ve functions/privacy_shared.js ile aynı).
+const List<String> kPrivateProfileFields = [
+  'email',
+  'contact',
+  'dob',
+  'fcmToken',
+  'fcmFid',
+];
+
 class AuthState extends AppState {
   AuthStatus authStatus = AuthStatus.NOT_DETERMINED;
   bool isSignInWithGoogle = false;
@@ -60,6 +71,10 @@ class AuthState extends AppState {
   dabase.DatabaseReference? _mutedPostIdsRef;
   StreamSubscription<DatabaseEvent>? _profileOnValueSub;
   StreamSubscription<DatabaseEvent>? _mutedPostIdsOnValueSub;
+  StreamSubscription<DatabaseEvent>? _privateProfileSub;
+
+  /// `profilePrivate/{uid}` içeriği (e-posta, telefon, doğum tarihi).
+  Map<String, dynamic> _privateProfile = const {};
   List<UserModel>? _profileUserModelList;
   UserModel? _userModel;
   bool? _isAdminCached;
@@ -205,8 +220,11 @@ class AuthState extends AppState {
 
     await safeCancel(_profileOnValueSub);
     await safeCancel(_mutedPostIdsOnValueSub);
+    await safeCancel(_privateProfileSub);
     _profileOnValueSub = null;
     _mutedPostIdsOnValueSub = null;
+    _privateProfileSub = null;
+    _privateProfile = const {};
     _profileQuery = null;
     _mutedPostIdsRef = null;
   }
@@ -236,9 +254,44 @@ class AuthState extends AppState {
         }
         notifyListeners();
       });
+      _privateProfileSub = kDatabase
+          .child('profilePrivate')
+          .child(uid)
+          .onValue
+          .listen((event) => _onPrivateProfileChanged(uid, event));
     } catch (error) {
       cprint(error, errorIn: 'databaseInit');
     }
+  }
+
+  void _onPrivateProfileChanged(String uid, DatabaseEvent event) {
+    final v = event.snapshot.value;
+    _privateProfile = v is Map ? Map<String, dynamic>.from(v) : const {};
+    final m = _userModel;
+    if (m != null && m.userId == uid) _applyPrivateProfile(m);
+
+    // E-posta eksikse Auth'taki adresle tamamla (yalnızca sahibine görünür).
+    final authEmail = user?.uid == uid ? user?.email?.trim() : null;
+    final stored = _privateProfile['email']?.toString().trim() ?? '';
+    if (stored.isEmpty && authEmail != null && authEmail.isNotEmpty) {
+      kDatabase.child('profilePrivate').child(uid).update({'email': authEmail});
+    }
+    notifyListeners();
+  }
+
+  /// `profilePrivate`'taki kişisel alanları modele işler. Henüz taşınmamış eski
+  /// kayıtta değer herkese açık profilden gelir ve korunur.
+  void _applyPrivateProfile(UserModel m) {
+    String? pick(String k) {
+      final v = _privateProfile[k];
+      if (v == null) return null;
+      final s = v.toString();
+      return s.trim().isEmpty ? null : s;
+    }
+
+    m.email = pick('email') ?? m.email;
+    m.contact = pick('contact') ?? m.contact;
+    m.dob = pick('dob') ?? m.dob;
   }
 
   @override
@@ -361,15 +414,7 @@ class AuthState extends AppState {
     return ne('createdAt') || ne('email') || ne('displayName');
   }
 
-  String? _readExistingFcmToken(dynamic raw) {
-    if (raw is Map && raw['fcmToken'] != null) {
-      final s = raw['fcmToken'].toString();
-      return s.trim().isEmpty ? null : s;
-    }
-    return null;
-  }
-
-  /// Google girişinden sonra RTDB profili yoksa veya sadece `fcmToken` vb. hayalet ise tam profil yazar.
+  /// Google girişinden sonra RTDB profili yoksa veya yalnızca lig alanları vb. hayalet ise tam profil yazar.
   /// Auth kullanıcısı eski olsa bile veritabanı silindiyse yeniden bootstrap olur.
   Future<void> ensureGoogleProfileInRtdb(User user) async {
     final creationDiff =
@@ -405,7 +450,6 @@ class AuthState extends AppState {
       rank: AppIcon.defaultRank,
       predictorScore: 0,
       role: Role.defaultRole,
-      fcmToken: _readExistingFcmToken(raw),
     );
 
     if (isBrandNewAuth) {
@@ -452,7 +496,6 @@ class AuthState extends AppState {
       rank: AppIcon.defaultRank,
       predictorScore: 0,
       role: Role.defaultRole,
-      fcmToken: _readExistingFcmToken(raw),
     );
     model.userName = getUserName(id: user.uid, name: model.displayName ?? '');
     model.createdAt = DateTime.now().toUtc().toString();
@@ -529,7 +572,6 @@ class AuthState extends AppState {
         rank: AppIcon.defaultRank,
         predictorScore: 0,
         role: Role.defaultRole,
-        fcmToken: _readExistingFcmToken(raw),
       );
       restored.userName =
           getUserName(id: user.uid, name: restored.displayName ?? '');
@@ -711,6 +753,20 @@ class AuthState extends AppState {
       final v = data.remove(k);
       if (newUser && v != null) defaults[k] = v;
     }
+    // Kişisel alanlar yalnızca sahibinin okuyabildiği profilePrivate'a yazılır;
+    // herkese açık profildeki eski kopyaları (eski sürümden kalma) silinir.
+    final privateData = <String, dynamic>{};
+    for (final k in kPrivateProfileFields) {
+      final v = data[k];
+      // FCM kaydını NotificationService yazar (fcmFid); burada yalnızca temizlenir.
+      if (k != 'fcmToken' && k != 'fcmFid' && v is String && v.trim().isNotEmpty) {
+        privateData[k] = v;
+      }
+      data[k] = null;
+    }
+    if (privateData.isNotEmpty) {
+      kDatabase.child('profilePrivate').child(normalizedUserId).update(privateData);
+    }
     final profileRef = kDatabase.child('profile').child(normalizedUserId);
     profileRef.update(data);
     if (defaults.isNotEmpty) {
@@ -769,8 +825,8 @@ class AuthState extends AppState {
       // Update user in firebase realtime kDatabase
       if (_userModel != null) createUser(_userModel!);
       cprint('UserModel email verification complete');
-      logEvent('email_verification_complete',
-          parameter: {_userModel?.userName ?? '': user!.email ?? ''});
+      // Analytics'e e-posta/ad gönderilmez (kişisel veri).
+      logEvent('email_verification_complete');
     }
   }
 
@@ -810,8 +866,8 @@ class AuthState extends AppState {
         return;
       }
       _userModel?.isVerified = true;
-      logEvent('email_verification_complete',
-          parameter: {_userModel?.userName ?? '': user!.email ?? ''});
+      // Analytics'e e-posta/ad gönderilmez (kişisel veri).
+      logEvent('email_verification_complete');
       if (_userModel != null) {
         createUser(_userModel!);
       }
@@ -862,8 +918,8 @@ class AuthState extends AppState {
     final currentUser = _firebaseAuth.currentUser;
     if (currentUser == null) return;
     _sendEmailVerificationWithToldyaContinueUrl(currentUser).then((_) {
-      logEvent('email_verifcation_sent',
-          parameter: {_userModel?.displayName ?? '': currentUser.email ?? ''});
+      // Analytics'e e-posta/ad gönderilmez (kişisel veri).
+      logEvent('email_verifcation_sent');
       final ctx = scaffoldKey.currentContext;
       if (ctx != null && ctx.mounted) {
         customSnackBar(
@@ -871,8 +927,8 @@ class AuthState extends AppState {
       }
     }).catchError((error) {
       cprint((error as dynamic).message, errorIn: 'sendEmailVerification');
-      logEvent('email_verifcation_block',
-          parameter: {_userModel?.displayName ?? '': currentUser.email ?? ''});
+      // Analytics'e e-posta/ad gönderilmez (kişisel veri).
+      logEvent('email_verifcation_block');
       showLocalizedFirebaseAuthSnackBar(scaffoldKey, error);
     });
   }
@@ -887,8 +943,8 @@ class AuthState extends AppState {
     }
     if (currentUser.emailVerified) return;
     await _sendEmailVerificationWithToldyaContinueUrl(currentUser);
-    logEvent('email_verifcation_sent',
-        parameter: {_userModel?.displayName ?? '': currentUser.email ?? ''});
+    // Analytics'e e-posta/ad gönderilmez (kişisel veri).
+    logEvent('email_verifcation_sent');
   }
 
   /// Check if user's email is verified
@@ -1027,13 +1083,8 @@ class AuthState extends AppState {
 
     final patch = <String, dynamic>{};
 
-    final authEmail = u.email;
-    if ((m.email == null || m.email!.trim().isEmpty) &&
-        authEmail != null &&
-        authEmail.trim().isNotEmpty) {
-      patch['email'] = authEmail.trim();
-      m.email = authEmail.trim();
-    }
+    // E-posta herkese açık profile yazılmaz; eksikse _onPrivateProfileChanged
+    // profilePrivate'a tamamlar.
 
     final authName = u.displayName;
     if ((m.displayName == null || m.displayName!.trim().isEmpty) &&
@@ -1119,6 +1170,7 @@ class AuthState extends AppState {
               .add(UserModel.fromJson(Map<String, dynamic>.from(map as Map)));
           if (user?.uid != null && userProfileId == user!.uid) {
             _userModel = _profileUserModelList!.last;
+            _applyPrivateProfile(_userModel!);
             _userModel!.isVerified = user!.emailVerified;
             if (!user!.emailVerified) {
               reloadUser();
@@ -1200,6 +1252,7 @@ class AuthState extends AppState {
       final updatedUser = UserModel.fromJson(
           Map<String, dynamic>.from(event.snapshot.value as Map));
       if (updatedUser.userId == user!.uid) {
+        _applyPrivateProfile(updatedUser);
         _userModel = updatedUser;
         // Clear cached admin flag so future checks re-read profile/isAdmin.
         _isAdminCached = null;

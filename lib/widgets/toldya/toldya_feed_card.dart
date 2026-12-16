@@ -563,8 +563,8 @@ class _ToldyaDetailBody extends StatelessWidget {
                         minimumSize: Size.zero,
                         padding: EdgeInsets.all(5.0),
                         child: Icon(
-                            (model.favList ?? [])
-                                .any((userId) => userId == authstate.userId)
+                            Provider.of<FeedState>(context)
+                                    .isFavorite(model, authstate.userId)
                                 ? Icons.star
                                 : Icons.star_border,
                             color: AppColor.primary,

@@ -134,6 +134,22 @@
           ".write": "auth != null && auth.uid === $uid",
           ".validate": "newData.isString() && newData.val().length <= 320"
         },
+        "contact": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 50"
+        },
+        "dob": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 50"
+        },
+        "fcmFid": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 512"
+        },
+        "fcmToken": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 4096"
+        },
         "displayName": {
           ".write": "auth != null && auth.uid === $uid",
           ".validate": "newData.isString() && newData.val().length <= 100"
@@ -150,14 +166,6 @@
           ".write": "auth != null && auth.uid === $uid",
           ".validate": "newData.isString() && newData.val().length <= 2000"
         },
-        "contact": {
-          ".write": "auth != null && auth.uid === $uid",
-          ".validate": "newData.isString() && newData.val().length <= 50"
-        },
-        "dob": {
-          ".write": "auth != null && auth.uid === $uid",
-          ".validate": "newData.isString() && newData.val().length <= 50"
-        },
         "bio": {
           ".write": "auth != null && auth.uid === $uid",
           ".validate": "newData.isString() && newData.val().length <= 500"
@@ -173,14 +181,6 @@
         "createdAt": {
           ".write": "auth != null && auth.uid === $uid",
           ".validate": "newData.isString() && newData.val().length <= 64"
-        },
-        "fcmToken": {
-          ".write": "auth != null && auth.uid === $uid",
-          ".validate": "newData.isString() && newData.val().length <= 4096"
-        },
-        "fcmFid": {
-          ".write": "auth != null && auth.uid === $uid",
-          ".validate": "newData.isString() && newData.val().length <= 512"
         },
         "blackList": {
           ".write": "auth != null && auth.uid === $uid",
@@ -253,6 +253,62 @@
     },
     "leagues": {
       ".read": "auth != null"
+    },
+    "profilePrivate": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "email": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 320"
+        },
+        "contact": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 50"
+        },
+        "dob": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 50"
+        },
+        "fcmFid": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 512"
+        },
+        "fcmToken": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 4096"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "userFavorites": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$toldyaId": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.val() === true"
+        }
+      }
+    },
+    "toldyaReports": {
+      ".read": "(auth != null && (root.child('profile').child(auth.uid).child('isAdmin').val() === true || root.child('profile').child(auth.uid).child('isAdmin').val() === 'true' || root.child('profile').child(auth.uid).child('isAdmin').val() === 1))",
+      "$toldyaId": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "(auth != null && auth.uid === $uid) && (!newData.exists() || root.child('toldya').child($toldyaId).exists())",
+          ".validate": "newData.hasChildren(['reason'])",
+          "reason": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 64"
+          },
+          "createdAt": {
+            ".validate": "newData.isString() && newData.val().length <= 64"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
     }
   }
 }
