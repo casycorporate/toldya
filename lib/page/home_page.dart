@@ -230,7 +230,7 @@ class _HomePageState extends State<HomePage> {
       width: 52,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: Manset.ink,
+        color: AppColors.ink,
       ),
       child: Material(
         color: Colors.transparent,
@@ -241,7 +241,7 @@ class _HomePageState extends State<HomePage> {
           child: Center(
             child: Icon(
               Icons.add,
-              color: Manset.paper,
+              color: AppColors.paper,
               size: 26,
             ),
           ),

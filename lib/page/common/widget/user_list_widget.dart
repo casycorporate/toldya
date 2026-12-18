@@ -61,7 +61,7 @@ class UserTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(vertical: 10),
-      color: Manset.paper,
+      color: AppColors.paper,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -110,7 +110,7 @@ class UserTile extends StatelessWidget {
             //       );
             //     }
             //   },
-            //   splashColor: Manset.rule.withAlpha(100),
+            //   splashColor: AppColors.rule.withAlpha(100),
             //   borderRadius: BorderRadius.circular(25),
             //   child: Container(
             //     padding: EdgeInsets.symmetric(
@@ -119,8 +119,8 @@ class UserTile extends StatelessWidget {
             //     ),
             //     decoration: BoxDecoration(
             //       color:
-            //           isFollow ? Manset.ink : Manset.paper,
-            //       border: Border.all(color: Manset.ink, width: 1),
+            //           isFollow ? AppColors.ink : AppColors.paper,
+            //       border: Border.all(color: AppColors.ink, width: 1),
             //       borderRadius: BorderRadius.circular(25),
             //     ),
             //     child: Text(
@@ -128,7 +128,7 @@ class UserTile extends StatelessWidget {
             //           ? 'engellendin'
             //           :isFollow ? 'Takip Ediliyor' : 'Takip Et',
             //       style: TextStyle(
-            //         color: isFollow ? Manset.paper : Colors.blue,
+            //         color: isFollow ? AppColors.paper : Colors.blue,
             //         fontSize: 17,
             //         fontWeight: FontWeight.bold,
             //       ),

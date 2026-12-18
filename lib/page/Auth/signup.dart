@@ -220,7 +220,7 @@ class _SignupState extends State<Signup> {
       textAlign: TextAlign.center,
       text: TextSpan(
         text: 't',
-        style: GoogleFonts.fraunces(
+        style: GoogleFonts.spaceGrotesk(
           fontSize: 30,
           fontWeight: FontWeight.w700,
           color: onSurface,
@@ -271,7 +271,7 @@ class _SignupState extends State<Signup> {
       margin: EdgeInsets.symmetric(vertical: 12),
       decoration: BoxDecoration(
         color: theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(MansetRadius.control),
+        borderRadius: BorderRadius.circular(AppRadius.control),
         border: Border.all(
           color: theme.colorScheme.outline.withValues(alpha: 0.3),
           width: 1,
@@ -293,7 +293,7 @@ class _SignupState extends State<Signup> {
           ),
           border: InputBorder.none,
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(MansetRadius.control),
+            borderRadius: BorderRadius.circular(AppRadius.control),
             borderSide: BorderSide(color: theme.colorScheme.primary, width: 2),
           ),
           contentPadding: EdgeInsets.symmetric(vertical: 16, horizontal: 20),
@@ -308,13 +308,13 @@ class _SignupState extends State<Signup> {
       color: Colors.transparent,
       child: InkWell(
         onTap: _submitForm,
-        borderRadius: BorderRadius.circular(MansetRadius.control),
+        borderRadius: BorderRadius.circular(AppRadius.control),
         child: Container(
           width: MediaQuery.of(context).size.width,
           padding: EdgeInsets.symmetric(vertical: 16),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(MansetRadius.control),
+            borderRadius: BorderRadius.circular(AppRadius.control),
             color: theme.colorScheme.primary,
           ),
           child: Text(

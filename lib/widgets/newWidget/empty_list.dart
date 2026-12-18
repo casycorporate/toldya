@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:toldya/widgets/manset/manset.dart';
+import 'package:toldya/widgets/ui/ui.dart';
 import '../custom_widgets.dart';
 
-/// Liste boş durumu; görünüm [MansetEmptyState] ile ortak.
+/// Liste boş durumu; görünüm [AppEmptyState] ile ortak.
 class EmptyList extends StatelessWidget {
   const EmptyList(this.title, {super.key, this.subTitle = ''});
 
@@ -26,6 +26,6 @@ class NotifyText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MansetEmptyState(title: title, subtitle: subTitle);
+    return AppEmptyState(title: title, subtitle: subTitle);
   }
 }

@@ -42,10 +42,10 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
   bool _isEditMode = false;
 
   // Dark create-prediction spec
-  static const Color _screenBg = Manset.paper;
-  static const Color _cardBg = Manset.surface;
-  static const Color _primary = Manset.ink;
-  static const Color _textColor = Manset.ink;
+  static const Color _screenBg = AppColors.paper;
+  static const Color _cardBg = AppColors.surface;
+  static const Color _primary = AppColors.ink;
+  static const Color _textColor = AppColors.ink;
 
   File? _image;
   late TextEditingController _textEditingController;
@@ -206,7 +206,7 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
           hintText: hint,
           prefixIcon: Icon(icon, size: 18),
           isDense: true,
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(MansetRadius.control)),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.control)),
         );
     return Padding(
       padding: const EdgeInsets.only(top: 12),
@@ -279,7 +279,7 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
           color: _cardBg,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: Manset.rule,
+            color: AppColors.rule,
             width: 1,
           ),
         ),
@@ -316,7 +316,7 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
                     width: 1.1,
                   ),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(MansetRadius.control),
+                    borderRadius: BorderRadius.circular(AppRadius.control),
                   ),
                   backgroundColor: Colors.transparent,
                 ),
@@ -412,7 +412,7 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(AppLocalizations.of(context)!.errorTryAgain),
-            backgroundColor: Manset.danger,
+            backgroundColor: AppColors.danger,
           ),
         );
       }
@@ -555,7 +555,7 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
                   foregroundColor: Colors.white,
                   elevation: 0,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(MansetRadius.control),
+                    borderRadius: BorderRadius.circular(AppRadius.control),
                   ),
                 ),
                 child: Text(
@@ -645,7 +645,7 @@ class _ComposeRetoldya
             fontSize: 14,
             fontWeight: FontWeight.w400,
           ),
-          urlStyle: TextStyle(color: Manset.yes, fontWeight: FontWeight.w400),
+          urlStyle: TextStyle(color: AppColors.yesText, fontWeight: FontWeight.w400),
         ),
       ],
     );
@@ -737,7 +737,7 @@ class _ComposeToldya
                 border: Border(
                   left: BorderSide(
                     width: 2.0,
-                    color: Manset.muted,
+                    color: AppColors.muted,
                   ),
                 ),
               ),
@@ -755,7 +755,7 @@ class _ComposeToldya
                       ),
                       urlStyle: TextStyle(
                         fontSize: 16,
-                        color: Manset.yes,
+                        color: AppColors.yesText,
                         fontWeight: FontWeight.w400,
                       ),
                     ),
@@ -824,7 +824,7 @@ class _ComposeToldya
         color: _ComposeToldyaReplyPageState._cardBg,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: Manset.rule,
+          color: AppColors.rule,
           width: 1,
         ),
       ),
@@ -950,7 +950,7 @@ class _TextField extends StatelessWidget {
               final color = state.isOverLimit
                   ? theme.colorScheme.error
                   : state.isNearLimit
-                      ? Manset.noText
+                      ? AppColors.noText
                       : _ComposeToldyaReplyPageState._textColor.withValues(alpha: 0.7);
               return Padding(
                 padding: const EdgeInsets.only(top: 6),

@@ -29,7 +29,7 @@ class LegalUrlPage extends StatelessWidget {
     final title = type == 'terms' ? l10n.userAgreementRowTitle : l10n.privacyPolicyRowTitle;
 
     return Scaffold(
-      backgroundColor: Manset.paper,
+      backgroundColor: AppColors.paper,
       appBar: SettingsAppBar(
         title: title,
         subtitle: '',
@@ -74,7 +74,7 @@ class LegalUrlPage extends StatelessWidget {
                     backgroundColor: AppNeon.green,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(MansetRadius.control)),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.control)),
                   ),
                   child: Text(l10n.openLegalButton),
                 )

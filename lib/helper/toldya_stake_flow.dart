@@ -42,9 +42,9 @@ void _showStakeHint(BuildContext context, String message) {
       behavior: SnackBarBehavior.floating,
       content: Text(
         message,
-        style: MansetType.body(color: Colors.white, fontSize: 13),
+        style: AppType.body(color: Colors.white, fontSize: 13),
       ),
-      backgroundColor: Manset.ink,
+      backgroundColor: AppColors.ink,
       duration: const Duration(seconds: 3),
       margin: const EdgeInsets.fromLTRB(12, 0, 12, 12),
     ),

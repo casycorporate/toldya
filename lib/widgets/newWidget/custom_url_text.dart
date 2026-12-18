@@ -48,7 +48,7 @@ class UrlText extends StatelessWidget {
             onHashTagPressed: onHashTagPressed,
             text: result.text,
             style:
-                urlStyle ?? TextStyle(color: Manset.yes)));
+                urlStyle ?? TextStyle(color: AppColors.yesText)));
       } else {
         widgets.add(TextSpan(
             text: result.text,

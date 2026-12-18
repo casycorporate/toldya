@@ -219,7 +219,7 @@ class _VerifyEmailPageState extends State<VerifyEmailPage>
           padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
           decoration: BoxDecoration(
             color: theme.colorScheme.surface,
-            borderRadius: BorderRadius.circular(MansetRadius.card),
+            borderRadius: BorderRadius.circular(AppRadius.card),
             border: Border.all(color: AppColor.cardDarkBorder),
           ),
           child: SafeArea(
@@ -370,7 +370,7 @@ class _CheckingView extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
-    final accent = Manset.ink;
+    final accent = AppColors.ink;
     final onSurface = theme.colorScheme.onSurface;
     final muted = onSurface.withValues(alpha: 0.65);
 
@@ -466,7 +466,7 @@ class _SheetActionButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final background =
-        isPrimary ? Manset.ink : theme.colorScheme.surface;
+        isPrimary ? AppColors.ink : theme.colorScheme.surface;
     final foreground = isPrimary
         ? Colors.white
         : theme.colorScheme.onSurface.withValues(alpha: 0.82);
@@ -475,12 +475,12 @@ class _SheetActionButton extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onPressed,
-        borderRadius: BorderRadius.circular(MansetRadius.control),
+        borderRadius: BorderRadius.circular(AppRadius.control),
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
           decoration: BoxDecoration(
             color: background,
-            borderRadius: BorderRadius.circular(MansetRadius.control),
+            borderRadius: BorderRadius.circular(AppRadius.control),
             border: Border.all(
               color: isPrimary ? Colors.transparent : AppColor.cardDarkBorder,
             ),
@@ -580,7 +580,7 @@ class _EmailHintCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
-    final accent = Manset.ink;
+    final accent = AppColors.ink;
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -651,7 +651,7 @@ class _ResendButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
-    final accent = Manset.ink;
+    final accent = AppColors.ink;
 
     final String label = cooldownRemaining > 0
         ? l10n.emailVerifyResendCountdown(cooldownRemaining)
@@ -666,7 +666,7 @@ class _ResendButton extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: enabled ? () => onPressed?.call() : null,
-        borderRadius: BorderRadius.circular(MansetRadius.control),
+        borderRadius: BorderRadius.circular(AppRadius.control),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 220),
           curve: Curves.easeOut,
@@ -675,7 +675,7 @@ class _ResendButton extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: background,
-            borderRadius: BorderRadius.circular(MansetRadius.control),
+            borderRadius: BorderRadius.circular(AppRadius.control),
             border: Border.all(
               color: enabled ? Colors.transparent : AppColor.cardDarkBorder,
               width: 1,
@@ -793,7 +793,7 @@ class _SuccessView extends StatelessWidget {
           Text(
             l10n.emailVerifySuccessTitle,
             textAlign: TextAlign.center,
-            style: MansetType.headline(
+            style: AppType.headline(
               color: onSurface,
               fontSize: 24,
               fontWeight: FontWeight.w800,
@@ -886,7 +886,7 @@ class _EmailVerifiedLandingPageState extends State<EmailVerifiedLandingPage> {
                   child: CircularProgressIndicator(
                     strokeWidth: 3,
                     valueColor:
-                        AlwaysStoppedAnimation<Color>(Manset.ink),
+                        AlwaysStoppedAnimation<Color>(AppColors.ink),
                   ),
                 ),
                 const SizedBox(height: 24),

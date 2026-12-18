@@ -25,7 +25,7 @@ class _ComposeBottomIconWidgetState extends State<ComposeBottomIconWidget> {
 
   @override
   void initState() {
-    wordCountColor = Manset.ink;
+    wordCountColor = AppColors.ink;
     widget.textEditingController.addListener(updateUI);
     super.initState();
   }
@@ -36,11 +36,11 @@ class _ComposeBottomIconWidgetState extends State<ComposeBottomIconWidget> {
       if (widget.textEditingController.text.isNotEmpty) {
         if (widget.textEditingController.text.length > 259 &&
             widget.textEditingController.text.length < 280) {
-          wordCountColor = Manset.noText;
+          wordCountColor = AppColors.noText;
         } else if (widget.textEditingController.text.length >= 280) {
           wordCountColor = Theme.of(context).colorScheme.error;
         } else {
-          wordCountColor = Manset.ink;
+          wordCountColor = AppColors.ink;
         }
       }
     });
@@ -75,7 +75,7 @@ class _ComposeBottomIconWidgetState extends State<ComposeBottomIconWidget> {
                         children: <Widget>[
                           CircularProgressIndicator(
                             value: getToldyaCharLimit(),
-                            backgroundColor: Manset.rule,
+                            backgroundColor: AppColors.rule,
                             valueColor:
                                 AlwaysStoppedAnimation<Color>(wordCountColor),
                           ),

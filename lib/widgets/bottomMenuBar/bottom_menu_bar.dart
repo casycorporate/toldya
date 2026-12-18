@@ -63,7 +63,7 @@ class _BottomMenubarState extends State<BottomMenubar>  with TickerProviderState
       l10n.bottomNavProfile,
     ];
     var state = Provider.of<AppState>(context);
-    final barColor = Manset.paper;
+    final barColor = AppColors.paper;
     return BottomAppBar(
       shape: const CircularNotchedRectangle(),
       notchMargin: 10,
@@ -74,7 +74,7 @@ class _BottomMenubarState extends State<BottomMenubar>  with TickerProviderState
         height: 56,
         decoration: BoxDecoration(
           border: Border(
-            top: BorderSide(color: Manset.ink, width: 1),
+            top: BorderSide(color: AppColors.ink, width: 1),
           ),
         ),
         child: Row(
@@ -104,8 +104,8 @@ class _BottomMenubarState extends State<BottomMenubar>  with TickerProviderState
 
   Widget _navIcon(BuildContext context, AppState state, int index, List<String> labels) {
     final isActive = state.pageIndex == index;
-    final Color activeColor = Manset.ink;
-    final Color inactiveColor = Manset.muted;
+    final Color activeColor = AppColors.ink;
+    final Color inactiveColor = AppColors.muted;
     final color = isActive ? activeColor : inactiveColor;
     final content = Column(
       mainAxisSize: MainAxisSize.min,

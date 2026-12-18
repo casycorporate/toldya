@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/theme.dart';
-import 'package:toldya/widgets/manset/manset.dart';
+import 'package:toldya/widgets/ui/ui.dart';
 
-/// Ortak boş durum içeriği; görünüm [MansetEmptyState] ile ortak.
+/// Ortak boş durum içeriği; görünüm [AppEmptyState] ile ortak.
 class EmptyStateContent extends StatelessWidget {
   const EmptyStateContent({
     super.key,
@@ -24,8 +24,8 @@ class EmptyStateContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Container(
-      color: Manset.paper,
-      child: MansetEmptyState(
+      color: AppColors.paper,
+      child: AppEmptyState(
         title: title ?? l10n.emptyPredictionsDefaultTitle,
         subtitle: subtitle ?? l10n.emptyPredictionsDefaultSubtitle,
         icon: icon ?? Icons.inbox_outlined,
@@ -58,7 +58,7 @@ class EmptyStateScreen extends StatelessWidget {
   final VoidCallback? onNotificationsPressed;
   final VoidCallback? onProfilePressed;
 
-  static const Color _background = Manset.paper;
+  static const Color _background = AppColors.paper;
 
   @override
   Widget build(BuildContext context) {
@@ -74,7 +74,7 @@ class EmptyStateScreen extends StatelessWidget {
         centerTitle: true,
         title: Text(
           AppLocalizations.of(context)!.appTitle,
-          style: MansetType.headline(fontSize: 22, fontWeight: FontWeight.w700),
+          style: AppType.headline(fontSize: 22, fontWeight: FontWeight.w700),
         ),
         actions: [
           IconButton(

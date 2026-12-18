@@ -47,7 +47,7 @@ class GoogleLoginButton extends StatelessWidget {
       }
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(message), backgroundColor: Manset.danger),
+          SnackBar(content: Text(message), backgroundColor: AppColors.danger),
         );
       }
     });
@@ -55,18 +55,18 @@ class GoogleLoginButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const bgColor = Manset.surface;
-    const textColor = Manset.ink;
+    const bgColor = AppColors.surface;
+    const textColor = AppColors.ink;
     return RippleButton(
       onPressed: () => _googleLogin(context),
-      borderRadius: BorderRadius.circular(MansetRadius.control),
+      borderRadius: BorderRadius.circular(AppRadius.control),
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 20, vertical: 14),
         decoration: BoxDecoration(
           color: bgColor,
-          borderRadius: BorderRadius.circular(MansetRadius.control),
+          borderRadius: BorderRadius.circular(AppRadius.control),
           border: Border.all(
-            color: Manset.ruleStrong,
+            color: AppColors.ruleStrong,
             width: 1,
           ),
         ),

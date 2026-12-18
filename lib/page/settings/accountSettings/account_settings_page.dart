@@ -16,7 +16,7 @@ class AccountSettingsPage extends StatelessWidget {
     final authState = Provider.of<AuthState>(context);
     final user = authState.userModel ?? UserModel();
     return Scaffold(
-      backgroundColor: Manset.paper,
+      backgroundColor: AppColors.paper,
       appBar: SettingsAppBar(
         title: AppLocalizations.of(context)!.accountTitle,
         subtitle: user.userName ?? '',

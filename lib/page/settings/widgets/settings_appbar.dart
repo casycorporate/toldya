@@ -15,15 +15,15 @@ class SettingsAppBar extends StatelessWidget implements PreferredSizeWidget {
           SizedBox(height: 5),
           Text(
             title,
-            style: MansetType.headline(fontSize: 22, fontWeight: FontWeight.w700),
+            style: AppType.headline(fontSize: 22, fontWeight: FontWeight.w700),
           ),
           Text(
             subtitle,
-            style: MansetType.label(),
+            style: AppType.label(),
           )
         ],
       ),
-      iconTheme: const IconThemeData(color: Manset.ink),
+      iconTheme: const IconThemeData(color: AppColors.ink),
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
     );
   }

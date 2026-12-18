@@ -1,55 +1,63 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter/services.dart';
 
-/// Tasarım: "Manşet" (2026-12). Açık kâğıt zemin, Fraunces serif başlıklar,
-/// Inter gövde, ince çizgiler; renk yalnızca Evet (mavi) ve Hayır (turuncu).
-/// Eski koyu tema token adları (AppColor.*Dark, MockupDesign) geriye dönük
-/// uyumluluk için duruyor ama artık Manşet değerlerini taşıyor.
+/// Tasarım: "Hızlı" (2026-12). Koyu lacivert zemin, Space Grotesk başlıklar,
+/// Inter gövde, yuvarlak kartlar; Evet mavi, Hayır turuncu, seri amber.
+/// Eski token adları (AppColor.*, MockupDesign, AppNeon) geriye dönük uyumluluk
+/// için duruyor ve bu paletin değerlerini taşıyor.
+///
+/// Ad eşlemesi: `paper` = sayfa zemini, `ink` = en yüksek kontrastlı ön plan
+/// (metin, ana buton dolgusu). Ana buton `ink` dolgu + `paper` yazıdır.
 
-/// Manşet paleti — tek doğruluk kaynağı.
-class Manset {
-  Manset._();
-  /// Zemin (kâğıt)
-  static const Color paper = Color(0xFFF6F3EC);
-  /// Koyu kâğıt (sayfa dışı, ikincil zemin)
-  static const Color paperDeep = Color(0xFFECE7DC);
-  /// Seçim paneli, giriş alanları gibi öne çıkan yüzeyler
-  static const Color surface = Color(0xFFFFFFFF);
-  /// Hafif ton (avatar zemini, pasif chip)
-  static const Color tint = Color(0xFFE7E1D3);
-  /// Mürekkep (ana metin, ana buton)
-  static const Color ink = Color(0xFF1A1712);
-  /// Gövde metni (ana metinden bir ton açık)
-  static const Color inkSoft = Color(0xFF3D372D);
+/// Renk paleti — tek doğruluk kaynağı.
+class AppColors {
+  AppColors._();
+  /// Sayfa zemini (koyu lacivert)
+  static const Color paper = Color(0xFF0E1220);
+  /// En koyu zemin (sayfa dışı, kaplama)
+  static const Color paperDeep = Color(0xFF070A14);
+  /// Kart, sheet, giriş alanı yüzeyi
+  static const Color surface = Color(0xFF1B2136);
+  /// İkinci seviye yüzey (pasif chip, avatar zemini, iz)
+  static const Color tint = Color(0xFF262C42);
+  /// Ön plan (ana metin, ana buton dolgusu)
+  static const Color ink = Color(0xFFF2F4FA);
+  /// Gövde metni
+  static const Color inkSoft = Color(0xFFC9CEE0);
   /// İkincil metin
-  static const Color muted = Color(0xFF5E574A);
+  static const Color muted = Color(0xFFA3AAC2);
   /// İnce ayırıcı çizgi
-  static const Color rule = Color(0xFFD9D1BF);
+  static const Color rule = Color(0xFF262C42);
   /// Belirgin çizgi / kenarlık
-  static const Color ruleStrong = Color(0xFFCFC6B2);
-  /// Evet
-  static const Color yes = Color(0xFF1F4FD1);
-  /// Hayır (dolgu)
-  static const Color no = Color(0xFFC2410C);
-  /// Hayır (kâğıt üstünde metin; 4.5:1 kontrast)
-  static const Color noText = Color(0xFF9A330A);
-  /// Uyarı etiketi zemini (ör. "İtiraz süresinde")
-  static const Color warnBg = Color(0xFFFCE9DF);
-  /// Başarı / yükselme (lig) — kâğıt üstünde okunur yeşil
-  static const Color success = Color(0xFF2E7D32);
+  static const Color ruleStrong = Color(0xFF343B57);
+  /// Evet (dolgu; üstünde beyaz yazı)
+  static const Color yes = Color(0xFF3D6BFF);
+  /// Evet (koyu zemin üstünde metin)
+  static const Color yesText = Color(0xFF8FB0FF);
+  /// Hayır (dolgu; üstünde beyaz yazı)
+  static const Color no = Color(0xFFD9581A);
+  /// Hayır (koyu zemin üstünde metin)
+  static const Color noText = Color(0xFFFF9A5C);
+  /// Uyarı etiketi zemini
+  static const Color warnBg = Color(0xFF3A2618);
+  /// Seri / alev
+  static const Color streak = Color(0xFFFFB27A);
+  /// Başarı / kazanç
+  static const Color success = Color(0xFF5BD98A);
   /// Hata / düşme
-  static const Color danger = Color(0xFFB42318);
+  static const Color danger = Color(0xFFFF6B6B);
 }
 
-/// Manşet tipografisi: başlıklar Fraunces (serif), geri kalan her şey Inter.
+/// Tipografi: başlıklar ve büyük rakamlar Space Grotesk, geri kalan her şey Inter.
 ///
-/// Kural: serif yalnızca başlıklarda ve büyük rakamlarda. Buton, etiket,
-/// alan, gövde ve küçük notlar Inter. Yeni kodda doğrudan GoogleFonts veya
+/// Kural: Space Grotesk yalnızca başlıklarda ve büyük rakamlarda. Buton,
+/// etiket, alan, gövde ve küçük notlar Inter. Yeni kodda doğrudan GoogleFonts veya
 /// fontFamily kullanma; aşağıdaki rollerden birini seç.
-class MansetType {
-  MansetType._();
+class AppType {
+  AppType._();
 
-  /// Serif başlık (soru başlıkları, profil adı, büyük rakamlar).
+  /// Başlık (Space Grotesk) (soru başlıkları, profil adı, büyük rakamlar).
   static TextStyle headline({
     double fontSize = 20,
     FontWeight fontWeight = FontWeight.w600,
@@ -57,10 +65,10 @@ class MansetType {
     double? height,
     double? letterSpacing,
   }) =>
-      GoogleFonts.fraunces(
+      GoogleFonts.spaceGrotesk(
         fontSize: fontSize,
         fontWeight: fontWeight,
-        color: color ?? Manset.ink,
+        color: color ?? AppColors.ink,
         height: height,
         letterSpacing: letterSpacing,
       );
@@ -76,7 +84,7 @@ class MansetType {
       GoogleFonts.inter(
         fontSize: fontSize,
         fontWeight: fontWeight,
-        color: color ?? Manset.inkSoft,
+        color: color ?? AppColors.inkSoft,
         height: height,
         letterSpacing: letterSpacing,
       );
@@ -93,25 +101,25 @@ class MansetType {
 
   /// Bölüm/satır başlığı (liste öğesi adı, ayar başlığı). Inter 15 kalın.
   static TextStyle subtitle({Color? color}) =>
-      body(fontSize: 15, fontWeight: FontWeight.w600, color: color ?? Manset.ink, height: 1.3);
+      body(fontSize: 15, fontWeight: FontWeight.w600, color: color ?? AppColors.ink, height: 1.3);
 
   /// Buton ve sekme etiketi. Inter 15 kalın.
   static TextStyle button({Color? color}) =>
-      body(fontSize: 15, fontWeight: FontWeight.w700, color: color ?? Manset.ink);
+      body(fontSize: 15, fontWeight: FontWeight.w700, color: color ?? AppColors.ink);
 
   /// Küçük etiket / meta (tarih, kullanıcı adı, chip). Inter 13.
   static TextStyle label({Color? color, FontWeight fontWeight = FontWeight.w500}) =>
-      body(fontSize: 13, fontWeight: fontWeight, color: color ?? Manset.muted, height: 1.3);
+      body(fontSize: 13, fontWeight: fontWeight, color: color ?? AppColors.muted, height: 1.3);
 
   /// En küçük not (yardım metni, sayaç). Inter 12.
   static TextStyle caption({Color? color}) =>
-      body(fontSize: 12, fontWeight: FontWeight.w400, color: color ?? Manset.muted, height: 1.35);
+      body(fontSize: 12, fontWeight: FontWeight.w400, color: color ?? AppColors.muted, height: 1.35);
 
   /// Gazete "üst başlığı": büyük harf, aralıklı, bölüm etiketi. Inter 11.
   static TextStyle kicker({Color? color}) => body(
         fontSize: 11,
         fontWeight: FontWeight.w700,
-        color: color ?? Manset.muted,
+        color: color ?? AppColors.muted,
         letterSpacing: 1.1,
       );
 
@@ -122,12 +130,12 @@ class MansetType {
   /// Uygulama geneli metin teması: Inter gövde, Fraunces display/headline/title.
   static TextTheme textTheme(TextTheme base) {
     final inter = GoogleFonts.interTextTheme(base).apply(
-      bodyColor: Manset.ink,
-      displayColor: Manset.ink,
+      bodyColor: AppColors.ink,
+      displayColor: AppColors.ink,
     );
     TextStyle? serif(TextStyle? s) => s == null
         ? null
-        : GoogleFonts.fraunces(textStyle: s, color: Manset.ink);
+        : GoogleFonts.spaceGrotesk(textStyle: s, color: AppColors.ink);
     return inter.copyWith(
       displayLarge: serif(inter.displayLarge),
       displayMedium: serif(inter.displayMedium),
@@ -141,14 +149,14 @@ class MansetType {
 }
 
 /// Köşe ölçeği. Yalnızca bu dört değer kullanılır.
-class MansetRadius {
-  MansetRadius._();
+class AppRadius {
+  AppRadius._();
   /// Buton, giriş alanı, küçük kutu.
-  static const double control = 6.0;
+  static const double control = 14.0;
   /// Etiket/rozet, küçük chip.
-  static const double tag = 8.0;
+  static const double tag = 10.0;
   /// Kart, panel, bottom sheet, diyalog.
-  static const double card = 16.0;
+  static const double card = 20.0;
   /// Hap (avatar halkası, sayaç, segment).
   static const double pill = 999.0;
 }
@@ -162,50 +170,50 @@ const double spacing24 = 24.0;
 const double spacing32 = 32.0;
 
 /// Eski adlar; Manşet köşe ölçeğine eşlendi.
-const double radiusSmall = MansetRadius.control;
-const double radiusMedium = MansetRadius.tag;
-const double radiusCard = MansetRadius.card;
+const double radiusSmall = AppRadius.control;
+const double radiusMedium = AppRadius.tag;
+const double radiusCard = AppRadius.card;
 
 /// Manşet gölgesizdir; eski çağrılar için boş liste.
 List<BoxShadow> shadow = const <BoxShadow>[];
 String get description => '';
 TextStyle get onPrimaryTitleText =>
-    MansetType.body(color: Manset.paper, fontWeight: FontWeight.w600);
-TextStyle get onPrimarySubTitleText => MansetType.body(color: Manset.paper);
-TextStyle get titleStyle => MansetType.body(
-    color: Manset.ink, fontSize: 16, fontWeight: FontWeight.w700);
-TextStyle get subtitleStyle => MansetType.body(
-    color: Manset.muted, fontSize: 14, fontWeight: FontWeight.w600);
-TextStyle get userNameStyle => MansetType.label();
-TextStyle get textStyle14 => MansetType.body(
-    color: Manset.muted, fontSize: 14, fontWeight: FontWeight.w600);
+    AppType.body(color: AppColors.paper, fontWeight: FontWeight.w600);
+TextStyle get onPrimarySubTitleText => AppType.body(color: AppColors.paper);
+TextStyle get titleStyle => AppType.body(
+    color: AppColors.ink, fontSize: 16, fontWeight: FontWeight.w700);
+TextStyle get subtitleStyle => AppType.body(
+    color: AppColors.muted, fontSize: 14, fontWeight: FontWeight.w600);
+TextStyle get userNameStyle => AppType.label();
+TextStyle get textStyle14 => AppType.body(
+    color: AppColors.muted, fontSize: 14, fontWeight: FontWeight.w600);
 
 /// Eski "neon" vurgu adları; Manşet'te kâğıt üstünde okunur tonlara eşlendi.
 class AppNeon {
-  static final Color orange = Manset.no;
-  static final Color cyan = Manset.yes;
-  static final Color green = Manset.success;
-  static final Color red = Manset.danger;
-  static final Color pink = Manset.no;
-  static final Color blue = Manset.yes;
+  static final Color orange = AppColors.no;
+  static final Color cyan = AppColors.yes;
+  static final Color green = AppColors.success;
+  static final Color red = AppColors.danger;
+  static final Color pink = AppColors.no;
+  static final Color blue = AppColors.yes;
 }
 
 class AppColor {
   /// Ana vurgu: Manşet'te mürekkep (turuncu kâğıt üstünde okunmuyordu).
-  static final Color primary = Manset.ink;
-  static final Color secondary = Manset.ink;
-  static final Color darkGrey = Manset.muted;
-  static final Color lightGrey = Manset.ruleStrong;
-  static final Color extraLightGrey = Manset.rule;
-  static final Color extraExtraLightGrey = Manset.paperDeep;
+  static final Color primary = AppColors.ink;
+  static final Color secondary = AppColors.ink;
+  static final Color darkGrey = AppColors.muted;
+  static final Color lightGrey = AppColors.ruleStrong;
+  static final Color extraLightGrey = AppColors.rule;
+  static final Color extraExtraLightGrey = AppColors.paperDeep;
   static final Color white = Color(0xFFffffff);
   // Aşağıdaki "*Dark" adları eski koyu temadan kalma; değerleri Manşet.
-  static final Color surfaceDark = Manset.paper;
-  static final Color cardDark = Manset.paper;
-  static final Color cardDarkBorder = Manset.rule;
-  static final Color textPrimary = Manset.ink;
-  static final Color textPrimaryDark = Manset.ink;
-  static final Color textSecondaryDark = Manset.muted;
+  static final Color surfaceDark = AppColors.paper;
+  static final Color cardDark = AppColors.surface;
+  static final Color cardDarkBorder = AppColors.rule;
+  static final Color textPrimary = AppColors.ink;
+  static final Color textPrimaryDark = AppColors.ink;
+  static final Color textSecondaryDark = AppColors.muted;
 }
 
 /// Koyu tema yok: Manşet açık tema tek tema. Eski çağrılar için false.
@@ -215,16 +223,16 @@ bool get useDarkTheme => false;
 class MockupDesign {
   MockupDesign._();
   // Renkler (Manşet)
-  static const Color background = Manset.paper;
-  static const Color card = Manset.paper;
-  static const Color cardBorder = Manset.rule;
-  static const Color accentOrange = Manset.no;
-  static const Color accentCyan = Manset.yes;
-  static const Color accentLogoBlue = Manset.yes;
-  static const Color textPrimary = Manset.ink;
-  static const Color textSecondary = Manset.muted;
+  static const Color background = AppColors.paper;
+  static const Color card = AppColors.surface;
+  static const Color cardBorder = AppColors.rule;
+  static const Color accentOrange = AppColors.no;
+  static const Color accentCyan = AppColors.yes;
+  static const Color accentLogoBlue = AppColors.yes;
+  static const Color textPrimary = AppColors.ink;
+  static const Color textSecondary = AppColors.muted;
   // Ölçüler
-  static const double cardRadius = 16.0;
+  static const double cardRadius = AppRadius.card;
   static const double cardPadding = 16.0;
   static const double screenPadding = 16.0;
   static const double avatarBorderWidth = 2.0;
@@ -233,41 +241,42 @@ class MockupDesign {
 }
 
 class AppTheme {
-  static ThemeData get apptheme => _lightTheme;
+  static ThemeData get apptheme => _theme;
 
-  /// Manşet açık tema.
-  static final ThemeData _lightTheme = ThemeData(
-    brightness: Brightness.light,
-    scaffoldBackgroundColor: Manset.paper,
-    canvasColor: Manset.paper,
-    primaryColor: Manset.ink,
-    cardColor: Manset.paper,
-    dividerColor: Manset.rule,
-    unselectedWidgetColor: Manset.muted,
-    dividerTheme: DividerThemeData(color: Manset.rule, thickness: 1, space: 1),
+  /// Hızlı koyu tema (tek tema).
+  static final ThemeData _theme = ThemeData(
+    brightness: Brightness.dark,
+    scaffoldBackgroundColor: AppColors.paper,
+    canvasColor: AppColors.paper,
+    primaryColor: AppColors.ink,
+    cardColor: AppColors.surface,
+    dividerColor: AppColors.rule,
+    unselectedWidgetColor: AppColors.muted,
+    dividerTheme: DividerThemeData(color: AppColors.rule, thickness: 1, space: 1),
     bottomSheetTheme: BottomSheetThemeData(
-      backgroundColor: Manset.surface,
-      modalBackgroundColor: Manset.surface,
+      backgroundColor: AppColors.surface,
+      modalBackgroundColor: AppColors.surface,
       surfaceTintColor: Colors.transparent,
     ),
     dialogTheme: DialogThemeData(
-      backgroundColor: Manset.surface,
+      backgroundColor: AppColors.surface,
       surfaceTintColor: Colors.transparent,
     ),
     appBarTheme: AppBarTheme(
-      backgroundColor: Manset.paper,
-      foregroundColor: Manset.ink,
+      backgroundColor: AppColors.paper,
+      foregroundColor: AppColors.ink,
       surfaceTintColor: Colors.transparent,
-      iconTheme: IconThemeData(color: Manset.ink, size: 24),
+      systemOverlayStyle: SystemUiOverlayStyle.light,
+      iconTheme: IconThemeData(color: AppColors.ink, size: 24),
       elevation: 0,
       scrolledUnderElevation: 0,
-      titleTextStyle: GoogleFonts.fraunces(
-        color: Manset.ink,
+      titleTextStyle: GoogleFonts.spaceGrotesk(
+        color: AppColors.ink,
         fontSize: 22,
         fontWeight: FontWeight.w700,
       ),
     ),
-    iconTheme: IconThemeData(color: Manset.ink),
+    iconTheme: IconThemeData(color: AppColors.ink),
     iconButtonTheme: IconButtonThemeData(
       style: IconButton.styleFrom(
         minimumSize: Size(44, 44),
@@ -278,94 +287,94 @@ class AppTheme {
       labelStyle: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700),
       unselectedLabelStyle:
           GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w500),
-      labelColor: Manset.ink,
-      unselectedLabelColor: Manset.muted,
+      labelColor: AppColors.ink,
+      unselectedLabelColor: AppColors.muted,
       labelPadding: EdgeInsets.symmetric(vertical: 12, horizontal: 4),
-      indicatorColor: Manset.ink,
+      indicatorColor: AppColors.ink,
       indicatorSize: TabBarIndicatorSize.label,
-      dividerColor: Manset.rule,
+      dividerColor: AppColors.rule,
     ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(
-      backgroundColor: Manset.ink,
-      foregroundColor: Manset.paper,
+      backgroundColor: AppColors.ink,
+      foregroundColor: AppColors.paper,
       elevation: 0,
       shape: CircleBorder(),
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: Manset.ink,
-        foregroundColor: Manset.paper,
+        backgroundColor: AppColors.ink,
+        foregroundColor: AppColors.paper,
         elevation: 0,
         minimumSize: Size(44, 48),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(MansetRadius.control)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.control)),
         textStyle: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        foregroundColor: Manset.ink,
-        side: BorderSide(color: Manset.ruleStrong),
+        foregroundColor: AppColors.ink,
+        side: BorderSide(color: AppColors.ruleStrong),
         minimumSize: Size(44, 44),
         textStyle: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(MansetRadius.control)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.control)),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
-        foregroundColor: Manset.yes,
+        foregroundColor: AppColors.yesText,
         textStyle: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600),
       ),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: Manset.surface,
-      hintStyle: TextStyle(color: Manset.muted),
+      fillColor: AppColors.surface,
+      hintStyle: TextStyle(color: AppColors.muted),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(6),
-        borderSide: BorderSide(color: Manset.ruleStrong),
+        borderRadius: BorderRadius.circular(AppRadius.control),
+        borderSide: BorderSide(color: AppColors.ruleStrong),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(6),
-        borderSide: BorderSide(color: Manset.ruleStrong),
+        borderRadius: BorderRadius.circular(AppRadius.control),
+        borderSide: BorderSide(color: AppColors.ruleStrong),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(6),
-        borderSide: BorderSide(color: Manset.ink, width: 1.5),
+        borderRadius: BorderRadius.circular(AppRadius.control),
+        borderSide: BorderSide(color: AppColors.ink, width: 1.5),
       ),
     ),
     chipTheme: ChipThemeData(
-      backgroundColor: Manset.paper,
-      selectedColor: Manset.ink,
-      side: BorderSide(color: Manset.ruleStrong),
+      backgroundColor: AppColors.paper,
+      selectedColor: AppColors.ink,
+      side: BorderSide(color: AppColors.ruleStrong),
       shape: StadiumBorder(),
-      labelStyle: GoogleFonts.inter(fontSize: 13, color: Manset.ink),
+      labelStyle: GoogleFonts.inter(fontSize: 13, color: AppColors.ink),
     ),
     snackBarTheme: SnackBarThemeData(
-      backgroundColor: Manset.ink,
-      contentTextStyle: GoogleFonts.inter(color: Manset.paper),
+      backgroundColor: AppColors.ink,
+      contentTextStyle: GoogleFonts.inter(color: AppColors.paper),
       behavior: SnackBarBehavior.floating,
     ),
-    progressIndicatorTheme: ProgressIndicatorThemeData(color: Manset.ink),
+    progressIndicatorTheme: ProgressIndicatorThemeData(color: AppColors.ink),
     switchTheme: SwitchThemeData(
       thumbColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? Manset.paper : Manset.muted),
+          (s) => s.contains(WidgetState.selected) ? AppColors.paper : AppColors.muted),
       trackColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? Manset.yes : Manset.tint),
+          (s) => s.contains(WidgetState.selected) ? AppColors.yes : AppColors.tint),
     ),
-    colorScheme: ColorScheme.light(
-      primary: Manset.ink,
-      onPrimary: Manset.paper,
-      secondary: Manset.yes,
+    colorScheme: ColorScheme.dark(
+      primary: AppColors.ink,
+      onPrimary: AppColors.paper,
+      secondary: AppColors.yes,
       onSecondary: Colors.white,
-      tertiary: Manset.no,
+      tertiary: AppColors.no,
       onTertiary: Colors.white,
-      surface: Manset.paper,
-      onSurface: Manset.ink,
-      onSurfaceVariant: Manset.muted,
-      surfaceContainerHighest: Manset.tint,
-      outline: Manset.ruleStrong,
-      outlineVariant: Manset.rule,
-      error: Manset.danger,
+      surface: AppColors.paper,
+      onSurface: AppColors.ink,
+      onSurfaceVariant: AppColors.muted,
+      surfaceContainerHighest: AppColors.tint,
+      outline: AppColors.ruleStrong,
+      outlineVariant: AppColors.rule,
+      error: AppColors.danger,
       onError: Colors.white,
     ),
   );

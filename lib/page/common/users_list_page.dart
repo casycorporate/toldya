@@ -27,7 +27,7 @@ class UsersListPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Manset.paper,
+      backgroundColor: AppColors.paper,
       appBar: CustomAppBar(
           isBackButton: true,
           title: customTitleText(pageTitle),

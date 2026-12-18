@@ -87,7 +87,7 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
         Text(
           l10n.forgotPasswordTitle,
           textAlign: TextAlign.center,
-          style: MansetType.headline(
+          style: AppType.headline(
             color: theme.colorScheme.onSurface,
             fontSize: 24,
             fontWeight: FontWeight.w800,
@@ -147,7 +147,7 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
         Text(
           l10n.forgotPasswordSentTitle,
           textAlign: TextAlign.center,
-          style: MansetType.headline(
+          style: AppType.headline(
             color: theme.colorScheme.onSurface,
             fontSize: 24,
             fontWeight: FontWeight.w800,
@@ -238,7 +238,7 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
       onTap: () {
         if (Navigator.canPop(context)) Navigator.pop(context);
       },
-      borderRadius: BorderRadius.circular(MansetRadius.card),
+      borderRadius: BorderRadius.circular(AppRadius.card),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10),
         child: Row(
@@ -270,7 +270,7 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
       margin: const EdgeInsets.symmetric(vertical: 8),
       decoration: BoxDecoration(
         color: theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(MansetRadius.control),
+        borderRadius: BorderRadius.circular(AppRadius.control),
         border: Border.all(color: AppColor.cardDarkBorder),
       ),
       child: TextField(
@@ -291,7 +291,7 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
           ),
           border: InputBorder.none,
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(MansetRadius.control),
+            borderRadius: BorderRadius.circular(AppRadius.control),
             borderSide: BorderSide(color: theme.colorScheme.primary, width: 2),
           ),
           contentPadding:
@@ -326,13 +326,13 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(MansetRadius.control),
+        borderRadius: BorderRadius.circular(AppRadius.control),
         child: Container(
           width: double.infinity,
           padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 18),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(MansetRadius.control),
+            borderRadius: BorderRadius.circular(AppRadius.control),
             color: theme.colorScheme.primary,
           ),
           child: Row(
@@ -383,13 +383,13 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(MansetRadius.control),
+        borderRadius: BorderRadius.circular(AppRadius.control),
         child: Container(
           width: double.infinity,
           padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 18),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(MansetRadius.control),
+            borderRadius: BorderRadius.circular(AppRadius.control),
             color: theme.colorScheme.surface,
             border: Border.all(color: AppColor.cardDarkBorder),
           ),

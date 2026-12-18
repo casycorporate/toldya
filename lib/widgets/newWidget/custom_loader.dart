@@ -52,7 +52,7 @@ class CustomLoader {
 
   CustomScreenLoader buildLoader(BuildContext context, {Color? backgroundColor}) {
     // Manşet: ekranı kâğıt tonunda örten yarı saydam perde.
-    final bg = backgroundColor ?? Manset.paper.withValues(alpha: 0.8);
+    final bg = backgroundColor ?? AppColors.paper.withValues(alpha: 0.8);
     var height = 150.0;
     return CustomScreenLoader(
       height: height,
@@ -68,14 +68,14 @@ class CustomScreenLoader extends StatelessWidget {
   final double width;
   const CustomScreenLoader({
     super.key,
-    this.backgroundColor = Manset.paper,
+    this.backgroundColor = AppColors.paper,
     this.height = 30,
     this.width = 30,
   });
 
   @override
   Widget build(BuildContext context) {
-    const indicatorColor = Manset.ink;
+    const indicatorColor = AppColors.ink;
     return Container(
       color: backgroundColor,
       child: Container(

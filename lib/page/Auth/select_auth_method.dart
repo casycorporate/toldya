@@ -33,13 +33,13 @@ class _WelcomePageState extends State<WelcomePage> {
             ),
           );
         },
-        borderRadius: BorderRadius.circular(MansetRadius.control),
+        borderRadius: BorderRadius.circular(AppRadius.control),
         child: Container(
           width: MediaQuery.of(context).size.width,
           padding: EdgeInsets.symmetric(vertical: 16),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(MansetRadius.control),
+            borderRadius: BorderRadius.circular(AppRadius.control),
             color: theme.colorScheme.primary,
           ),
           child: Text(
@@ -70,13 +70,13 @@ class _WelcomePageState extends State<WelcomePage> {
             ),
           );
         },
-        borderRadius: BorderRadius.circular(MansetRadius.control),
+        borderRadius: BorderRadius.circular(AppRadius.control),
         child: Container(
           width: MediaQuery.of(context).size.width,
           padding: EdgeInsets.symmetric(vertical: 16),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(MansetRadius.control),
+            borderRadius: BorderRadius.circular(AppRadius.control),
             border: Border.all(
               color: theme.colorScheme.primary,
               width: 2,
@@ -134,7 +134,7 @@ class _WelcomePageState extends State<WelcomePage> {
           textAlign: TextAlign.center,
           text: TextSpan(
             text: 't',
-            style: GoogleFonts.fraunces(
+            style: GoogleFonts.spaceGrotesk(
               fontSize: 42,
               fontWeight: FontWeight.w700,
               color: onSurface,
@@ -173,7 +173,7 @@ class _WelcomePageState extends State<WelcomePage> {
   //     width: MediaQuery.of(context).size.width,
   //     child: FlatButton(
   //       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
-  //       color: Manset.ink,
+  //       color: AppColors.ink,
   //       onPressed: () {
   //         var state = Provider.of<AuthState>(context,listen: false);
   //         Navigator.push(
@@ -270,7 +270,7 @@ class _WelcomePageState extends State<WelcomePage> {
   //                   child: TitleText(
   //                     ' Giriş',
   //                     fontSize: 14,
-  //                     color: Manset.ink,
+  //                     color: AppColors.ink,
   //                     fontWeight: FontWeight.w300,
   //                   ),
   //                 ),

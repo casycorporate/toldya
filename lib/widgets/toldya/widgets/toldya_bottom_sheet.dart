@@ -14,13 +14,13 @@ import 'package:toldya/state/feed_state.dart';
 import 'package:toldya/widgets/custom_widgets.dart';
 import 'package:provider/provider.dart';
 
-const Color _kToldyaSheetBackground = Manset.surface;
+const Color _kToldyaSheetBackground = AppColors.surface;
 
 class ToldyaBottomSheet {
   Widget toldyaOptionIcon(BuildContext context,
       {required FeedModel model, required ToldyaType type, required GlobalKey<ScaffoldState> scaffoldKey}) {
     return customInkWell(
-        radius: BorderRadius.circular(MansetRadius.card),
+        radius: BorderRadius.circular(AppRadius.card),
         context: context,
         onPressed: () {
           _openbottomSheet(context,
@@ -57,7 +57,7 @@ class ToldyaBottomSheet {
             color: _sheetBackground,
             // Manşet: köşesiz, üstte kalın mürekkep çizgi (radius + tek kenar
             // border Flutter'da birlikte kullanılamıyor).
-            border: Border(top: BorderSide(color: Manset.ink, width: 2)),
+            border: Border(top: BorderSide(color: AppColors.ink, width: 2)),
           ),
           child: SafeArea(
             top: false,
@@ -94,7 +94,7 @@ class ToldyaBottomSheet {
             color: _sheetBackground,
             // Manşet: köşesiz, üstte kalın mürekkep çizgi (radius + tek kenar
             // border Flutter'da birlikte kullanılamıyor).
-            border: Border(top: BorderSide(color: Manset.ink, width: 2)),
+            border: Border(top: BorderSide(color: AppColors.ink, width: 2)),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -104,8 +104,8 @@ class ToldyaBottomSheet {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Manset.ruleStrong,
-                  borderRadius: BorderRadius.circular(MansetRadius.card),
+                  color: AppColors.ruleStrong,
+                  borderRadius: BorderRadius.circular(AppRadius.card),
                 ),
               ),
               SizedBox(height: 16),
@@ -132,7 +132,7 @@ class ToldyaBottomSheet {
       children: <Widget>[
         Text(
           model.description ?? AppLocalizations.of(context)!.prediction,
-          style: MansetType.headline(
+          style: AppType.headline(
             fontSize: 20,
             fontWeight: FontWeight.w600,
             color: textPrimary,
@@ -152,8 +152,8 @@ class ToldyaBottomSheet {
     );
   }
 
-  static const Color _contentDestructiveColor = Manset.danger;
-  static const Color _contentSheetBackground = Manset.surface;
+  static const Color _contentDestructiveColor = AppColors.danger;
+  static const Color _contentSheetBackground = AppColors.surface;
 }
 
 class _ToldyaActionSheetContent extends StatefulWidget {
@@ -233,7 +233,7 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
       if (mounted) {
         final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.errorGeneric), backgroundColor: Manset.danger),
+          SnackBar(content: Text(l10n.errorGeneric), backgroundColor: AppColors.danger),
         );
       }
     } finally {
@@ -274,8 +274,8 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
                   width: 40,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: Manset.ruleStrong,
-                    borderRadius: BorderRadius.circular(MansetRadius.card),
+                    color: AppColors.ruleStrong,
+                    borderRadius: BorderRadius.circular(AppRadius.card),
                   ),
                 ),
                 SizedBox(height: 8),
@@ -337,7 +337,7 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
     } catch (_) {
       final l10n = AppLocalizations.of(context)!;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.errorGeneric), backgroundColor: Manset.danger),
+        SnackBar(content: Text(l10n.errorGeneric), backgroundColor: AppColors.danger),
       );
     }
   }
@@ -360,7 +360,7 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
         ScaffoldMessenger.of(widget.parentContext).showSnackBar(
           SnackBar(
             content: Text(AppLocalizations.of(widget.parentContext)!.errorDeleteFailed),
-            backgroundColor: Manset.danger,
+            backgroundColor: AppColors.danger,
           ),
         );
       }
@@ -424,8 +424,8 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
           width: 40,
           height: 4,
           decoration: BoxDecoration(
-            color: Manset.ruleStrong,
-            borderRadius: BorderRadius.circular(MansetRadius.card),
+            color: AppColors.ruleStrong,
+            borderRadius: BorderRadius.circular(AppRadius.card),
           ),
         ),
         SizedBox(height: 8),
@@ -516,8 +516,8 @@ class SliderInNavigationBar extends StatefulWidget {
 }
 
 class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
-  static const Color _neonYes = Manset.yes;
-  static const Color _neonNo = Manset.no;
+  static const Color _neonYes = AppColors.yes;
+  static const Color _neonNo = AppColors.no;
 
   late TextEditingController _amountController;
   late _StakeSide _side;
@@ -714,7 +714,7 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
               alignment: Alignment.center,
               // Manşet: gönder butonu mürekkep; taraf rengi seçim düğmelerinde.
               decoration: BoxDecoration(
-                color: busy ? Manset.muted : Manset.ink,
+                color: busy ? AppColors.muted : AppColors.ink,
                 borderRadius: BorderRadius.circular(6),
               ),
               child: busy
@@ -722,7 +722,7 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                       width: 24,
                       height: 24,
                       child: CircularProgressIndicator(
-                          strokeWidth: 2.5, color: Manset.paper),
+                          strokeWidth: 2.5, color: AppColors.paper),
                     )
                   : Text(
                       _side == _StakeSide.yes
@@ -731,7 +731,7 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
-                        color: Manset.paper,
+                        color: AppColors.paper,
                       ),
                     ),
             ),
@@ -755,7 +755,7 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                       Text(
                         _inlineError!,
                         style: const TextStyle(
-                          color: Manset.danger,
+                          color: AppColors.danger,
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                         ),
@@ -845,7 +845,7 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                       ),
                       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                       textAlign: TextAlign.center,
-                      style: MansetType.headline(
+                      style: AppType.headline(
                         fontSize: 40,
                         fontWeight: FontWeight.w600,
                         height: 1.1,
@@ -853,10 +853,10 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                       textInputAction: TextInputAction.done,
                       decoration: InputDecoration(
                         filled: true,
-                        fillColor: Manset.paper,
+                        fillColor: AppColors.paper,
                         hintText: '0',
-                        hintStyle: MansetType.headline(
-                          color: Manset.ruleStrong,
+                        hintStyle: AppType.headline(
+                          color: AppColors.ruleStrong,
                           fontSize: 40,
                           fontWeight: FontWeight.w600,
                         ),
@@ -886,7 +886,7 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                         child: Text(
                           l10n.tokenInsufficient,
                           style: const TextStyle(
-                              color: Manset.danger, fontSize: 12),
+                              color: AppColors.danger, fontSize: 12),
                           textAlign: TextAlign.center,
                         ),
                       ),
@@ -918,7 +918,7 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                                   color: surfaceColor,
                                   borderRadius: BorderRadius.circular(999),
                                   border:
-                                      Border.all(color: Manset.ruleStrong),
+                                      Border.all(color: AppColors.ruleStrong),
                                 ),
                                 child: Text(
                                   '+$add',
@@ -948,7 +948,7 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 18, vertical: 12),
                               decoration: BoxDecoration(
-                                color: Manset.ink,
+                                color: AppColors.ink,
                                 borderRadius: BorderRadius.circular(999),
                               ),
                               child: Text(
@@ -956,7 +956,7 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                                 style: TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w700,
-                                  color: Manset.paper,
+                                  color: AppColors.paper,
                                 ),
                               ),
                             ),
@@ -974,7 +974,7 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
                           color: estRounded != null
-                              ? Manset.ink
+                              ? AppColors.ink
                               : textSecondary,
                         ),
                         textAlign: TextAlign.center,
@@ -1021,12 +1021,12 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
           alignment: Alignment.center,
           // Manşet: seçili taraf dolu renk, diğeri beyaz + ince kenarlık.
           decoration: BoxDecoration(
-            color: active && enabled ? neon : Manset.surface,
+            color: active && enabled ? neon : AppColors.surface,
             borderRadius: BorderRadius.circular(6),
             border: Border.all(
               color: active && enabled
                   ? neon
-                  : (enabled ? Manset.ruleStrong : Manset.rule),
+                  : (enabled ? AppColors.ruleStrong : AppColors.rule),
               width: 2,
             ),
           ),
@@ -1039,8 +1039,8 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
                   color: !enabled
-                      ? Manset.ruleStrong
-                      : (active ? Colors.white : Manset.ink),
+                      ? AppColors.ruleStrong
+                      : (active ? Colors.white : AppColors.ink),
                 ),
               ),
               const SizedBox(height: 2),
@@ -1050,8 +1050,8 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                   color: !enabled
-                      ? Manset.ruleStrong
-                      : (active ? Colors.white : Manset.muted),
+                      ? AppColors.ruleStrong
+                      : (active ? Colors.white : AppColors.muted),
                 ),
               ),
             ],

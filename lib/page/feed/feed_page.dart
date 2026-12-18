@@ -86,7 +86,7 @@ class _FeedPage extends State<FeedPage> {
   // Widget build(BuildContext context) {
   //   return Scaffold(
   //     floatingActionButton: _floatingActionButton(context),
-  //     backgroundColor: Manset.paper,
+  //     backgroundColor: AppColors.paper,
   //     body: SafeArea(
   //       child: Container(
   //         height: fullHeight(context),
@@ -191,7 +191,7 @@ class _FeedPage extends State<FeedPage> {
                 scrolledUnderElevation: 0,
                 leading: IconButton(
                   icon: Icon(Icons.menu_rounded),
-                  color: Manset.ink,
+                  color: AppColors.ink,
                   onPressed: () {
                     widget.scaffoldKey?.currentState?.openDrawer();
                   },
@@ -200,22 +200,22 @@ class _FeedPage extends State<FeedPage> {
                   height: 38,
                   margin: EdgeInsets.only(right: 8),
                   decoration: BoxDecoration(
-                    color: Manset.surface,
+                    color: AppColors.surface,
                     borderRadius: BorderRadius.circular(6),
-                    border: Border.all(color: Manset.ruleStrong),
+                    border: Border.all(color: AppColors.ruleStrong),
                   ),
                   child: TextField(
                     controller: textController,
                     onChanged: (_) => setState(() {}),
-                    style: TextStyle(color: Manset.ink, fontSize: 15),
+                    style: TextStyle(color: AppColors.ink, fontSize: 15),
                     decoration: InputDecoration(
                       border: InputBorder.none,
                       hintText: AppLocalizations.of(context)!.searchHint,
-                      hintStyle: TextStyle(color: Manset.muted),
+                      hintStyle: TextStyle(color: AppColors.muted),
                       prefixIcon: Icon(
                         Icons.search_rounded,
                         size: 22,
-                        color: Manset.muted,
+                        color: AppColors.muted,
                       ),
                       // Tema genelindeki dolgulu/kenarlıklı input stilini burada kapat.
                       filled: false,
@@ -236,7 +236,7 @@ class _FeedPage extends State<FeedPage> {
                       builder: (context, notifState, _) {
                         final unreadCount = notifState.unreadCount;
                         final child = IconButton(
-                          icon: Icon(Icons.notifications_none, color: Manset.ink, size: 24),
+                          icon: Icon(Icons.notifications_none, color: AppColors.ink, size: 24),
                           onPressed: () => Navigator.pushNamed(context, '/NotificationFeedPage'),
                           tooltip: AppLocalizations.of(context)!.notificationsTitle,
                         );
@@ -245,7 +245,7 @@ class _FeedPage extends State<FeedPage> {
                           isLabelVisible: true,
                           label: Text(unreadCount > 99 ? '99+' : '$unreadCount'),
                           smallSize: 8,
-                          backgroundColor: Manset.no,
+                          backgroundColor: AppColors.no,
                           child: child,
                         );
                       },
@@ -288,7 +288,7 @@ class _FeedPage extends State<FeedPage> {
                                   }
                                   setState(() {});
                                 },
-                                icon: Icon(Icons.more_vert, color: Manset.ink),
+                                icon: Icon(Icons.more_vert, color: AppColors.ink),
                                 itemBuilder: (BuildContext context) {
                                   return choices.map((Choice choice) {
                                     return PopupMenuItem<Choice>(
@@ -310,8 +310,8 @@ class _FeedPage extends State<FeedPage> {
                               icon: Icon(
                                 Icons.history,
                                 color: statu == Statu.statusLive
-                                    ? Manset.muted
-                                    : Manset.yes,
+                                    ? AppColors.muted
+                                    : AppColors.yes,
                               ),
                             );
                           },
@@ -326,12 +326,12 @@ class _FeedPage extends State<FeedPage> {
                 pinned: true,
                 delegate: _SliverTabBarDelegate(
                   TabBar(
-                    indicatorColor: Manset.ink,
+                    indicatorColor: AppColors.ink,
                     indicatorWeight: 2,
                     indicatorSize: TabBarIndicatorSize.label,
-                    dividerColor: Manset.rule,
-                    unselectedLabelColor: Manset.muted,
-                    labelColor: Manset.ink,
+                    dividerColor: AppColors.rule,
+                    unselectedLabelColor: AppColors.muted,
+                    labelColor: AppColors.ink,
                     tabAlignment: TabAlignment.start,
                     unselectedLabelStyle: GoogleFonts.inter(
                       fontSize: 14,
@@ -445,7 +445,7 @@ class _FeedPage extends State<FeedPage> {
                                 child: Container(
                                   decoration: BoxDecoration(
                                     border: Border(
-                                      bottom: BorderSide(color: Manset.rule, width: 1),
+                                      bottom: BorderSide(color: AppColors.rule, width: 1),
                                     ),
                                   ),
                                   padding: EdgeInsets.symmetric(vertical: 18),
@@ -535,10 +535,10 @@ class _SliverTabBarDelegate extends SliverPersistentHeaderDelegate {
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
     return Container(
       decoration: BoxDecoration(
-        color: Manset.paper,
+        color: AppColors.paper,
         border: Border(
-          top: BorderSide(color: Manset.ink, width: 2),
-          bottom: BorderSide(color: Manset.rule, width: 1),
+          top: BorderSide(color: AppColors.ink, width: 2),
+          bottom: BorderSide(color: AppColors.rule, width: 1),
         ),
       ),
       child: tabBar,

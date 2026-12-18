@@ -86,7 +86,7 @@ class PredictionCardMockup extends StatelessWidget {
                                       style: TextStyle(
                                         fontSize: 13,
                                         fontWeight: FontWeight.w600,
-                                        color: Manset.ink,
+                                        color: AppColors.ink,
                                       ),
                                       overflow: TextOverflow.ellipsis,
                                     ),
@@ -98,7 +98,7 @@ class PredictionCardMockup extends StatelessWidget {
                                 topicLabel,
                                 style: TextStyle(
                                   fontSize: 12,
-                                  color: Manset.muted,
+                                  color: AppColors.muted,
                                 ),
                               ),
                             ],
@@ -123,16 +123,16 @@ class PredictionCardMockup extends StatelessWidget {
             UrlText(
               text: model.description,
               onHashTagPressed: (_) {},
-              style: MansetType.headline(
+              style: AppType.headline(
                 fontSize: 22,
                 height: 1.2,
                 fontWeight: FontWeight.w600,
               ),
-              urlStyle: MansetType.headline(
+              urlStyle: AppType.headline(
                 fontSize: 22,
                 height: 1.2,
                 fontWeight: FontWeight.w600,
-                color: Manset.yes,
+                color: AppColors.yesText,
               ),
             ),
           ],
@@ -166,7 +166,7 @@ class PredictionCardMockup extends StatelessWidget {
                   '🪙 ${AppLocalizations.of(context)!.amountPlayed(kmbGenerator(total))}',
                   style: TextStyle(
                     fontSize: 12,
-                    color: Manset.muted,
+                    color: AppColors.muted,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -180,7 +180,7 @@ class PredictionCardMockup extends StatelessWidget {
                       ? Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Icons.circle, size: 8, color: Manset.no)
+                            Icon(Icons.circle, size: 8, color: AppColors.no)
                                 .animate(onPlay: (c) => c.repeat(reverse: true))
                                 .fadeIn(duration: 600.ms)
                                 .fadeOut(duration: 600.ms),
@@ -190,7 +190,7 @@ class PredictionCardMockup extends StatelessWidget {
                                 '${AppLocalizations.of(context)!.liveLabel} • ${AppLocalizations.of(context)!.timeLeftLabel}: $countdownLong',
                                 style: TextStyle(
                                   fontSize: 12,
-                                  color: Manset.muted,
+                                  color: AppColors.muted,
                                 ),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
@@ -205,7 +205,7 @@ class PredictionCardMockup extends StatelessWidget {
                               : AppLocalizations.of(context)!.predictionEnded,
                           style: TextStyle(
                             fontSize: 12,
-                            color: Manset.muted,
+                            color: AppColors.muted,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -230,8 +230,8 @@ class PredictionCardMockup extends StatelessWidget {
         padding: EdgeInsets.all(2),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: Manset.tint,
-          border: Border.all(color: Manset.ruleStrong, width: 1),
+          color: AppColors.tint,
+          border: Border.all(color: AppColors.ruleStrong, width: 1),
         ),
         child: ClipOval(
           child: Container(

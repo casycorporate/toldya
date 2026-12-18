@@ -99,7 +99,7 @@ class _ProfilePageState extends State<ProfilePage>
       pinned: true,
       elevation: 0,
       backgroundColor: Colors.transparent,
-      iconTheme: IconThemeData(color: Manset.ink),
+      iconTheme: IconThemeData(color: AppColors.ink),
       leading: widget.isTabContent
           ? IconButton(
               icon: Icon(Icons.arrow_back_rounded),
@@ -315,12 +315,12 @@ class _ProfilePageState extends State<ProfilePage>
                     isScrollable: true,
                     tabAlignment: TabAlignment.start,
                     indicator: UnderlineTabIndicator(
-                      borderSide: BorderSide(width: 2, color: Manset.ink),
+                      borderSide: BorderSide(width: 2, color: AppColors.ink),
                     ),
                     indicatorSize: TabBarIndicatorSize.label,
-                    labelColor: Manset.ink,
-                    unselectedLabelColor: Manset.muted,
-                    dividerColor: Manset.rule,
+                    labelColor: AppColors.ink,
+                    unselectedLabelColor: AppColors.muted,
+                    dividerColor: AppColors.rule,
                     labelStyle: TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
                     unselectedLabelStyle: TextStyle(fontSize: 14),
                     tabs: <Widget>[
@@ -398,7 +398,7 @@ class _ProfilePageState extends State<ProfilePage>
                 onTap: onAvatarTap,
                 child: CircleAvatar(
                   radius: 44,
-                  backgroundColor: Manset.tint,
+                  backgroundColor: AppColors.tint,
                   child: ClipOval(
                     child: customProfileImage(
                       context,
@@ -417,7 +417,7 @@ class _ProfilePageState extends State<ProfilePage>
                   Flexible(
                     child: Text(
                       user.displayName ?? '',
-                      style: MansetType.headline(
+                      style: AppType.headline(
                         fontSize: 26,
                         fontWeight: FontWeight.w700,
                       ),
@@ -427,7 +427,7 @@ class _ProfilePageState extends State<ProfilePage>
                   ),
                   if ((user.currentStreak ?? 0) >= 3) ...[
                     SizedBox(width: 6),
-                    Icon(Icons.local_fire_department, size: 22, color: Manset.no),
+                    Icon(Icons.local_fire_department, size: 22, color: AppColors.no),
                   ],
                   if (hasXp) ...[
                     SizedBox(width: 8),
@@ -441,7 +441,7 @@ class _ProfilePageState extends State<ProfilePage>
               SizedBox(height: 2),
               Text(
                 displayHandle.isEmpty ? AppLocalizations.of(context)!.defaultUserHandle : displayHandle,
-                style: TextStyle(color: Manset.muted, fontSize: 14),
+                style: TextStyle(color: AppColors.muted, fontSize: 14),
               ),
               SizedBox(height: 10),
               if (isMyProfile || isBlackList)
@@ -456,14 +456,14 @@ class _ProfilePageState extends State<ProfilePage>
                         padding: EdgeInsets.symmetric(horizontal: 24, vertical: 10),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(6),
-                          border: Border.all(color: Manset.ink, width: 1),
+                          border: Border.all(color: AppColors.ink, width: 1),
                         ),
                         child: Text(
                           isMyProfile
                               ? AppLocalizations.of(context)!.editProfile
                               : AppLocalizations.of(context)!.youAreBlocked,
                           style: TextStyle(
-                            color: Manset.ink,
+                            color: AppColors.ink,
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
                           ),
@@ -567,7 +567,7 @@ class _ProfilePageState extends State<ProfilePage>
                 style: TextButton.styleFrom(
                   padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   foregroundColor: AppNeon.green,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(MansetRadius.control)),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.control)),
                 ),
               ),
             ),
@@ -589,7 +589,7 @@ class _ProfilePageState extends State<ProfilePage>
       padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: Manset.rule, width: 1),
+        border: Border.all(color: AppColors.rule, width: 1),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -612,7 +612,7 @@ class _ProfilePageState extends State<ProfilePage>
           SizedBox(height: 6),
           Text(
             '$value',
-            style: MansetType.headline(
+            style: AppType.headline(
               fontSize: 24,
               fontWeight: FontWeight.w700,
             ),
@@ -636,7 +636,7 @@ class _ProfilePageState extends State<ProfilePage>
         padding: EdgeInsets.symmetric(horizontal: 18, vertical: 12),
         // Manşet: "Bu haftanın ligi" kutusu gibi ince mürekkep çerçeve.
         decoration: BoxDecoration(
-          border: Border.all(color: Manset.ink, width: 1),
+          border: Border.all(color: AppColors.ink, width: 1),
           borderRadius: BorderRadius.circular(6),
         ),
         child: Column(
@@ -647,12 +647,12 @@ class _ProfilePageState extends State<ProfilePage>
               children: [
                 Row(
                   children: [
-                    Icon(Icons.monetization_on_outlined, size: 22, color: Manset.ink),
+                    Icon(Icons.monetization_on_outlined, size: 22, color: AppColors.ink),
                     SizedBox(width: 10),
                     Text(
                       AppLocalizations.of(context)!.balanceToken(user.pegCount ?? 0),
                       style: TextStyle(
-                        color: Manset.ink,
+                        color: AppColors.ink,
                         fontWeight: FontWeight.w700,
                         fontSize: 15,
                       ),
@@ -662,7 +662,7 @@ class _ProfilePageState extends State<ProfilePage>
               ],
             ),
             if (isMyProfile && canClaimDailyBonus) ...[
-              Divider(height: 18, color: Manset.rule),
+              Divider(height: 18, color: AppColors.rule),
               InkWell(
                 onTap: onClaimDailyBonus,
                 borderRadius: BorderRadius.circular(8),
@@ -687,7 +687,7 @@ class _ProfilePageState extends State<ProfilePage>
               ),
             ],
             if (isMyProfile) ...[
-              Divider(height: 18, color: Manset.rule),
+              Divider(height: 18, color: AppColors.rule),
               InkWell(
                 onTap: onTokenManagement,
                 borderRadius: BorderRadius.circular(8),
@@ -696,11 +696,11 @@ class _ProfilePageState extends State<ProfilePage>
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.settings_ethernet, size: 18, color: Manset.muted),
+                      Icon(Icons.settings_ethernet, size: 18, color: AppColors.muted),
                       SizedBox(width: 8),
                       Text(
                         AppLocalizations.of(context)!.tokenManagement,
-                        style: TextStyle(color: Manset.muted, fontSize: 14),
+                        style: TextStyle(color: AppColors.muted, fontSize: 14),
                       ),
                     ],
                   ),
@@ -1011,7 +1011,7 @@ class _ProfilePredictionCard extends StatelessWidget {
         onTap: () => _onCardTap(context),
         child: Container(
           decoration: BoxDecoration(
-            border: Border(bottom: BorderSide(color: Manset.rule, width: 1)),
+            border: Border(bottom: BorderSide(color: AppColors.rule, width: 1)),
           ),
           padding: EdgeInsets.symmetric(vertical: 14),
           child: Column(
@@ -1027,7 +1027,7 @@ class _ProfilePredictionCard extends StatelessWidget {
                       children: [
                         Text(
                           model.description ?? '',
-                          style: MansetType.headline(
+                          style: AppType.headline(
                             fontSize: 18,
                             fontWeight: FontWeight.w600,
                             height: 1.25,
@@ -1040,7 +1040,7 @@ class _ProfilePredictionCard extends StatelessWidget {
                           children: [
                             Text(
                               formatHandle(model.user?.userName, model.user?.displayName),
-                              style: TextStyle(color: Manset.muted, fontSize: 13),
+                              style: TextStyle(color: AppColors.muted, fontSize: 13),
                               overflow: TextOverflow.ellipsis,
                             ),
                             SizedBox(width: 8),
@@ -1048,11 +1048,11 @@ class _ProfilePredictionCard extends StatelessWidget {
                               padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(999),
-                                border: Border.all(color: Manset.ruleStrong),
+                                border: Border.all(color: AppColors.ruleStrong),
                               ),
                               child: Text(
                                 topicLabel,
-                                style: TextStyle(color: Manset.muted, fontSize: 11),
+                                style: TextStyle(color: AppColors.muted, fontSize: 11),
                               ),
                             ),
                           ],
@@ -1113,7 +1113,7 @@ class UserNameRowWidget extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: Manset.rule, width: 1),
+        border: Border.all(color: AppColors.rule, width: 1),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -1136,7 +1136,7 @@ class UserNameRowWidget extends StatelessWidget {
           SizedBox(height: 6),
           Text(
             '$value',
-            style: MansetType.headline(
+            style: AppType.headline(
               fontSize: 24,
               fontWeight: FontWeight.w700,
             ),
@@ -1169,7 +1169,7 @@ class UserNameRowWidget extends StatelessWidget {
               ),
               if ((user.currentStreak ?? 0) >= 3) ...[
                 SizedBox(width: 4),
-                Icon(Icons.local_fire_department, size: 18, color: Manset.no),
+                Icon(Icons.local_fire_department, size: 18, color: AppColors.no),
               ],
               SizedBox(
                 width: 3,
@@ -1205,7 +1205,7 @@ class UserNameRowWidget extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               decoration: BoxDecoration(
                 color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(MansetRadius.card),
+                borderRadius: BorderRadius.circular(AppRadius.card),
                 border: Border.all(color: Theme.of(context).primaryColor.withValues(alpha: 0.3)),
               ),
               child: Row(
@@ -1318,7 +1318,7 @@ class UserNameRowWidget extends StatelessWidget {
                     padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     foregroundColor: Theme.of(context).primaryColor,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(MansetRadius.control),
+                      borderRadius: BorderRadius.circular(AppRadius.control),
                     ),
                   ),
                 ),
