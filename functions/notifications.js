@@ -2,11 +2,13 @@
  * Ben Demiştim - FCM Bildirim Cloud Functions (Realtime Database Triggers)
  *
  * Firestore Native olmadığı için tetikleyiciler Realtime Database üzerinden çalışır.
- * FCM hedefi: profile/{userId}/fcmFid (Firebase Installation ID, yeni istemci),
- * yoksa eski sürümlerin yazdığı profile/{userId}/fcmToken.
+ * FCM hedefi: profilePrivate/{userId}/fcmFid (Firebase Installation ID, yeni istemci),
+ * yoksa eski sürümlerin yazdığı fcmToken. Taşıma tamamlanana kadar herkese açık
+ * profile/{userId} altındaki eski kopyaya da bakılır (privacy.js).
  *
  * RTDB yapısı (mevcut):
- * - profile/{userId}           → fcmFid, fcmToken (eski), displayName, ...
+ * - profilePrivate/{userId}    → fcmFid, fcmToken (eski), email, ... (yalnızca sahibi okur)
+ * - profile/{userId}           → displayName, ... (eski kayıtlarda fcmToken kalmış olabilir)
  * - toldya/{toldyaId}          → statu (0=Live, 5=Locked, 2=Ok, 8=Cancelled), feedResult, userId (creator), description, likeList, unlikeList
  * - notification/{userId}/{toldyaId} → submitStake callable yazınca type: Like/UnLike (tahmin sahibine yeni katılım)
  */
@@ -42,7 +44,8 @@ function pickFcmTarget(profile) {
 }
 
 /**
- * Realtime Database profile/{userId} içinden FCM hedefini alır.
+ * Önce profilePrivate/{userId}, yoksa (taşınmamış eski kayıt) profile/{userId}
+ * içinden FCM hedefini alır.
  * @param {string} userId
  * @returns {Promise<{fid: string}|{token: string}|null>}
  */
@@ -52,10 +55,17 @@ async function getFcmTarget(userId) {
     return null;
   }
   try {
-    const snap = await getDb().ref("profile").child(userId).once("value");
-    const target = pickFcmTarget(snap.val());
+    const privateSnap = await getDb().ref("profilePrivate").child(userId).once("value");
+    let target = pickFcmTarget(privateSnap.val());
     if (!target) {
-      console.log("[notifications] getFcmTarget: profile/" + userId + " için FCM kaydı yok (cihaz uygulamayı açıp giriş yapmış olmalı)");
+      const [fid, token] = await Promise.all([
+        getDb().ref(`profile/${userId}/fcmFid`).once("value"),
+        getDb().ref(`profile/${userId}/fcmToken`).once("value"),
+      ]);
+      target = pickFcmTarget({ fcmFid: fid.val(), fcmToken: token.val() });
+    }
+    if (!target) {
+      console.log("[notifications] getFcmTarget: " + userId + " için FCM kaydı yok (cihaz uygulamayı açıp giriş yapmış olmalı)");
     }
     return target;
   } catch (e) {

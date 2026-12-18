@@ -23,7 +23,7 @@ import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'dart:developer' as developer;
 import 'package:toldya/helper/analytics_events.dart';
 import 'package:toldya/services/app_check_service.dart';
-import 'package:firebase_auth/firebase_auth.dart' show FirebaseAuth;
+import 'package:firebase_auth/firebase_auth.dart' show FirebaseAuth, User;
 
 class FeedState extends AppState {
   static const int kFeedPageSize = 10;
@@ -189,7 +189,7 @@ class FeedState extends AppState {
         if (topicVal == Topic.gundem || topicVal == Topic.followList) return true;
         if (userModel == null) return false;
         if (topicVal == Topic.favList) {
-          return x.favList?.contains(userModel.userId) ?? false;
+          return isFavorite(x, userModel.userId);
         }
         return x.topic == topicVal;
       }
@@ -197,7 +197,7 @@ class FeedState extends AppState {
         if (topicVal == Topic.gundem || topicVal == Topic.followList) return true;
         if (userModel == null) return false;
         if (topicVal == Topic.favList) {
-          return x.favList?.contains(userModel.userId) ?? false;
+          return isFavorite(x, userModel.userId);
         }
         return x.topic == topicVal;
       }
@@ -289,6 +289,7 @@ class FeedState extends AppState {
   /// [Subscribe Tweets] firebase Database
   Future<bool> databaseInit() {
     try {
+      _initFavorites();
       if (_feedQuery == null) {
         _feedQuery = kDatabase.child("toldya");
         _feedQuery!.onChildAdded.listen(_onToldyaAdded);
@@ -705,9 +706,6 @@ class FeedState extends AppState {
     'commentCount',
     'retoldyaCount',
     'replyToldyaKeyList',
-    'reportList',
-    'reportReasons',
-    'favList',
   };
 
   /// `toldya/{id}/retoldyaCount` sayacını yarışsız günceller (0'ın altına inmez).
@@ -768,6 +766,11 @@ class FeedState extends AppState {
       raw.remove('downvoteCount');
       raw.remove('upvoteUserIds');
       raw.remove('downvoteUserIds');
+      // Eski sürümün favori/şikâyet dizileri; yeni uygulama userFavorites ve
+      // toldyaReports kullanır (2. aşamada kurallar bu alanları kapatır).
+      raw.remove('reportList');
+      raw.remove('reportReasons');
+      raw.remove('favList');
 
       // Başkasının tahmininde yalnızca sayaç/liste alanları yazılabilir; metin, görsel,
       // etiket ve gömülü kullanıcı bilgisi tahmin sahibine aittir.
@@ -1063,64 +1066,90 @@ class FeedState extends AppState {
     }
   }
 
-  void addReportToToldya(FeedModel model, String userId) {
-    try {
-      model.reportList ??= [];
-      if (model.reportList!.any((id) => id == userId)) {
-        model.reportList!.removeWhere((id) => id == userId);
-      } else {
-        model.reportList!.add(userId);
-      }
-
-      kDatabase
-          .child('toldya')
-          .child(model.key ?? '')
-          .child('reportList')
-          .set(model.reportList);
-    } catch (error) {
-      cprint(error, errorIn: 'addReportToToldya');
-    }
+  /// Şikâyet: `toldyaReports/{toldyaId}/{uid}`. Kimin şikâyet ettiğini yalnızca
+  /// yöneticiler görür (eskiden tahminin içindeki herkese açık `reportList` idi).
+  void addReportToToldyaWithReason(FeedModel model, String userId, String reason) {
+    final key = model.key;
+    if (key == null || key.isEmpty || userId.isEmpty) return;
+    final code = reason.trim().isEmpty ? 'unspecified' : reason.trim();
+    kDatabase.child('toldyaReports').child(key).child(userId).set({
+      'reason': code.length > 64 ? code.substring(0, 64) : code,
+      'createdAt': DateTime.now().toUtc().toIso8601String(),
+    }).catchError((Object error) {
+      cprint(error, errorIn: 'addReportToToldyaWithReason');
+    });
   }
 
-  /// Report a toldya with a reason code (for moderators). Keeps reportList and adds reportReasons.
-  void addReportToToldyaWithReason(FeedModel model, String userId, String reason) {
-    try {
-      model.reportList ??= [];
-      if (!model.reportList!.any((id) => id == userId)) {
-        model.reportList!.add(userId);
-      }
-      model.reportReasons ??= {};
-      model.reportReasons![userId] = reason;
+  // --- Favoriler: `userFavorites/{uid}/{toldyaId}` (yalnızca sahibi okur) ---
+  Set<String> _favoriteIds = <String>{};
+  String? _favoritesUid;
+  StreamSubscription<User?>? _favoritesAuthSub;
+  StreamSubscription<DatabaseEvent>? _favoritesSub;
 
-      kDatabase
-          .child('toldya')
-          .child(model.key ?? '')
-          .child('reportList')
-          .set(model.reportList);
-      kDatabase
-          .child('toldya')
-          .child(model.key ?? '')
-          .child('reportReasons')
-          .set(model.reportReasons);
-    } catch (error) {
-      cprint(error, errorIn: 'addReportToToldyaWithReason');
+  void _initFavorites() {
+    _favoritesAuthSub ??=
+        FirebaseAuth.instance.authStateChanges().listen(_onFavoritesUserChanged);
+  }
+
+  void _onFavoritesUserChanged(User? u) {
+    final uid = u?.uid;
+    if (uid == _favoritesUid) return;
+    _favoritesUid = uid;
+    unawaited(_favoritesSub?.cancel());
+    _favoritesSub = null;
+    _favoriteIds = <String>{};
+    if (uid != null && uid.isNotEmpty) {
+      _favoritesSub = kDatabase.child('userFavorites').child(uid).onValue.listen(
+        (event) {
+          final v = event.snapshot.value;
+          _favoriteIds = v is Map ? v.keys.map((k) => k.toString()).toSet() : <String>{};
+          notifyListeners();
+        },
+        onError: (Object e) => cprint(e, errorIn: 'userFavorites'),
+      );
     }
+    notifyListeners();
+  }
+
+  /// Tahmin bu kullanıcının favorisi mi? Taşınmamış eski kayıtlar için tahminin
+  /// içindeki `favList` dizisine de bakılır.
+  bool isFavorite(FeedModel model, String? userId) {
+    final key = model.key;
+    if (key != null && _favoriteIds.contains(key)) return true;
+    if (userId == null || userId.isEmpty) return false;
+    return model.favList?.contains(userId) ?? false;
   }
 
   void addFavToToldya(FeedModel model, String userId) {
-    try {
-      model.favList ??= [];
-      if (model.favList!.any((id) => id == userId)) {
-        model.favList!.removeWhere((id) => id == userId);
-      } else {
-        model.favList!.add(userId);
-      }
+    unawaited(_toggleFavorite(model, userId));
+  }
 
-      kDatabase
-          .child('toldya')
-          .child(model.key ?? '')
-          .child('favList')
-          .set(model.favList);
+  Future<void> _toggleFavorite(FeedModel model, String userId) async {
+    final key = model.key;
+    if (key == null || key.isEmpty || userId.isEmpty) return;
+    final ref = kDatabase.child('userFavorites').child(userId).child(key);
+    final wasFavorite = isFavorite(model, userId);
+    try {
+      if (wasFavorite) {
+        _favoriteIds = Set<String>.from(_favoriteIds)..remove(key);
+        final legacy = model.favList?.contains(userId) ?? false;
+        if (legacy) {
+          model.favList = List<String>.from(model.favList!)..removeWhere((id) => id == userId);
+        }
+        notifyListeners();
+        await ref.remove();
+        if (legacy) {
+          // Eski sürümün yazdığı diziden de çıkar. 2. aşamada dizi taşınmış olacağı
+          // için bu yazma reddedilebilir; sonucu önemsiz.
+          try {
+            await kDatabase.child('toldya').child(key).child('favList').set(model.favList);
+          } catch (_) {}
+        }
+      } else {
+        _favoriteIds = Set<String>.from(_favoriteIds)..add(key);
+        notifyListeners();
+        await ref.set(true);
+      }
     } catch (error) {
       cprint(error, errorIn: 'addFavToToldya');
     }

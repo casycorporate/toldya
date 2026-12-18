@@ -79,12 +79,13 @@ class NotificationService {
   /// İzin al (dışarıdan da çağrılabilir).
   Future<bool> requestPermission() async => _requestPermission();
 
-  /// Bu cihazı FCM'e kaydeder ve (giriş yapılmışsa) FID'yi profile yazar.
+  /// Bu cihazı FCM'e kaydeder ve (giriş yapılmışsa) FID'yi yalnızca sahibinin
+  /// okuyabildiği `profilePrivate/{uid}/fcmFid`'e yazar.
   ///
   /// firebase_messaging 17 ile token API'si (getToken/onTokenRefresh)
   /// yerini Firebase Installation ID (FID) tabanlı register/onRegistered'a
   /// bıraktı. AndroidManifest ve Info.plist'te FID kaydı açık; bu durumda
-  /// getToken() hata verir. Sunucu `profile/{uid}/fcmFid`'e `fid` hedefiyle
+  /// getToken() hata verir. Sunucu `profilePrivate/{uid}/fcmFid`'e `fid` hedefiyle
   /// gönderir, yalnızca eski sürümlerin yazdığı `fcmToken`'a geri düşer.
   Future<void> registerAndPersist() async {
     final fid = _currentFid;
@@ -105,11 +106,11 @@ class NotificationService {
     final fid = _currentFid;
     if (uid.isEmpty || fid == null || fid.isEmpty) return;
     try {
-      final ref = FirebaseDatabase.instance.ref().child('profile').child(uid).child('fcmFid');
+      final ref = FirebaseDatabase.instance.ref().child('profilePrivate').child(uid).child('fcmFid');
       final snap = await ref.get();
       if (snap.value?.toString() == fid) {
         await ref.remove();
-        cprint('FCM FID removed from profile/$uid', event: 'FCM_FID_CLEARED');
+        cprint('FCM FID removed from profilePrivate/$uid', event: 'FCM_FID_CLEARED');
       }
     } catch (e) {
       cprint(e, errorIn: 'clearFidForUser');
@@ -150,12 +151,12 @@ class NotificationService {
     try {
       await FirebaseDatabase.instance
           .ref()
-          .child('profile')
+          .child('profilePrivate')
           .child(uid)
           .update({'fcmFid': fid});
       _lastSavedUid = uid;
       _lastSavedFid = fid;
-      cprint('FCM FID saved to profile/$uid', event: 'FCM_FID_SAVED');
+      cprint('FCM FID saved to profilePrivate/$uid', event: 'FCM_FID_SAVED');
     } catch (e) {
       cprint(e, errorIn: '_persistFidForCurrentUser');
     }

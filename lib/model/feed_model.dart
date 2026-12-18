@@ -347,9 +347,8 @@ class FeedModel {
       "likeList": likeList?.map((e) => e.toJson()).toList() ?? [],
       "unlikeList": unlikeList?.map((e) => e.toJson()).toList() ?? [],
       "tags": tags,
-      "reportList": reportList,
-      "reportReasons": reportReasons,
-      "favList": favList,
+      // reportList, reportReasons, favList: yalnızca eski kayıtlardan okunur; yeni
+      // uygulama toldyaReports ve userFavorites'e yazar.
       "topic": topic,
       "replyToldyaKeyList": replyToldyaKeyList,
       "user": user?.toJson(),

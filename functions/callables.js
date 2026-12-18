@@ -247,6 +247,8 @@ function registerCallables(functions) {
 
       // Delete user-owned RTDB data first.
       updates[`profile/${uid}`] = null;
+      updates[`profilePrivate/${uid}`] = null;
+      updates[`userFavorites/${uid}`] = null;
       updates[`notification/${uid}`] = null;
       // follower entries where this uid is the followedUserId
       updates[`followers/${uid}`] = null;
@@ -265,6 +267,7 @@ function registerCallables(functions) {
           updates[`toldya/${toldyaId}`] = null;
           // Best-effort: remove moderation/audit logs stored per toldyaId.
           updates[`moderationLogs/${toldyaId}`] = null;
+          updates[`toldyaReports/${toldyaId}`] = null;
         }
       }
 

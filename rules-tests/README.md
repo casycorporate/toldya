@@ -16,14 +16,21 @@ npm test              # emulator'ü başlatır ve test/*.test.mjs'i çalıştır
 | Yol | Okuma | Yazma (istemci) |
 | --- | --- | --- |
 | `toldya` | giriş yapmış herkes | oluşturma: yalnızca kendi adına, `statu` 6 (bitiş tarihsiz paylaşım için 0), sunucu alanları olmadan. Sahibi: metin, görsel, etiket, gömülü kullanıcı. Herkes: şikâyet, favori, yorum/paylaşım sayaçları. Silme: sahibi, katılım yoksa. Yönetici (`profile/{uid}/isAdmin`): her şey |
-| `profile` | giriş yapmış herkes | yalnızca kendi profili, izinli alanlar. Bakiye, XP, rol, `isVerified` yalnızca ilk kayıtta varsayılan değerle; `isAdmin` ve lig alanları hiç |
+| `profile` | giriş yapmış herkes | yalnızca kendi profili, izinli alanlar. Kişisel alanlar (e-posta, telefon, doğum tarihi, FCM) `profilePrivate`'ta; eski sürüm için buraya yazma 2. aşamaya kadar açık. Bakiye, XP, rol, `isVerified` yalnızca ilk kayıtta varsayılan değerle; `isAdmin` ve lig alanları hiç |
 | `notification/{uid}` | sahibi | yalnızca silme (kayıtları sunucu yazar) |
 | `chats/{a-b}` | iki katılımcı | yeni mesaj, `sender_id` kendisi; mesajlar değiştirilemez |
 | `chatUsers/{uid}` | sahibi | sahibi veya karşı taraf, `sender_id` kendisi |
 | `leagues` | giriş yapmış herkes | yok |
+| `profilePrivate/{uid}` | sahibi | sahibi: `email`, `contact`, `dob`, `fcmFid`, `fcmToken` |
+| `userFavorites/{uid}` | sahibi | sahibi, değer `true` |
+| `toldyaReports/{toldyaId}/{uid}` | yönetici (tamamı), şikâyet eden (kendi kaydı) | şikâyet eden, var olan tahmine `{reason, createdAt}`; silebilir |
 | `settings`, `moderationLogs`, `followers`, diğer her şey | yok | yok |
 
 Cloud Functions Admin SDK kullandığı için kurallardan etkilenmez.
+
+`build-rules.js` içindeki `LEGACY_CLIENTS` eski sürüm (1.0.0) uyumluluğunu açar: `true` iken
+eski sürümün kişisel alanları `profile`'a ve favori/şikâyetleri tahminin içindeki dizilere
+yazmasına izin verilir. Ayrıntı ve 2. aşama: `docs/PROFIL_GIZLILIGI.md`.
 
 ## Yayına almadan önce
 
