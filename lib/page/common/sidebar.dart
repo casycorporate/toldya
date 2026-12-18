@@ -221,7 +221,7 @@ class _SidebarMenuState extends State<SidebarMenu> {
   //                 icon: AppIcon.bulbOn,
   //                 istwitterIcon: true,
   //                 size: 25,
-  //                 iconColor: ToldyaColor.dodgetBlue),
+  //                 iconColor: Manset.ink),
   //             Spacer(),
   //             Image.asset(
   //               "assets/images/qr.png",

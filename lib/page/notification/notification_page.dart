@@ -278,7 +278,7 @@ class NotificationTile extends StatelessWidget {
               child: Icon(
                 Icons.favorite,
                 size: 11,
-                color: ToldyaColor.ceriseRed,
+                color: Manset.danger,
               ),
             ),
           ),

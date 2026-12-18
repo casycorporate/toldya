@@ -45,7 +45,7 @@ class DataUsagePage extends StatelessWidget {
             width: 40,
             height: 5,
             decoration: BoxDecoration(
-              color: ToldyaColor.paleSky50,
+              color: Manset.muted,
               borderRadius: BorderRadius.circular(10),
             ),
           ),
@@ -75,7 +75,7 @@ class DataUsagePage extends StatelessWidget {
             width: 40,
             height: 5,
             decoration: BoxDecoration(
-              color: ToldyaColor.paleSky50,
+              color: Manset.muted,
               borderRadius: BorderRadius.circular(10),
             ),
           ),

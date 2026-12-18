@@ -221,7 +221,6 @@ class _VerifyEmailPageState extends State<VerifyEmailPage>
             color: theme.colorScheme.surface,
             borderRadius: BorderRadius.circular(28),
             border: Border.all(color: AppColor.cardDarkBorder),
-            boxShadow: MockupDesign.cardShadow,
           ),
           child: SafeArea(
             top: false,
@@ -371,7 +370,7 @@ class _CheckingView extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
-    final accent = ToldyaColor.logoBlue;
+    final accent = Manset.ink;
     final onSurface = theme.colorScheme.onSurface;
     final muted = onSurface.withValues(alpha: 0.65);
 
@@ -467,7 +466,7 @@ class _SheetActionButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final background =
-        isPrimary ? ToldyaColor.logoBlue : theme.colorScheme.surface;
+        isPrimary ? Manset.ink : theme.colorScheme.surface;
     final foreground = isPrimary
         ? Colors.white
         : theme.colorScheme.onSurface.withValues(alpha: 0.82);
@@ -476,12 +475,12 @@ class _SheetActionButton extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onPressed,
-        borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
+        borderRadius: BorderRadius.circular(MansetRadius.control),
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
           decoration: BoxDecoration(
             color: background,
-            borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
+            borderRadius: BorderRadius.circular(MansetRadius.control),
             border: Border.all(
               color: isPrimary ? Colors.transparent : AppColor.cardDarkBorder,
             ),
@@ -549,13 +548,6 @@ class _AnimatedRing extends StatelessWidget {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: accent.withValues(alpha: 0.18),
-              boxShadow: [
-                BoxShadow(
-                  color: accent.withValues(alpha: 0.35),
-                  blurRadius: 24,
-                  spreadRadius: 1,
-                ),
-              ],
             ),
           ),
           SizedBox(
@@ -588,7 +580,7 @@ class _EmailHintCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
-    final accent = ToldyaColor.logoBlue;
+    final accent = Manset.ink;
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -596,7 +588,6 @@ class _EmailHintCard extends StatelessWidget {
         color: theme.colorScheme.surface,
         borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
         border: Border.all(color: AppColor.cardDarkBorder, width: 1),
-        boxShadow: MockupDesign.cardShadow,
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -660,7 +651,7 @@ class _ResendButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
-    final accent = ToldyaColor.logoBlue;
+    final accent = Manset.ink;
 
     final String label = cooldownRemaining > 0
         ? l10n.emailVerifyResendCountdown(cooldownRemaining)
@@ -675,7 +666,7 @@ class _ResendButton extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: enabled ? () => onPressed?.call() : null,
-        borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
+        borderRadius: BorderRadius.circular(MansetRadius.control),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 220),
           curve: Curves.easeOut,
@@ -684,20 +675,11 @@ class _ResendButton extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: background,
-            borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
+            borderRadius: BorderRadius.circular(MansetRadius.control),
             border: Border.all(
               color: enabled ? Colors.transparent : AppColor.cardDarkBorder,
               width: 1,
             ),
-            boxShadow: enabled
-                ? [
-                    BoxShadow(
-                      color: accent.withValues(alpha: 0.32),
-                      offset: const Offset(0, 6),
-                      blurRadius: 16,
-                    ),
-                  ]
-                : const [],
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -779,13 +761,6 @@ class _SuccessView extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: accent.withValues(alpha: 0.22),
-                  boxShadow: [
-                    BoxShadow(
-                      color: accent.withValues(alpha: 0.35),
-                      blurRadius: 28,
-                      spreadRadius: 2,
-                    ),
-                  ],
                 ),
               ).animate().scaleXY(
                   begin: 0.5,
@@ -911,7 +886,7 @@ class _EmailVerifiedLandingPageState extends State<EmailVerifiedLandingPage> {
                   child: CircularProgressIndicator(
                     strokeWidth: 3,
                     valueColor:
-                        AlwaysStoppedAnimation<Color>(ToldyaColor.logoBlue),
+                        AlwaysStoppedAnimation<Color>(Manset.ink),
                   ),
                 ),
                 const SizedBox(height: 24),

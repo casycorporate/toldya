@@ -5,7 +5,6 @@ import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
 import 'package:toldya/helper/theme.dart';
 import 'package:toldya/helper/utility.dart';
-import 'package:toldya/page/Auth/widget/bezier_container.dart';
 import 'package:toldya/state/auth_state.dart';
 import 'package:toldya/widgets/custom_widgets.dart';
 import 'package:toldya/widgets/keyboard_aware_bar.dart';
@@ -48,11 +47,6 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
   Widget _body(BuildContext context) {
     return Stack(
       children: <Widget>[
-        Positioned(
-          top: -MediaQuery.of(context).size.height * .15,
-          right: -MediaQuery.of(context).size.width * .4,
-          child: BezierContainer(),
-        ),
         SafeArea(
           child: SingleChildScrollView(
             padding: keyboardScrollPadding(context, extra: 24).copyWith(
@@ -135,13 +129,6 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: AppNeon.green.withValues(alpha: 0.14),
-            boxShadow: [
-              BoxShadow(
-                color: AppNeon.green.withValues(alpha: 0.25),
-                blurRadius: 28,
-                spreadRadius: 2,
-              ),
-            ],
           ),
           child: Icon(
             Icons.mark_email_read_rounded,
@@ -283,7 +270,7 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
       margin: const EdgeInsets.symmetric(vertical: 8),
       decoration: BoxDecoration(
         color: theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
+        borderRadius: BorderRadius.circular(MansetRadius.control),
         border: Border.all(color: AppColor.cardDarkBorder),
       ),
       child: TextField(
@@ -304,7 +291,7 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
           ),
           border: InputBorder.none,
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
+            borderRadius: BorderRadius.circular(MansetRadius.control),
             borderSide: BorderSide(color: theme.colorScheme.primary, width: 2),
           ),
           contentPadding:
@@ -339,21 +326,14 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
+        borderRadius: BorderRadius.circular(MansetRadius.control),
         child: Container(
           width: double.infinity,
           padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 18),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
+            borderRadius: BorderRadius.circular(MansetRadius.control),
             color: theme.colorScheme.primary,
-            boxShadow: [
-              BoxShadow(
-                color: theme.colorScheme.primary.withValues(alpha: 0.32),
-                offset: const Offset(0, 6),
-                blurRadius: 16,
-              ),
-            ],
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -403,13 +383,13 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
+        borderRadius: BorderRadius.circular(MansetRadius.control),
         child: Container(
           width: double.infinity,
           padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 18),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
+            borderRadius: BorderRadius.circular(MansetRadius.control),
             color: theme.colorScheme.surface,
             border: Border.all(color: AppColor.cardDarkBorder),
           ),

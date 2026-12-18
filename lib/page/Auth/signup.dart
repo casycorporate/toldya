@@ -8,7 +8,6 @@ import 'package:toldya/helper/enum.dart';
 import 'package:toldya/helper/theme.dart';
 import 'package:toldya/model/user.dart';
 import 'package:toldya/page/Auth/signin.dart';
-import 'package:toldya/page/Auth/widget/bezier_container.dart';
 import 'package:toldya/page/Auth/widget/apple_login_button.dart';
 import 'package:toldya/page/Auth/widget/google_login_button.dart';
 import 'package:toldya/state/auth_state.dart';
@@ -59,11 +58,6 @@ class _SignupState extends State<Signup> {
       color: theme.scaffoldBackgroundColor,
       child: Stack(
         children: <Widget>[
-          Positioned(
-            top: -MediaQuery.of(context).size.height * .15,
-            right: -MediaQuery.of(context).size.width * .4,
-            child: BezierContainer(),
-          ),
           Container(
             padding: EdgeInsets.symmetric(horizontal: 24),
             child: SingleChildScrollView(
@@ -159,7 +153,7 @@ class _SignupState extends State<Signup> {
           children: <Widget>[
             Text(
               AppLocalizations.of(context)!.alreadyHaveAccount,
-              style: GoogleFonts.fraunces(
+              style: GoogleFonts.inter(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
                 color: theme.colorScheme.onSurface.withValues(alpha: 0.85),
@@ -168,7 +162,7 @@ class _SignupState extends State<Signup> {
             SizedBox(width: 10),
             Text(
               AppLocalizations.of(context)!.signIn,
-              style: GoogleFonts.fraunces(
+              style: GoogleFonts.inter(
                 color: theme.colorScheme.primary,
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -198,7 +192,7 @@ class _SignupState extends State<Signup> {
           ),
           Text(
             'veya',
-            style: GoogleFonts.fraunces(
+            style: GoogleFonts.inter(
               fontSize: 14,
               color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
             ),
@@ -256,7 +250,7 @@ class _SignupState extends State<Signup> {
             ),
             Text(
               AppLocalizations.of(context)!.back,
-              style: GoogleFonts.fraunces(
+              style: GoogleFonts.inter(
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
                 color: theme.colorScheme.onSurface,
@@ -277,7 +271,7 @@ class _SignupState extends State<Signup> {
       margin: EdgeInsets.symmetric(vertical: 12),
       decoration: BoxDecoration(
         color: theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
+        borderRadius: BorderRadius.circular(MansetRadius.control),
         border: Border.all(
           color: theme.colorScheme.outline.withValues(alpha: 0.3),
           width: 1,
@@ -286,7 +280,7 @@ class _SignupState extends State<Signup> {
       child: TextField(
         controller: controller,
         keyboardType: isEmail ? TextInputType.emailAddress : TextInputType.text,
-        style: GoogleFonts.fraunces(
+        style: GoogleFonts.inter(
           fontSize: 16,
           color: theme.colorScheme.onSurface,
         ),
@@ -299,7 +293,7 @@ class _SignupState extends State<Signup> {
           ),
           border: InputBorder.none,
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
+            borderRadius: BorderRadius.circular(MansetRadius.control),
             borderSide: BorderSide(color: theme.colorScheme.primary, width: 2),
           ),
           contentPadding: EdgeInsets.symmetric(vertical: 16, horizontal: 20),
@@ -314,27 +308,19 @@ class _SignupState extends State<Signup> {
       color: Colors.transparent,
       child: InkWell(
         onTap: _submitForm,
-        borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
+        borderRadius: BorderRadius.circular(MansetRadius.control),
         child: Container(
           width: MediaQuery.of(context).size.width,
           padding: EdgeInsets.symmetric(vertical: 16),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
+            borderRadius: BorderRadius.circular(MansetRadius.control),
             color: theme.colorScheme.primary,
-            boxShadow: [
-              BoxShadow(
-                color: theme.colorScheme.primary.withValues(alpha: 0.35),
-                offset: Offset(0, 6),
-                blurRadius: 16,
-                spreadRadius: 0,
-              ),
-            ],
           ),
           child: Text(
             AppLocalizations.of(context)!.signUpNow,
-            style: GoogleFonts.fraunces(
-              fontSize: 20,
+            style: GoogleFonts.inter(
+              fontSize: 16,
               fontWeight: FontWeight.w700,
               color: theme.colorScheme.onPrimary,
             ),

@@ -86,7 +86,7 @@ class _FeedPage extends State<FeedPage> {
   // Widget build(BuildContext context) {
   //   return Scaffold(
   //     floatingActionButton: _floatingActionButton(context),
-  //     backgroundColor: ToldyaColor.mystic,
+  //     backgroundColor: Manset.paper,
   //     body: SafeArea(
   //       child: Container(
   //         height: fullHeight(context),

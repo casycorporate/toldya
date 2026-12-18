@@ -178,7 +178,7 @@ class Toldya extends StatelessWidget {
                         model: model,
                         isToldyaDetail: type == ToldyaType.Detail,
                         iconColor: Theme.of(context).textTheme.bodySmall?.color ?? Colors.grey,
-                        iconEnableColor: ToldyaColor.ceriseRed,
+                        iconEnableColor: Manset.danger,
                         size: 20,
                         scaffoldKey: scaffoldKey ?? GlobalKey<ScaffoldState>(),
                       ),

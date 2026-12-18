@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:toldya/helper/theme.dart';
 
+/// Başlık metni. Manşet kuralı: 18pt ve üstü serif (Fraunces) başlık,
+/// daha küçükleri (ad, buton, satır başlığı) Inter.
 class TitleText extends StatelessWidget {
   final String text;
   final double fontSize;
@@ -13,22 +15,18 @@ class TitleText extends StatelessWidget {
     super.key,
     this.fontSize = 18,
     this.color,
-    this.fontWeight = FontWeight.w800,
+    this.fontWeight = FontWeight.w700,
     this.textAlign = TextAlign.left,
     this.overflow = TextOverflow.visible,
   });
   @override
   Widget build(BuildContext context) {
-    final effectiveColor = color ?? Theme.of(context).colorScheme.onSurface;
-    return Text(
-      text,
-      style: GoogleFonts.fraunces(
-        fontSize: fontSize,
-        fontWeight: fontWeight,
-        color: effectiveColor,
-      ),
-      textAlign: textAlign,
-      overflow: overflow,
-    );
+    final effectiveColor = color ?? Manset.ink;
+    final style = fontSize >= 18
+        ? MansetType.headline(
+            fontSize: fontSize, fontWeight: fontWeight, color: effectiveColor)
+        : MansetType.body(
+            fontSize: fontSize, fontWeight: fontWeight, color: effectiveColor);
+    return Text(text, style: style, textAlign: textAlign, overflow: overflow);
   }
 }

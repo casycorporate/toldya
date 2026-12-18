@@ -97,17 +97,17 @@ class ConversationInformation extends StatelessWidget {
           ),
           SettingRowWidget(
             AppLocalizations.of(context)!.blockUser(user.userName ?? ''),
-            textColor: ToldyaColor.dodgetBlue,
+            textColor: Manset.ink,
             showDivider: false,
           ),
           SettingRowWidget(
             AppLocalizations.of(context)!.reportUser(user.userName ?? ''),
-            textColor: ToldyaColor.dodgetBlue,
+            textColor: Manset.ink,
             showDivider: false,
           ),
           SettingRowWidget(
             AppLocalizations.of(context)!.deleteConversationTitle,
-            textColor: ToldyaColor.ceriseRed,
+            textColor: Manset.danger,
             showDivider: false,
           ),
         ],

@@ -41,7 +41,11 @@ class Manset {
   static const Color danger = Color(0xFFB42318);
 }
 
-/// Manşet tipografisi: başlıklar Fraunces, gövde Inter.
+/// Manşet tipografisi: başlıklar Fraunces (serif), geri kalan her şey Inter.
+///
+/// Kural: serif yalnızca başlıklarda ve büyük rakamlarda. Buton, etiket,
+/// alan, gövde ve küçük notlar Inter. Yeni kodda doğrudan GoogleFonts veya
+/// fontFamily kullanma; aşağıdaki rollerden birini seç.
 class MansetType {
   MansetType._();
 
@@ -67,13 +71,53 @@ class MansetType {
     FontWeight fontWeight = FontWeight.w400,
     Color? color,
     double? height,
+    double? letterSpacing,
   }) =>
       GoogleFonts.inter(
         fontSize: fontSize,
         fontWeight: fontWeight,
         color: color ?? Manset.inkSoft,
         height: height,
+        letterSpacing: letterSpacing,
       );
+
+  // ---- İsimli roller (tek ölçek) ----
+
+  /// Ekran/hero başlığı: giriş ekranları, büyük boş durumlar. Serif 28.
+  static TextStyle display({Color? color}) =>
+      headline(fontSize: 28, fontWeight: FontWeight.w700, color: color, height: 1.15);
+
+  /// Sayfa veya kart başlığı. Serif 20.
+  static TextStyle title({Color? color, double fontSize = 20}) =>
+      headline(fontSize: fontSize, fontWeight: FontWeight.w600, color: color, height: 1.25);
+
+  /// Bölüm/satır başlığı (liste öğesi adı, ayar başlığı). Inter 15 kalın.
+  static TextStyle subtitle({Color? color}) =>
+      body(fontSize: 15, fontWeight: FontWeight.w600, color: color ?? Manset.ink, height: 1.3);
+
+  /// Buton ve sekme etiketi. Inter 15 kalın.
+  static TextStyle button({Color? color}) =>
+      body(fontSize: 15, fontWeight: FontWeight.w700, color: color ?? Manset.ink);
+
+  /// Küçük etiket / meta (tarih, kullanıcı adı, chip). Inter 13.
+  static TextStyle label({Color? color, FontWeight fontWeight = FontWeight.w500}) =>
+      body(fontSize: 13, fontWeight: fontWeight, color: color ?? Manset.muted, height: 1.3);
+
+  /// En küçük not (yardım metni, sayaç). Inter 12.
+  static TextStyle caption({Color? color}) =>
+      body(fontSize: 12, fontWeight: FontWeight.w400, color: color ?? Manset.muted, height: 1.35);
+
+  /// Gazete "üst başlığı": büyük harf, aralıklı, bölüm etiketi. Inter 11.
+  static TextStyle kicker({Color? color}) => body(
+        fontSize: 11,
+        fontWeight: FontWeight.w700,
+        color: color ?? Manset.muted,
+        letterSpacing: 1.1,
+      );
+
+  /// Büyük rakam (puan, oran, sayaç). Serif.
+  static TextStyle numeral({double fontSize = 24, Color? color}) =>
+      headline(fontSize: fontSize, fontWeight: FontWeight.w700, color: color, height: 1.1);
 
   /// Uygulama geneli metin teması: Inter gövde, Fraunces display/headline/title.
   static TextTheme textTheme(TextTheme base) {
@@ -96,7 +140,20 @@ class MansetType {
   }
 }
 
-/// 8px grid spacing
+/// Köşe ölçeği. Yalnızca bu dört değer kullanılır.
+class MansetRadius {
+  MansetRadius._();
+  /// Buton, giriş alanı, küçük kutu.
+  static const double control = 6.0;
+  /// Etiket/rozet, küçük chip.
+  static const double tag = 8.0;
+  /// Kart, panel, bottom sheet, diyalog.
+  static const double card = 16.0;
+  /// Hap (avatar halkası, sayaç, segment).
+  static const double pill = 999.0;
+}
+
+/// 4'ün katı boşluk ölçeği.
 const double spacing4 = 4.0;
 const double spacing8 = 8.0;
 const double spacing12 = 12.0;
@@ -104,81 +161,24 @@ const double spacing16 = 16.0;
 const double spacing24 = 24.0;
 const double spacing32 = 32.0;
 
-/// Bileşen radius (8–16px)
-const double radiusSmall = 8.0;
-const double radiusMedium = 12.0;
-const double radiusCard = 16.0;
+/// Eski adlar; Manşet köşe ölçeğine eşlendi.
+const double radiusSmall = MansetRadius.control;
+const double radiusMedium = MansetRadius.tag;
+const double radiusCard = MansetRadius.card;
 
-/// Minimal gölge (flat / çok hafif depth)
-List<BoxShadow> shadow = <BoxShadow>[
-  BoxShadow(
-    blurRadius: 6,
-    offset: Offset(0, 2),
-    color: Colors.black26,
-    spreadRadius: 0,
-  ),
-];
+/// Manşet gölgesizdir; eski çağrılar için boş liste.
+List<BoxShadow> shadow = const <BoxShadow>[];
 String get description => '';
 TextStyle get onPrimaryTitleText =>
-    TextStyle(color: Colors.white, fontWeight: FontWeight.w600);
-TextStyle get onPrimarySubTitleText => TextStyle(color: Colors.white);
-BoxDecoration softDecoration = BoxDecoration(
-  boxShadow: <BoxShadow>[
-    BoxShadow(
-      blurRadius: 8,
-      offset: Offset(5, 5),
-      color: Color(0xffe2e5ed),
-      spreadRadius: 5,
-    ),
-    BoxShadow(
-      blurRadius: 8,
-      offset: Offset(-5, -5),
-      color: Color(0xffffffff),
-      spreadRadius: 5,
-    ),
-  ],
-  color: Color(0xfff1f3f6),
-);
-TextStyle get titleStyle =>
-    TextStyle(
-        color: useDarkTheme ? AppColor.textPrimaryDark : AppColor.textPrimary,
-        fontSize: 16,
-        fontWeight: FontWeight.bold);
-TextStyle get subtitleStyle => TextStyle(
-    color: useDarkTheme ? AppColor.textSecondaryDark : AppColor.darkGrey,
-    fontSize: 14,
-    fontWeight: FontWeight.bold);
-TextStyle get userNameStyle => TextStyle(
-    color: useDarkTheme ? AppColor.textSecondaryDark : AppColor.darkGrey,
-    fontSize: 12,
-    fontWeight: FontWeight.bold);
-TextStyle get textStyle14 => TextStyle(
-    color: useDarkTheme ? AppColor.textSecondaryDark : AppColor.darkGrey,
-    fontSize: 14,
-    fontWeight: FontWeight.bold);
-
-class ToldyaColor {
-  /// Logo mavisi (#2563EB) – yeni Toldya logosu ile uyumlu
-  static final Color logoBlue = Color(0xFF2563EB);
-  static final Color logoBlueLight = Color(0xFF3B82F6);
-  static final Color bondiBlue = Color.fromRGBO(0, 132, 180, 1.0);
-  static final Color yesGreen = Color.fromRGBO(18, 176, 55, 1);
-  static final Color okRed = Color.fromRGBO(102, 37, 17, 1);
-  static final Color noRed = Color.fromRGBO(217, 4, 4, 1);
-  static final Color cerulean = Color.fromRGBO(0, 172, 237, 1.0);
-  static final Color spindle = Color.fromRGBO(192, 222, 237, 1.0);
-  static final Color white = Color.fromRGBO(255, 255, 255, 1.0);
-  static final Color black = Color.fromRGBO(0, 0, 0, 1.0);
-  static final Color woodsmoke = Color.fromRGBO(20, 23, 2, 1.0);
-  static final Color woodsmoke_50 = Color.fromRGBO(20, 23, 2, 0.5);
-  static final Color mystic = Color.fromRGBO(230, 236, 240, 1.0);
-  static final Color dodgetBlue = Color(0xfff7892b);
-  static final Color dodgetBlue_50 = Color.fromRGBO(29, 162, 240, 0.5);
-  static final Color paleSky = Color.fromRGBO(101, 119, 133, 1.0);
-  static final Color ceriseRed = Color.fromRGBO(224, 36, 94, 1.0);
-  static final Color paleSky50 = Color.fromRGBO(101, 118, 133, 0.5);
-  static final Color primaryColor = Colors.yellow.shade500;
-}
+    MansetType.body(color: Manset.paper, fontWeight: FontWeight.w600);
+TextStyle get onPrimarySubTitleText => MansetType.body(color: Manset.paper);
+TextStyle get titleStyle => MansetType.body(
+    color: Manset.ink, fontSize: 16, fontWeight: FontWeight.w700);
+TextStyle get subtitleStyle => MansetType.body(
+    color: Manset.muted, fontSize: 14, fontWeight: FontWeight.w600);
+TextStyle get userNameStyle => MansetType.label();
+TextStyle get textStyle14 => MansetType.body(
+    color: Manset.muted, fontSize: 14, fontWeight: FontWeight.w600);
 
 /// Eski "neon" vurgu adları; Manşet'te kâğıt üstünde okunur tonlara eşlendi.
 class AppNeon {
@@ -208,7 +208,7 @@ class AppColor {
   static final Color textSecondaryDark = Manset.muted;
 }
 
-/// Koyu tema kapalı: Manşet açık tema tek tema.
+/// Koyu tema yok: Manşet açık tema tek tema. Eski çağrılar için false.
 bool get useDarkTheme => false;
 
 /// Mockup’larla uyumlu tek tip değerler (kart, boşluk, radius)
@@ -233,7 +233,7 @@ class MockupDesign {
 }
 
 class AppTheme {
-  static ThemeData get apptheme => useDarkTheme ? _darkTheme : _lightTheme;
+  static ThemeData get apptheme => _lightTheme;
 
   /// Manşet açık tema.
   static final ThemeData _lightTheme = ThemeData(
@@ -362,60 +362,6 @@ class AppTheme {
       outline: Manset.ruleStrong,
       outlineVariant: Manset.rule,
       error: Manset.danger,
-      onError: Colors.white,
-    ),
-  );
-
-  static final ThemeData _darkTheme = ThemeData(
-    brightness: Brightness.dark,
-    primarySwatch: Colors.blue,
-    scaffoldBackgroundColor: AppColor.surfaceDark,
-    primaryColor: ToldyaColor.logoBlue,
-    cardColor: AppColor.cardDark,
-    unselectedWidgetColor: AppColor.textSecondaryDark,
-    bottomSheetTheme: BottomSheetThemeData(
-      backgroundColor: AppColor.cardDark,
-    ),
-    appBarTheme: AppBarTheme(
-      backgroundColor: AppColor.surfaceDark,
-      foregroundColor: AppColor.textPrimaryDark,
-      iconTheme: IconThemeData(color: AppColor.textPrimaryDark, size: 24),
-      elevation: 0,
-      scrolledUnderElevation: 0,
-      titleTextStyle: TextStyle(
-        color: AppColor.textPrimaryDark,
-        fontSize: 20,
-        fontWeight: FontWeight.w600,
-      ),
-    ),
-    iconButtonTheme: IconButtonThemeData(
-      style: IconButton.styleFrom(
-        minimumSize: Size(44, 44),
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      ),
-    ),
-    tabBarTheme: TabBarThemeData(
-      labelStyle: titleStyle.copyWith(color: ToldyaColor.logoBlue, fontSize: 14),
-      unselectedLabelColor: AppColor.textSecondaryDark,
-      unselectedLabelStyle: titleStyle.copyWith(color: AppColor.textSecondaryDark, fontSize: 14),
-      labelColor: ToldyaColor.logoBlue,
-      labelPadding: EdgeInsets.symmetric(vertical: 12, horizontal: 4),
-      indicatorColor: ToldyaColor.logoBlue,
-      indicatorSize: TabBarIndicatorSize.label,
-    ),
-    floatingActionButtonTheme: FloatingActionButtonThemeData(
-      backgroundColor: ToldyaColor.logoBlue,
-      foregroundColor: Colors.white,
-      elevation: 2,
-    ),
-    colorScheme: ColorScheme.dark(
-      primary: ToldyaColor.logoBlue,
-      secondary: AppNeon.cyan,
-      surface: AppColor.cardDark,
-      error: AppNeon.red,
-      onPrimary: Colors.white,
-      onSecondary: Colors.white,
-      onSurface: AppColor.textPrimaryDark,
       onError: Colors.white,
     ),
   );

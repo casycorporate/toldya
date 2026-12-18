@@ -48,7 +48,7 @@ class TrendsPage extends StatelessWidget {
             width: 40,
             height: 5,
             decoration: BoxDecoration(
-              color: ToldyaColor.paleSky50,
+              color: Manset.muted,
               borderRadius: BorderRadius.circular(10),
             ),
           ),
@@ -83,7 +83,7 @@ class TrendsPage extends StatelessWidget {
         },
         child: RadioListTile<SortUser>(
           value: sortBy,
-          activeColor: ToldyaColor.dodgetBlue,
+          activeColor: Manset.yes,
           title: Text(text, style: subtitleStyle),
           controlAffinity: ListTileControlAffinity.trailing,
         ),

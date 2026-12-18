@@ -33,27 +33,19 @@ class _WelcomePageState extends State<WelcomePage> {
             ),
           );
         },
-        borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
+        borderRadius: BorderRadius.circular(MansetRadius.control),
         child: Container(
           width: MediaQuery.of(context).size.width,
           padding: EdgeInsets.symmetric(vertical: 16),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
+            borderRadius: BorderRadius.circular(MansetRadius.control),
             color: theme.colorScheme.primary,
-            boxShadow: [
-              BoxShadow(
-                color: (theme.colorScheme.primary).withValues(alpha: 0.35),
-                offset: Offset(0, 6),
-                blurRadius: 16,
-                spreadRadius: 0,
-              ),
-            ],
           ),
           child: Text(
             AppLocalizations.of(context)!.login,
-            style: GoogleFonts.fraunces(
-              fontSize: 20,
+            style: GoogleFonts.inter(
+              fontSize: 16,
               fontWeight: FontWeight.w700,
               color: theme.colorScheme.onPrimary,
             ),
@@ -78,13 +70,13 @@ class _WelcomePageState extends State<WelcomePage> {
             ),
           );
         },
-        borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
+        borderRadius: BorderRadius.circular(MansetRadius.control),
         child: Container(
           width: MediaQuery.of(context).size.width,
           padding: EdgeInsets.symmetric(vertical: 16),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
+            borderRadius: BorderRadius.circular(MansetRadius.control),
             border: Border.all(
               color: theme.colorScheme.primary,
               width: 2,
@@ -92,8 +84,8 @@ class _WelcomePageState extends State<WelcomePage> {
           ),
           child: Text(
             AppLocalizations.of(context)!.signUp,
-            style: GoogleFonts.fraunces(
-              fontSize: 20,
+            style: GoogleFonts.inter(
+              fontSize: 16,
               fontWeight: FontWeight.w600,
               color: theme.colorScheme.primary,
             ),
@@ -163,7 +155,7 @@ class _WelcomePageState extends State<WelcomePage> {
         Text(
           AppLocalizations.of(context)!.tagline,
           textAlign: TextAlign.center,
-          style: GoogleFonts.fraunces(
+          style: GoogleFonts.inter(
             fontSize: 15,
             fontWeight: FontWeight.w400,
             color: theme.colorScheme.onSurface.withValues(alpha: 0.75),
@@ -181,7 +173,7 @@ class _WelcomePageState extends State<WelcomePage> {
   //     width: MediaQuery.of(context).size.width,
   //     child: FlatButton(
   //       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
-  //       color: ToldyaColor.dodgetBlue,
+  //       color: Manset.ink,
   //       onPressed: () {
   //         var state = Provider.of<AuthState>(context,listen: false);
   //         Navigator.push(
@@ -278,7 +270,7 @@ class _WelcomePageState extends State<WelcomePage> {
   //                   child: TitleText(
   //                     ' Giriş',
   //                     fontSize: 14,
-  //                     color: ToldyaColor.dodgetBlue,
+  //                     color: Manset.ink,
   //                     fontWeight: FontWeight.w300,
   //                   ),
   //                 ),

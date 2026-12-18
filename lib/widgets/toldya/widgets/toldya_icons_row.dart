@@ -171,7 +171,7 @@ class ToldyaIconsRow extends StatelessWidget {
                     },
                     child: customText(AppLocalizations.of(context)!.iSayYes,
                         style: subtitleStyle.copyWith(
-                            color: ToldyaColor.cerulean)),
+                            color: Manset.yes)),
                   ),
                   SizedBox(width: fullWidth(context) * 0.4),
                   customSwitcherWidget(
@@ -186,7 +186,7 @@ class ToldyaIconsRow extends StatelessWidget {
                     },
                     child: customText(AppLocalizations.of(context)!.iSayNo,
                         style: subtitleStyle.copyWith(
-                            color: ToldyaColor.cerulean)),
+                            color: Manset.yes)),
                   ),
                 ],
               ),

@@ -56,7 +56,7 @@ class _UpdateAppState extends State<UpdateApp> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ToldyaColor.mystic,
+      backgroundColor: Manset.paper,
       body: Container(
         margin: EdgeInsets.symmetric(horizontal: 36),
         child: Column(
@@ -86,7 +86,7 @@ class _UpdateAppState extends State<UpdateApp> with WidgetsBindingObserver {
                 style: TextButton.styleFrom(
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(30)),
-                  backgroundColor: ToldyaColor.dodgetBlue,
+                  backgroundColor: Manset.ink,
                   padding: EdgeInsets.symmetric(horizontal: 30, vertical: 10),
                 ),
                 onPressed: () {

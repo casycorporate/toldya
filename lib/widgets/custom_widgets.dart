@@ -9,18 +9,11 @@ import 'package:toldya/widgets/newWidget/custom_loader.dart';
 import 'package:toldya/widgets/toldya_logo.dart';
 import 'newWidget/image_grid_item.dart';
 
+/// Üst çubuk başlığı: AppBarTheme ile aynı (Fraunces 22).
 Widget customTitleText(String title, {BuildContext? context}) {
-  final color = context != null
-      ? Theme.of(context).colorScheme.onSurface
-      : Colors.black87;
   return Text(
     title,
-    style: TextStyle(
-      color: color,
-      fontFamily: 'HelveticaNeue',
-      fontWeight: FontWeight.w900,
-      fontSize: 20,
-    ),
+    style: MansetType.headline(fontSize: 22, fontWeight: FontWeight.w700),
   );
 }
 
@@ -560,7 +553,7 @@ void openImagePicker(BuildContext context, Function onImageSelected,int type) {
     builder: (BuildContext context) {
       return Container(
         decoration: BoxDecoration(
-        color: ToldyaColor.white,
+        color: Manset.paper,
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(25),
           topRight: Radius.circular(25),
