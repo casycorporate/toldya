@@ -30,7 +30,7 @@ class TokenEarnPageContent extends StatelessWidget {
       children: [
           _EarnCard(
             icon: Icons.play_circle_filled,
-            iconColor: AppNeon.orange,
+            iconColor: Manset.ink,
             title: AppLocalizations.of(context)!.watchAdTitle,
             subtitle: AppLocalizations.of(context)!.tokenEarnFreeSubtitle('50'),
             buttonLabel: AppLocalizations.of(context)!.watch,

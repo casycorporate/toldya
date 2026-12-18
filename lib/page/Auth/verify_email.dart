@@ -793,7 +793,7 @@ class _SuccessView extends StatelessWidget {
           Text(
             l10n.emailVerifySuccessTitle,
             textAlign: TextAlign.center,
-            style: TextStyle(
+            style: MansetType.headline(
               color: onSurface,
               fontSize: 24,
               fontWeight: FontWeight.w800,

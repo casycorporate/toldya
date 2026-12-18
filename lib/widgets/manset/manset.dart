@@ -192,7 +192,7 @@ class MansetEmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 56, color: Manset.ruleStrong),
+            Icon(icon, size: 64, color: Manset.ruleStrong),
             const SizedBox(height: spacing16),
             Text(title, style: MansetType.title(), textAlign: TextAlign.center),
             if (subtitle != null && subtitle!.isNotEmpty) ...[

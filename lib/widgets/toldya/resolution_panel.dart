@@ -127,13 +127,13 @@ class _ResolutionPanelState extends State<ResolutionPanel> {
     final count = m.disputeCount ?? (m.disputedByUserIds?.length ?? 0);
     switch (m.disputeStatus) {
       case 'review':
-        out.add(_status(Icons.hourglass_top, l10n.resolutionDisputeUnderReview, AppNeon.orange));
+        out.add(_status(Icons.hourglass_top, l10n.resolutionDisputeUnderReview, Manset.noText));
         break;
       case 'upheld':
         out.add(_status(Icons.verified, l10n.resolutionDisputeUpheld, AppNeon.green));
         break;
       case 'overturned':
-        out.add(_status(Icons.swap_horiz, l10n.resolutionDisputeOverturned, AppNeon.orange));
+        out.add(_status(Icons.swap_horiz, l10n.resolutionDisputeOverturned, Manset.noText));
         break;
       default:
         if (m.isDisputeWindowOpen()) {
@@ -162,7 +162,7 @@ class _ResolutionPanelState extends State<ResolutionPanel> {
       out.add(Padding(
         padding: const EdgeInsets.only(top: 8),
         child: Text(l10n.disputed,
-            style: TextStyle(color: AppNeon.orange, fontWeight: FontWeight.w600)),
+            style: TextStyle(color: Manset.noText, fontWeight: FontWeight.w600)),
       ));
     } else if (m.canDispute(userId)) {
       out.add(Padding(
@@ -174,8 +174,8 @@ class _ResolutionPanelState extends State<ResolutionPanel> {
               : const Icon(Icons.flag_outlined, size: 18),
           label: Text(l10n.dispute),
           style: OutlinedButton.styleFrom(
-            foregroundColor: AppNeon.orange,
-            side: BorderSide(color: AppNeon.orange.withValues(alpha: 0.6)),
+            foregroundColor: Manset.noText,
+            side: BorderSide(color: Manset.noText.withValues(alpha: 0.6)),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(MansetRadius.control)),
           ),
         ),

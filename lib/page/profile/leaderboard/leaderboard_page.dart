@@ -247,7 +247,7 @@ class _LeaderTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final scoreColor = isPredictor ? AppNeon.green : AppNeon.orange;
+    final scoreColor = isPredictor ? Manset.success : Manset.ink;
     final displayName = user.displayName ?? user.userName ?? '';
     final handle = user.userName ?? '';
     final handleText = handle.startsWith('@') ? handle : '@$handle';

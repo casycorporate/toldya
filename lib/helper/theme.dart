@@ -306,11 +306,15 @@ class AppTheme {
         foregroundColor: Manset.ink,
         side: BorderSide(color: Manset.ruleStrong),
         minimumSize: Size(44, 44),
+        textStyle: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(MansetRadius.control)),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
-      style: TextButton.styleFrom(foregroundColor: Manset.yes),
+      style: TextButton.styleFrom(
+        foregroundColor: Manset.yes,
+        textStyle: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600),
+      ),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,

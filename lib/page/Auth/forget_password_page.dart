@@ -87,7 +87,7 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
         Text(
           l10n.forgotPasswordTitle,
           textAlign: TextAlign.center,
-          style: TextStyle(
+          style: MansetType.headline(
             color: theme.colorScheme.onSurface,
             fontSize: 24,
             fontWeight: FontWeight.w800,
@@ -147,7 +147,7 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
         Text(
           l10n.forgotPasswordSentTitle,
           textAlign: TextAlign.center,
-          style: TextStyle(
+          style: MansetType.headline(
             color: theme.colorScheme.onSurface,
             fontSize: 24,
             fontWeight: FontWeight.w800,
