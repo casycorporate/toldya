@@ -45,8 +45,7 @@ class _LeaderboardPageState extends State<LeaderboardPage>
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final titleColor = isDark ? MockupDesign.textPrimary : theme.colorScheme.onSurface;
+    const titleColor = Manset.ink;
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (bool didPop, dynamic result) {
@@ -248,7 +247,7 @@ class _LeaderTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final scoreColor = isPredictor ? AppNeon.green : AppNeon.orange;
+    final scoreColor = isPredictor ? Manset.success : Manset.ink;
     final displayName = user.displayName ?? user.userName ?? '';
     final handle = user.userName ?? '';
     final handleText = handle.startsWith('@') ? handle : '@$handle';
@@ -285,7 +284,7 @@ class _LeaderTile extends StatelessWidget {
               ),
               SizedBox(width: 10),
               ClipRRect(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(MansetRadius.card),
                 child: customProfileImage(context, user.profilePic, userId: user.userId, height: 44),
               ),
               SizedBox(width: 12),
@@ -314,7 +313,7 @@ class _LeaderTile extends StatelessWidget {
                           Icon(
                             Icons.local_fire_department,
                             size: 16,
-                            color: Colors.orange,
+                            color: Manset.no,
                           ),
                         ],
                       ],

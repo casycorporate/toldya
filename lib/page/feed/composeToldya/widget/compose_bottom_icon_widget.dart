@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:toldya/helper/theme.dart';
 import 'package:toldya/widgets/custom_widgets.dart';
 
 /// Alt çubuk: karakter sayacı. Kamera/galeri kaldırıldı (izin yok); görsel ekleme şimdilik kapalı.
@@ -24,7 +25,7 @@ class _ComposeBottomIconWidgetState extends State<ComposeBottomIconWidget> {
 
   @override
   void initState() {
-    wordCountColor = Colors.blue;
+    wordCountColor = Manset.ink;
     widget.textEditingController.addListener(updateUI);
     super.initState();
   }
@@ -35,11 +36,11 @@ class _ComposeBottomIconWidgetState extends State<ComposeBottomIconWidget> {
       if (widget.textEditingController.text.isNotEmpty) {
         if (widget.textEditingController.text.length > 259 &&
             widget.textEditingController.text.length < 280) {
-          wordCountColor = Colors.orange;
+          wordCountColor = Manset.noText;
         } else if (widget.textEditingController.text.length >= 280) {
           wordCountColor = Theme.of(context).colorScheme.error;
         } else {
-          wordCountColor = Colors.blue;
+          wordCountColor = Manset.ink;
         }
       }
     });
@@ -74,7 +75,7 @@ class _ComposeBottomIconWidgetState extends State<ComposeBottomIconWidget> {
                         children: <Widget>[
                           CircularProgressIndicator(
                             value: getToldyaCharLimit(),
-                            backgroundColor: Colors.grey,
+                            backgroundColor: Manset.rule,
                             valueColor:
                                 AlwaysStoppedAnimation<Color>(wordCountColor),
                           ),

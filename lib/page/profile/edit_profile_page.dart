@@ -198,7 +198,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: isSelected ? AppNeon.cyan : Colors.transparent,
+                          color: isSelected ? Manset.ink : Colors.transparent,
                           width: isSelected ? 2 : 1,
                         ),
                       ),
@@ -333,7 +333,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                               ),
                             ),
                             if (isSelected)
-                              Icon(Icons.check_circle, color: AppNeon.cyan, size: 28),
+                              Icon(Icons.check_circle, color: Manset.ink, size: 28),
                           ],
                         ),
                       ),
@@ -386,15 +386,15 @@ class _EditProfilePageState extends State<EditProfilePage> {
             ),
             border: OutlineInputBorder(
               borderSide: BorderSide.none,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(MansetRadius.control),
             ),
             enabledBorder: OutlineInputBorder(
               borderSide: BorderSide.none,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(MansetRadius.control),
             ),
             focusedBorder: OutlineInputBorder(
               borderSide: BorderSide.none,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(MansetRadius.control),
             ),
             suffixIcon: suffixIcon == null
                 ? null

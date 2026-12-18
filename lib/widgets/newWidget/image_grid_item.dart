@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:toldya/helper/theme.dart';
 import 'package:toldya/widgets/toldya_logo.dart';
 import 'data_holder.dart';
 
@@ -76,7 +77,7 @@ class _ImageGridItemState extends State<ImageGridItem> {
           height: 90,
           width: 90,
           decoration: BoxDecoration(
-            border: Border.all(color: Colors.orange, width: 5),
+            border: Border.all(color: Manset.ink, width: 3),
             shape: BoxShape.circle,
             image: DecorationImage(
                 image: NetworkImage(imageFile),

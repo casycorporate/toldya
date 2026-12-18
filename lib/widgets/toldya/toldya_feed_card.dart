@@ -48,11 +48,11 @@ String _statuBadgeLabel(BuildContext context, int? statu) {
 }
 
 Color _statuAccent(int? statu) {
-  if (statu == 7) return const Color(0xFFFF6B6B);
+  if (statu == 7) return Manset.danger;
   // İptal + iade: nötr gri, uyarı değil.
-  if (statu == 8) return const Color(0xFF8A8A8A);
+  if (statu == 8) return Manset.muted;
   // Pending + admin review: warm tone; main accent is used for rejected.
-  return const Color(0xFFFFB74D);
+  return Manset.noText;
 }
 
 IconData _statuIcon(int? statu) {
@@ -117,7 +117,7 @@ class Toldya extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     border: Border(
-                      left: BorderSide(width: 3.0, color: Colors.grey.shade400),
+                      left: BorderSide(width: 3.0, color: Manset.ruleStrong),
                     ),
                   ),
                 ),
@@ -177,8 +177,8 @@ class Toldya extends StatelessWidget {
                         type: type,
                         model: model,
                         isToldyaDetail: type == ToldyaType.Detail,
-                        iconColor: Theme.of(context).textTheme.bodySmall?.color ?? Colors.grey,
-                        iconEnableColor: ToldyaColor.ceriseRed,
+                        iconColor: Theme.of(context).textTheme.bodySmall?.color ?? Manset.muted,
+                        iconEnableColor: Manset.danger,
                         size: 20,
                         scaffoldKey: scaffoldKey ?? GlobalKey<ScaffoldState>(),
                       ),
@@ -232,16 +232,9 @@ class _ToldyaBody extends StatelessWidget {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: AppNeon.orange.withValues(alpha: 0.8),
-                      width: 2,
+                      color: Manset.ruleStrong,
+                      width: 1.5,
                     ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppNeon.orange.withValues(alpha: 0.2),
-                        blurRadius: 8,
-                        spreadRadius: 0,
-                      ),
-                    ],
                   ),
                   child: ClipOval(
                     child: Container(
@@ -656,7 +649,7 @@ class _ToldyaDetailBody extends StatelessWidget {
                           fontWeight: descriptionFontWeight,
                         ),
                         urlStyle: TextStyle(
-                          color: Colors.blue,
+                          color: Manset.yes,
                           fontSize: descriptionFontSize,
                           fontWeight: descriptionFontWeight,
                         ),

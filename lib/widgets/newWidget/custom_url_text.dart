@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:toldya/helper/theme.dart';
 import 'package:toldya/helper/utility.dart';
 class UrlText extends StatelessWidget {
   final String? text;
@@ -47,7 +48,7 @@ class UrlText extends StatelessWidget {
             onHashTagPressed: onHashTagPressed,
             text: result.text,
             style:
-                urlStyle ?? TextStyle(color: Colors.blue)));
+                urlStyle ?? TextStyle(color: Manset.yes)));
       } else {
         widgets.add(TextSpan(
             text: result.text,

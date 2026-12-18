@@ -72,13 +72,6 @@ class _SidebarMenuState extends State<SidebarMenu> {
                       color: Manset.ink,
                       width: _avatarRingWidth,
                     ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.2),
-                        blurRadius: 8,
-                        offset: Offset(0, 2),
-                      ),
-                    ],
                   ),
                   child: ClipOval(
                     child: (state.userModel?.profilePic ?? dummyProfilePic) == kToldyaLogo
@@ -161,7 +154,7 @@ class _SidebarMenuState extends State<SidebarMenu> {
                 }
               : null,
           borderRadius: BorderRadius.circular(16),
-          splashColor: AppNeon.cyan.withValues(alpha: 0.12),
+          splashColor: Manset.ink.withValues(alpha: 0.06),
           child: Container(
             decoration: BoxDecoration(
               color: MockupDesign.card.withValues(alpha: 0.72),
@@ -221,7 +214,7 @@ class _SidebarMenuState extends State<SidebarMenu> {
   //                 icon: AppIcon.bulbOn,
   //                 istwitterIcon: true,
   //                 size: 25,
-  //                 iconColor: ToldyaColor.dodgetBlue),
+  //                 iconColor: Manset.ink),
   //             Spacer(),
   //             Image.asset(
   //               "assets/images/qr.png",
@@ -281,8 +274,8 @@ class _SidebarMenuState extends State<SidebarMenu> {
                 const SizedBox(height: 6),
                 Text(
                   '$pegCount',
-                  style: TextStyle(
-                    color: AppNeon.orange,
+                  style: MansetType.headline(
+                    color: Manset.ink,
                     fontSize: 26,
                     fontWeight: FontWeight.w800,
                   ),
@@ -293,9 +286,9 @@ class _SidebarMenuState extends State<SidebarMenu> {
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: AppNeon.cyan.withValues(alpha: 0.10),
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: AppNeon.cyan.withValues(alpha: 0.25)),
+                color: Manset.tint,
+                borderRadius: BorderRadius.circular(MansetRadius.card),
+                border: Border.all(color: Manset.rule),
               ),
               child: const Icon(
                 Icons.account_balance_wallet_rounded,
@@ -320,7 +313,7 @@ class _SidebarMenuState extends State<SidebarMenu> {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(MansetRadius.card),
         splashColor: color.withValues(alpha: 0.12),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
@@ -355,7 +348,7 @@ class _SidebarMenuState extends State<SidebarMenu> {
           _systemFooterItem(
             l10n.drawerSettingsAndPrivacy,
             icon: Icons.settings_outlined,
-            color: AppNeon.blue,
+            color: Manset.ink,
             onTap: () => _navigateTo('SettingsAndPrivacyPage'),
           ),
           const SizedBox(height: 8),

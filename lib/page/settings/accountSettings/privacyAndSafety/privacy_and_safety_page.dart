@@ -111,7 +111,6 @@ class _SettingsCard extends StatelessWidget {
         color: MockupDesign.card,
         borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
         border: Border.all(color: MockupDesign.cardBorder),
-        boxShadow: MockupDesign.cardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -145,7 +144,6 @@ class _DangerCard extends StatelessWidget {
         color: MockupDesign.card,
         borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
         border: Border.all(color: Manset.danger.withValues(alpha: 0.2)),
-        boxShadow: MockupDesign.cardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -172,7 +170,7 @@ class _TappableRow extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(MansetRadius.card),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
           child: Row(
@@ -401,7 +399,7 @@ class _DangerDeleteRowState extends State<_DangerDeleteRow> {
       color: Colors.transparent,
       child: InkWell(
         onTap: () => _confirmDelete(context),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(MansetRadius.card),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 12),
           child: Row(

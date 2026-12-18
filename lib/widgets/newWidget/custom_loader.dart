@@ -4,6 +4,7 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:toldya/widgets/toldya_logo.dart';
 import 'package:toldya/widgets/custom_widgets.dart';
+import 'package:toldya/helper/theme.dart';
 
 class CustomLoader {
   static CustomLoader? _customLoader;
@@ -50,11 +51,8 @@ class CustomLoader {
   }
 
   CustomScreenLoader buildLoader(BuildContext context, {Color? backgroundColor}) {
-    final theme = Theme.of(context);
-    final bg = backgroundColor ??
-        (theme.brightness == Brightness.dark
-            ? Colors.black.withValues(alpha: 0.75)
-            : const Color(0xffa8a8a8).withValues(alpha: 0.5));
+    // Manşet: ekranı kâğıt tonunda örten yarı saydam perde.
+    final bg = backgroundColor ?? Manset.paper.withValues(alpha: 0.8);
     var height = 150.0;
     return CustomScreenLoader(
       height: height,
@@ -70,16 +68,14 @@ class CustomScreenLoader extends StatelessWidget {
   final double width;
   const CustomScreenLoader({
     super.key,
-    this.backgroundColor = const Color(0xfff8f8f8),
+    this.backgroundColor = Manset.paper,
     this.height = 30,
     this.width = 30,
   });
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final indicatorColor = theme.colorScheme.primary;
+    const indicatorColor = Manset.ink;
     return Container(
       color: backgroundColor,
       child: Container(
@@ -97,9 +93,6 @@ class CustomScreenLoader extends StatelessWidget {
                 : CircularProgressIndicator(
                     strokeWidth: 2,
                     color: indicatorColor,
-                    backgroundColor: isDark
-                        ? theme.colorScheme.onSurface.withValues(alpha: 0.12)
-                        : null,
                   ),
             ToldyaLogo(
               height: 30,

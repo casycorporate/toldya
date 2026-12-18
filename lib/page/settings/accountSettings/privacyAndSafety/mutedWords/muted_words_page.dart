@@ -23,7 +23,6 @@ class MutedWordsPage extends StatelessWidget {
             color: MockupDesign.card,
             borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
             border: Border.all(color: MockupDesign.cardBorder),
-            boxShadow: MockupDesign.cardShadow,
           ),
           padding: const EdgeInsets.all(MockupDesign.cardPadding),
           child: Column(

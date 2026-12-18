@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:toldya/helper/theme.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
@@ -41,9 +42,9 @@ void _showStakeHint(BuildContext context, String message) {
       behavior: SnackBarBehavior.floating,
       content: Text(
         message,
-        style: const TextStyle(color: Colors.white, fontSize: 13),
+        style: MansetType.body(color: Colors.white, fontSize: 13),
       ),
-      backgroundColor: const Color(0xFF1A1F2E),
+      backgroundColor: Manset.ink,
       duration: const Duration(seconds: 3),
       margin: const EdgeInsets.fromLTRB(12, 0, 12, 12),
     ),

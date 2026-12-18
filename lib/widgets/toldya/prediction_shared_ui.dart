@@ -53,14 +53,6 @@ class YesNoProgressWithTooltip extends StatelessWidget {
         Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(barHeight / 2),
-            boxShadow: [
-              BoxShadow(
-                color: yesColor.withValues(alpha: 0.3),
-                blurRadius: 8,
-                spreadRadius: 0,
-                offset: Offset(0, 0),
-              ),
-            ],
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(barHeight / 2),

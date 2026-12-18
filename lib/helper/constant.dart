@@ -28,7 +28,6 @@ const String kToldyaLogoDark = 'assets/images/toldya_dark.svg';
 
 /// Varsayılan profil resmi (uygulama logosu).
 String dummyProfilePic = kToldyaLogo;
-String appFont = 'HelveticaNeuea';
 
 /// Kayıt sırasında rastgele atanacak varsayılan avatarlar.
 List<String> dummyProfilePicList = [

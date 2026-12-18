@@ -567,7 +567,7 @@ class _ProfilePageState extends State<ProfilePage>
                 style: TextButton.styleFrom(
                   padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   foregroundColor: AppNeon.green,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(MansetRadius.control)),
                 ),
               ),
             ),
@@ -1205,7 +1205,7 @@ class UserNameRowWidget extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               decoration: BoxDecoration(
                 color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(MansetRadius.card),
                 border: Border.all(color: Theme.of(context).primaryColor.withValues(alpha: 0.3)),
               ),
               child: Row(
@@ -1318,7 +1318,7 @@ class UserNameRowWidget extends StatelessWidget {
                     padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     foregroundColor: Theme.of(context).primaryColor,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: BorderRadius.circular(MansetRadius.control),
                     ),
                   ),
                 ),

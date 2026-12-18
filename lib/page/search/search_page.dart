@@ -223,7 +223,7 @@ class _SearchPageState extends State<SearchPage> {
                 padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 decoration: BoxDecoration(
                   color: selected ? Colors.transparent : Manset.tint,
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(MansetRadius.card),
                   border: Border.all(
                     color: selected ? Manset.ink : Manset.ruleStrong,
                     width: 1.5,
@@ -472,7 +472,7 @@ class _SuggestionPredictionTile extends StatelessWidget {
         padding: EdgeInsets.all(8),
         decoration: BoxDecoration(
           color: AppNeon.green.withValues(alpha: 0.2),
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(MansetRadius.card),
         ),
         child: Icon(Icons.analytics_outlined, color: AppNeon.green, size: 22),
       ),
@@ -562,7 +562,7 @@ class _ResultsPeopleTabState extends State<_ResultsPeopleTab> {
             padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             decoration: BoxDecoration(
               color: MockupDesign.card,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(MansetRadius.card),
               border: Border.all(color: MockupDesign.cardBorder),
             ),
             child: Row(

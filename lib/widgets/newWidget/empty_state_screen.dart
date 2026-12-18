@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/theme.dart';
+import 'package:toldya/widgets/manset/manset.dart';
 
-/// Ortak boş durum içeriği: minimalist dark arka plan, ikon, başlık, alt yazı.
+/// Ortak boş durum içeriği; görünüm [MansetEmptyState] ile ortak.
 class EmptyStateContent extends StatelessWidget {
   const EmptyStateContent({
     super.key,
@@ -22,61 +23,14 @@ class EmptyStateContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final displayTitle = title ?? l10n.emptyPredictionsDefaultTitle;
-    final displaySubtitle = subtitle ?? l10n.emptyPredictionsDefaultSubtitle;
-    final displayIcon = icon ?? Icons.inbox_outlined;
     return Container(
-      color: MockupDesign.background,
-      child: Center(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: MockupDesign.screenPadding * 2),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                displayIcon,
-                size: 100,
-                color: Manset.ruleStrong,
-              ),
-              SizedBox(height: 32),
-              Text(
-                displayTitle,
-                style: TextStyle(
-                  color: Manset.ink,
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              SizedBox(height: 16),
-              Text(
-                displaySubtitle,
-                style: TextStyle(
-                  color: Manset.muted,
-                  fontSize: 16,
-                  fontWeight: FontWeight.normal,
-                  height: 1.4,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              if (ctaLabel != null && onCtaPressed != null) ...[
-                SizedBox(height: 22),
-                TextButton(
-                  onPressed: onCtaPressed,
-                  style: TextButton.styleFrom(
-                    foregroundColor: Manset.ink,
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                  ),
-                  child: Text(
-                    ctaLabel!,
-                    style: const TextStyle(fontWeight: FontWeight.w700),
-                  ),
-                ),
-              ],
-            ],
-          ),
-        ),
+      color: Manset.paper,
+      child: MansetEmptyState(
+        title: title ?? l10n.emptyPredictionsDefaultTitle,
+        subtitle: subtitle ?? l10n.emptyPredictionsDefaultSubtitle,
+        icon: icon ?? Icons.inbox_outlined,
+        actionLabel: ctaLabel,
+        onAction: onCtaPressed,
       ),
     );
   }
@@ -120,11 +74,7 @@ class EmptyStateScreen extends StatelessWidget {
         centerTitle: true,
         title: Text(
           AppLocalizations.of(context)!.appTitle,
-          style: TextStyle(
-            color: Theme.of(context).colorScheme.onSurface,
-            fontSize: 20,
-            fontWeight: FontWeight.w600,
-          ),
+          style: MansetType.headline(fontSize: 22, fontWeight: FontWeight.w700),
         ),
         actions: [
           IconButton(

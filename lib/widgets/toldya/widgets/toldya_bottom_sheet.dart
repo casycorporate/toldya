@@ -20,7 +20,7 @@ class ToldyaBottomSheet {
   Widget toldyaOptionIcon(BuildContext context,
       {required FeedModel model, required ToldyaType type, required GlobalKey<ScaffoldState> scaffoldKey}) {
     return customInkWell(
-        radius: BorderRadius.circular(20),
+        radius: BorderRadius.circular(MansetRadius.card),
         context: context,
         onPressed: () {
           _openbottomSheet(context,
@@ -105,7 +105,7 @@ class ToldyaBottomSheet {
                 height: 4,
                 decoration: BoxDecoration(
                   color: Manset.ruleStrong,
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(MansetRadius.card),
                 ),
               ),
               SizedBox(height: 16),
@@ -233,7 +233,7 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
       if (mounted) {
         final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.errorGeneric), backgroundColor: Colors.red),
+          SnackBar(content: Text(l10n.errorGeneric), backgroundColor: Manset.danger),
         );
       }
     } finally {
@@ -275,7 +275,7 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
                   height: 4,
                   decoration: BoxDecoration(
                     color: Manset.ruleStrong,
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(MansetRadius.card),
                   ),
                 ),
                 SizedBox(height: 8),
@@ -337,7 +337,7 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
     } catch (_) {
       final l10n = AppLocalizations.of(context)!;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.errorGeneric), backgroundColor: Colors.red),
+        SnackBar(content: Text(l10n.errorGeneric), backgroundColor: Manset.danger),
       );
     }
   }
@@ -360,7 +360,7 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
         ScaffoldMessenger.of(widget.parentContext).showSnackBar(
           SnackBar(
             content: Text(AppLocalizations.of(widget.parentContext)!.errorDeleteFailed),
-            backgroundColor: Colors.red,
+            backgroundColor: Manset.danger,
           ),
         );
       }
@@ -425,7 +425,7 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
           height: 4,
           decoration: BoxDecoration(
             color: Manset.ruleStrong,
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(MansetRadius.card),
           ),
         ),
         SizedBox(height: 8),

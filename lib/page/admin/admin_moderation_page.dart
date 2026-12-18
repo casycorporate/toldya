@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
 import 'package:toldya/helper/theme.dart';
+import 'package:toldya/widgets/manset/manset.dart';
 import 'package:toldya/page/admin/admin_dispute_review_section.dart';
 
 enum _AdminSegment { moderation, resolve, quickFix }
@@ -53,12 +54,11 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
   final Set<String> _busyAiIds = <String>{};
   final Set<String> _busyQuickFixIds = <String>{};
 
-  static const Color _bg = Color(0xFF1A1F2E);
-  static const Color _surface = Color(0xFF252530);
-  static const Color _border = Color(0xFF2C2C38);
-  static const Color _danger = Color(0xFFFF6B6B);
-  static const Color _success = Color(0xFF2ED573);
-  // static const Color _muted = Color(0xFFA0A0B0);
+  static const Color _bg = Manset.paper;
+  static const Color _surface = Manset.paper;
+  static const Color _border = Manset.rule;
+  static const Color _danger = Manset.danger;
+  static const Color _success = Manset.success;
 
   @override
   void dispose() {
@@ -190,13 +190,13 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
       builder: (ctx, child) {
         return Theme(
           data: Theme.of(ctx).copyWith(
-            colorScheme: const ColorScheme.dark(
-              surface: _surface,
-              primary: _success,
+            colorScheme: const ColorScheme.light(
+              surface: Manset.surface,
+              primary: Manset.ink,
               onPrimary: Colors.white,
-              onSurface: Colors.white,
+              onSurface: Manset.ink,
             ),
-            dialogTheme: const DialogThemeData(backgroundColor: _bg),
+            dialogTheme: const DialogThemeData(backgroundColor: Manset.surface),
           ),
           child: child ?? const SizedBox.shrink(),
         );
@@ -209,13 +209,13 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
       builder: (ctx, child) {
         return Theme(
           data: Theme.of(ctx).copyWith(
-            colorScheme: const ColorScheme.dark(
-              surface: _surface,
-              primary: _success,
+            colorScheme: const ColorScheme.light(
+              surface: Manset.surface,
+              primary: Manset.ink,
               onPrimary: Colors.white,
-              onSurface: Colors.white,
+              onSurface: Manset.ink,
             ),
-            dialogTheme: const DialogThemeData(backgroundColor: _bg),
+            dialogTheme: const DialogThemeData(backgroundColor: Manset.surface),
           ),
           child: child ?? const SizedBox.shrink(),
         );
@@ -344,12 +344,12 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
               showSelectedIcon: false,
               style: ButtonStyle(
                 backgroundColor: WidgetStateProperty.resolveWith((states) {
-                  if (states.contains(WidgetState.selected)) return _surface;
+                  if (states.contains(WidgetState.selected)) return Manset.ink;
                   return Colors.transparent;
                 }),
                 foregroundColor: WidgetStateProperty.resolveWith((states) {
-                  if (states.contains(WidgetState.selected)) return Colors.white;
-                  return Colors.white70;
+                  if (states.contains(WidgetState.selected)) return Manset.paper;
+                  return Manset.ink;
                 }),
                 side: WidgetStateProperty.all(BorderSide(color: _border)),
               ),
@@ -386,14 +386,14 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
       stream: db.orderByChild('statu').equalTo(6).onValue,
       builder: (context, snapshot) {
         if (!snapshot.hasData) {
-          return const Center(child: CircularProgressIndicator(color: _success));
+          return const MansetLoading();
         }
         final data = snapshot.data!.snapshot.value;
         if (data is! Map) {
           return Center(
             child: Text(
               l10n.adminModerationQueueEmpty,
-              style: TextStyle(color: Colors.white.withValues(alpha: 0.7)),
+              style: TextStyle(color: Manset.muted),
             ),
           );
         }
@@ -408,7 +408,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
           return Center(
             child: Text(
               l10n.adminModerationQueueEmpty,
-              style: TextStyle(color: Colors.white.withValues(alpha: 0.7)),
+              style: TextStyle(color: Manset.muted),
             ),
           );
         }
@@ -433,10 +433,9 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
             return Container(
               decoration: BoxDecoration(
                 color: _surface,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(MansetRadius.card),
                 border: Border.all(color: _border),
-                boxShadow: MockupDesign.cardShadow,
-              ),
+                              ),
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
                 child: Column(
@@ -447,7 +446,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        color: Colors.white,
+                        color: Manset.ink,
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
                         height: 1.25,
@@ -469,10 +468,10 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
                         Expanded(
                           child: ElevatedButton.icon(
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: _success,
-                              foregroundColor: Colors.white,
+                              backgroundColor: Manset.ink,
+                              foregroundColor: Manset.paper,
                               padding: const EdgeInsets.symmetric(vertical: 12),
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(MansetRadius.control)),
                             ),
                             onPressed: () => _approveFlow(toldyaId: id, m: m),
                             icon: const Icon(Icons.check, size: 18),
@@ -486,7 +485,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
                               foregroundColor: _danger,
                               side: const BorderSide(color: _danger),
                               padding: const EdgeInsets.symmetric(vertical: 12),
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(MansetRadius.control)),
                             ),
                             onPressed: () => _rejectFlow(id),
                             icon: const Icon(Icons.close, size: 18),
@@ -592,7 +591,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
   Widget _aiSuggestionBox({required AppLocalizations l10n, required _JobCandidate c}) {
     final ai = c.ai;
     final busy = _busyAiIds.contains(c.id);
-    final muted = TextStyle(color: Colors.white.withValues(alpha: 0.7), fontSize: 12, height: 1.3);
+    final muted = TextStyle(color: Manset.muted, fontSize: 12, height: 1.3);
     final verdict = ai?['verdict']?.toString();
     final status = ai?['status']?.toString();
     final decisive = verdict == 'yes' || verdict == 'no';
@@ -601,25 +600,25 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
         ? l10n.adminAiVerdictYes
         : (verdict == 'no' ? l10n.adminAiVerdictNo : l10n.adminAiVerdictUnclear);
     final verdictColor = verdict == 'yes'
-        ? const Color(0xFF2ED573)
-        : (verdict == 'no' ? const Color(0xFFFF4757) : Colors.white.withValues(alpha: 0.8));
+        ? Manset.yes
+        : (verdict == 'no' ? Manset.noText : Manset.inkSoft);
     final source = ai?['sourceUrl']?.toString() ?? '';
 
     final askButton = TextButton.icon(
       onPressed: busy ? null : () => _askAi(l10n: l10n, toldyaId: c.id),
       icon: busy
-          ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+          ? const MansetLoading(inline: true)
           : const Icon(Icons.auto_awesome_rounded, size: 16),
       label: Text(ai == null ? l10n.adminAiAsk : l10n.adminAiAskAgain),
-      style: TextButton.styleFrom(foregroundColor: Colors.white),
+      style: TextButton.styleFrom(foregroundColor: Manset.ink),
     );
 
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.04),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
+        color: Manset.surface,
+        borderRadius: BorderRadius.circular(MansetRadius.tag),
+        border: Border.all(color: Manset.rule),
       ),
       padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
       child: Column(
@@ -627,7 +626,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
         children: [
           Row(
             children: [
-              Text(l10n.adminAiTitle, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 13)),
+              Text(l10n.adminAiTitle, style: const TextStyle(color: Manset.ink, fontWeight: FontWeight.w800, fontSize: 13)),
               const Spacer(),
               askButton,
             ],
@@ -652,7 +651,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
               const SizedBox(height: 4),
               SelectableText(source, style: muted.copyWith(decoration: TextDecoration.underline)),
               if (ai?['sourceSeen'] != true)
-                Text(l10n.adminAiSourceUnverified, style: muted.copyWith(color: const Color(0xFFFFA502))),
+                Text(l10n.adminAiSourceUnverified, style: muted.copyWith(color: Manset.noText)),
             ],
             if (decisive) ...[
               const SizedBox(height: 6),
@@ -661,8 +660,8 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
                 icon: const Icon(Icons.download_done_rounded, size: 16),
                 label: Text(l10n.adminAiUseSuggestion),
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: Colors.white,
-                  side: BorderSide(color: Colors.white.withValues(alpha: 0.2)),
+                  foregroundColor: Manset.ink,
+                  side: const BorderSide(color: Manset.ruleStrong),
                 ),
               ),
             ],
@@ -944,40 +943,40 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
                           width: 44,
                           height: 4,
                           decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.18),
-                            borderRadius: BorderRadius.circular(999),
+                            color: Manset.ruleStrong,
+                            borderRadius: BorderRadius.circular(MansetRadius.pill),
                           ),
                         ),
                       ),
                       const SizedBox(height: 12),
-                      Text(c.id, style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 12, fontWeight: FontWeight.w800)),
+                      Text(c.id, style: TextStyle(color: Manset.inkSoft, fontSize: 12, fontWeight: FontWeight.w800)),
                       const SizedBox(height: 6),
                       Text(
                         c.description.isEmpty ? '-' : c.description,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w900, height: 1.2),
+                        style: const TextStyle(color: Manset.ink, fontSize: 15, fontWeight: FontWeight.w900, height: 1.2),
                       ),
                       const SizedBox(height: 10),
                       Container(
                         decoration: BoxDecoration(
                           color: _surface,
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(MansetRadius.card),
                           border: Border.all(color: _border),
                         ),
                         padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
                         child: Text(
                           l10n.adminQuickFixWarningPublish,
-                          style: TextStyle(color: Colors.white.withValues(alpha: 0.78), fontSize: 12, height: 1.25),
+                          style: TextStyle(color: Manset.inkSoft, fontSize: 12, height: 1.25),
                         ),
                       ),
                       const SizedBox(height: 12),
                       OutlinedButton(
                         style: OutlinedButton.styleFrom(
-                          foregroundColor: Colors.white,
-                          side: BorderSide(color: _border),
+                          foregroundColor: Manset.ink,
+                          side: BorderSide(color: Manset.ruleStrong),
                           padding: const EdgeInsets.symmetric(vertical: 12),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(MansetRadius.control)),
                         ),
                         onPressed: busy
                             ? null
@@ -995,9 +994,9 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(l10n.adminQuickFixEndDateLabel, style: TextStyle(color: Colors.white.withValues(alpha: 0.7), fontSize: 12, fontWeight: FontWeight.w700)),
+                              Text(l10n.adminQuickFixEndDateLabel, style: TextStyle(color: Manset.muted, fontSize: 12, fontWeight: FontWeight.w700)),
                               const SizedBox(height: 6),
-                              Text(endTxt, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
+                              Text(endTxt, style: const TextStyle(color: Manset.ink, fontWeight: FontWeight.w900)),
                             ],
                           ),
                         ),
@@ -1047,7 +1046,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
                         activeColor: _success,
                         title: Text(
                           l10n.adminQuickFixConfirmPublish,
-                          style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 13, fontWeight: FontWeight.w700),
+                          style: TextStyle(color: Manset.inkSoft, fontSize: 13, fontWeight: FontWeight.w700),
                         ),
                         controlAffinity: ListTileControlAffinity.leading,
                       ),
@@ -1057,10 +1056,10 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
                           Expanded(
                             child: OutlinedButton(
                               style: OutlinedButton.styleFrom(
-                                foregroundColor: Colors.white,
-                                side: BorderSide(color: _border),
+                                foregroundColor: Manset.ink,
+                                side: BorderSide(color: Manset.ruleStrong),
                                 padding: const EdgeInsets.symmetric(vertical: 12),
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(MansetRadius.control)),
                               ),
                               onPressed: busy ? null : () => doWrite(publish: false),
                               child: Text(l10n.adminQuickFixSetOnly),
@@ -1070,14 +1069,14 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
                           Expanded(
                             child: ElevatedButton(
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: _success,
-                                foregroundColor: Colors.white,
+                                backgroundColor: Manset.ink,
+                                foregroundColor: Manset.paper,
                                 padding: const EdgeInsets.symmetric(vertical: 12),
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(MansetRadius.control)),
                               ),
                               onPressed: busy ? null : () => doWrite(publish: true),
                               child: busy
-                                  ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                                  ? const MansetLoading(inline: true, color: Manset.paper)
                                   : Text(l10n.adminQuickFixSetAndPublish),
                             ),
                           ),
@@ -1139,7 +1138,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
 
           if (_busyPreviewLocked && loadedCount == 0) ...[
             const SizedBox(height: 20),
-            const Center(child: CircularProgressIndicator(color: _success)),
+            const MansetLoading(),
           ],
 
           if (loadedCount > 0) ...[
@@ -1151,7 +1150,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
 
           if (_busyPreviewLocked && loadedCount > 0) ...[
             const SizedBox(height: 12),
-            const Center(child: CircularProgressIndicator(color: _success)),
+            const MansetLoading(),
             const SizedBox(height: 10),
           ],
         ],
@@ -1170,14 +1169,14 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
         const SizedBox(height: 12),
         OutlinedButton.icon(
           style: OutlinedButton.styleFrom(
-            foregroundColor: Colors.white,
-            side: BorderSide(color: _border),
+            foregroundColor: Manset.ink,
+            side: BorderSide(color: Manset.ruleStrong),
             padding: const EdgeInsets.symmetric(vertical: 12),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(MansetRadius.control)),
           ),
           onPressed: _busyPreviewQuickFix ? null : () => _previewQuickFixCandidates(l10n),
           icon: _busyPreviewQuickFix
-              ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: _success))
+              ? const MansetLoading(inline: true)
               : const Icon(Icons.preview_rounded, size: 18),
           label: Text(l10n.adminResolvePreviewButton),
         ),
@@ -1189,20 +1188,20 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
           _inlineBanner(l10n.adminQuickFixCount('$total'), isError: false, subtle: true),
           const SizedBox(height: 10),
           TextField(
-            style: const TextStyle(color: Colors.white),
+            style: const TextStyle(color: Manset.ink),
             decoration: InputDecoration(
               hintText: l10n.adminQuickFixSearchHint,
-              hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.5)),
+              hintStyle: TextStyle(color: Manset.muted),
               filled: true,
               fillColor: _surface,
               contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-              prefixIcon: const Icon(Icons.search_rounded, color: Colors.white70),
+              prefixIcon: const Icon(Icons.search_rounded, color: Manset.muted),
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(MansetRadius.control),
                 borderSide: BorderSide(color: _border),
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(MansetRadius.control),
                 borderSide: const BorderSide(color: _success, width: 1.5),
               ),
             ),
@@ -1222,7 +1221,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
             activeThumbColor: _success,
             title: Text(
               l10n.adminQuickFixFilterEndDatePassed,
-              style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontWeight: FontWeight.w800),
+              style: TextStyle(color: Manset.inkSoft, fontWeight: FontWeight.w800),
             ),
           ),
           const SizedBox(height: 10),
@@ -1254,12 +1253,12 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
 
     return InkWell(
       onTap: _busyQuickFixIds.contains(c.id) ? null : () => _openQuickFixSheet(l10n: l10n, c: c),
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(MansetRadius.card),
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         decoration: BoxDecoration(
           color: _surface,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(MansetRadius.card),
           border: Border.all(color: _border),
         ),
         padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
@@ -1271,11 +1270,11 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
                 Expanded(
                   child: Text(
                     c.id,
-                    style: TextStyle(color: Colors.white.withValues(alpha: 0.75), fontSize: 11, fontWeight: FontWeight.w700),
+                    style: TextStyle(color: Manset.muted, fontSize: 11, fontWeight: FontWeight.w700),
                   ),
                 ),
                 if (_busyQuickFixIds.contains(c.id))
-                  const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: _success)),
+                  const MansetLoading(inline: true),
               ],
             ),
             const SizedBox(height: 6),
@@ -1283,13 +1282,13 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
               c.description.isEmpty ? '-' : c.description,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900),
+              style: const TextStyle(color: Manset.ink, fontWeight: FontWeight.w900),
             ),
             if (c.createdAtIso.trim().isNotEmpty) ...[
               const SizedBox(height: 6),
               Text(
                 l10n.adminQuickFixCreatedAt(_fmtShort(c.createdAtIso)),
-                style: TextStyle(color: Colors.white.withValues(alpha: 0.65), fontSize: 11, fontWeight: FontWeight.w700),
+                style: TextStyle(color: Manset.muted, fontSize: 11, fontWeight: FontWeight.w700),
               ),
             ],
             const SizedBox(height: 8),
@@ -1304,17 +1303,16 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
     return Container(
       decoration: BoxDecoration(
         color: _surface,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(MansetRadius.card),
         border: Border.all(color: _border),
-        boxShadow: MockupDesign.cardShadow,
-      ),
+              ),
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title, style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900)),
+          Text(title, style: const TextStyle(color: Manset.ink, fontSize: 16, fontWeight: FontWeight.w900)),
           const SizedBox(height: 6),
-          Text(desc, style: TextStyle(color: Colors.white.withValues(alpha: 0.7), height: 1.25)),
+          Text(desc, style: TextStyle(color: Manset.muted, height: 1.25)),
         ],
       ),
     );
@@ -1327,7 +1325,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
     return Container(
       decoration: BoxDecoration(
         color: bg,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(MansetRadius.tag),
         border: Border.all(color: border),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -1346,7 +1344,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
         color: _surface,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(MansetRadius.card),
         border: Border.all(color: _border),
       ),
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
@@ -1355,14 +1353,14 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
         children: [
           Text(
             c.id,
-            style: TextStyle(color: Colors.white.withValues(alpha: 0.75), fontSize: 11, fontWeight: FontWeight.w700),
+            style: TextStyle(color: Manset.muted, fontSize: 11, fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 6),
           Text(
             c.description.isEmpty ? '-' : c.description,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, height: 1.2),
+            style: const TextStyle(color: Manset.ink, fontWeight: FontWeight.w800, height: 1.2),
           ),
           const SizedBox(height: 10),
           Wrap(
@@ -1405,14 +1403,14 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
                   },
             style: ButtonStyle(
               backgroundColor: WidgetStateProperty.resolveWith((states) {
-                if (states.contains(WidgetState.selected)) return Colors.white.withValues(alpha: 0.10);
-                return Colors.white.withValues(alpha: 0.04);
+                if (states.contains(WidgetState.selected)) return Manset.ink;
+                return Manset.surface;
               }),
               foregroundColor: WidgetStateProperty.resolveWith((states) {
-                if (states.contains(WidgetState.selected)) return Colors.white;
-                return Colors.white.withValues(alpha: 0.85);
+                if (states.contains(WidgetState.selected)) return Manset.paper;
+                return Manset.ink;
               }),
-              side: WidgetStatePropertyAll(BorderSide(color: Colors.white.withValues(alpha: 0.10))),
+              side: WidgetStatePropertyAll(BorderSide(color: Manset.rule)),
             ),
           ),
           const SizedBox(height: 10),
@@ -1434,17 +1432,17 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
             child: ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
                 backgroundColor: selected == FeedResult.feedResultlike
-                    ? const Color(0xFF2ED573)
-                    : (selected == FeedResult.feedResultunLike ? const Color(0xFFFF4757) : _border),
+                    ? Manset.yes
+                    : (selected == FeedResult.feedResultunLike ? Manset.no : Manset.ink),
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 12),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(MansetRadius.control)),
               ),
               onPressed: (selected == null || busy || _noteCtrl(c.id).text.trim().length < 10)
                   ? null
                   : () => _resolveManually(l10n: l10n, toldyaId: c.id, feedResult: selected),
               icon: busy
-                  ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                  ? const MansetLoading(inline: true, color: Manset.paper)
                   : const Icon(Icons.check_rounded, size: 18),
               label: Text(l10n.adminResolveManualApply),
             ),
@@ -1467,19 +1465,19 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
       minLines: 1,
       keyboardType: keyboardType,
       onChanged: onChanged,
-      style: const TextStyle(color: Colors.white, fontSize: 13),
+      style: const TextStyle(color: Manset.ink, fontSize: 13),
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.5), fontSize: 12),
+        hintStyle: TextStyle(color: Manset.muted, fontSize: 12),
         isDense: true,
         filled: true,
-        fillColor: Colors.white.withValues(alpha: 0.04),
+        fillColor: Manset.surface,
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.10)),
+          borderRadius: BorderRadius.circular(MansetRadius.control),
+          borderSide: BorderSide(color: Manset.rule),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(MansetRadius.control),
           borderSide: const BorderSide(color: _success),
         ),
       ),
@@ -1490,9 +1488,9 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
+        color: Manset.surface,
+        borderRadius: BorderRadius.circular(MansetRadius.pill),
+        border: Border.all(color: Manset.rule),
       ),
       child: Text(
         text,
@@ -1501,7 +1499,7 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
         style: TextStyle(
           fontSize: 11,
           fontWeight: FontWeight.w600,
-          color: Colors.white.withValues(alpha: 0.75),
+          color: Manset.muted,
         ),
       ),
     );

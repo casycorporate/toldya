@@ -23,12 +23,7 @@ class SettingsAndPrivacyPage extends StatelessWidget {
         isBackButton: true,
         title: Text(
           l10n.settingsAndPrivacy,
-          style: const TextStyle(
-            color: Manset.ink,
-            fontFamily: 'HelveticaNeue',
-            fontWeight: FontWeight.w900,
-            fontSize: 20,
-          ),
+          style: MansetType.headline(fontSize: 22, fontWeight: FontWeight.w700),
         ),
       ),
       body: ListView(

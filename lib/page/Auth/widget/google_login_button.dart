@@ -47,7 +47,7 @@ class GoogleLoginButton extends StatelessWidget {
       }
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(message), backgroundColor: Colors.red),
+          SnackBar(content: Text(message), backgroundColor: Manset.danger),
         );
       }
     });
@@ -55,31 +55,20 @@ class GoogleLoginButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final bgColor = isDark ? theme.colorScheme.surface : Colors.white;
-    final textColor = theme.colorScheme.onSurface.withValues(alpha: 0.9);
+    const bgColor = Manset.surface;
+    const textColor = Manset.ink;
     return RippleButton(
       onPressed: () => _googleLogin(context),
-      borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
+      borderRadius: BorderRadius.circular(MansetRadius.control),
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 20, vertical: 14),
         decoration: BoxDecoration(
           color: bgColor,
-          borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
+          borderRadius: BorderRadius.circular(MansetRadius.control),
           border: Border.all(
-            color: theme.colorScheme.outline.withValues(alpha: 0.4),
+            color: Manset.ruleStrong,
             width: 1,
           ),
-          boxShadow: isDark
-              ? null
-              : <BoxShadow>[
-                  BoxShadow(
-                    color: Color(0xffeeeeee),
-                    blurRadius: 15,
-                    offset: Offset(5, 5),
-                  ),
-                ],
         ),
         child: Wrap(
           crossAxisAlignment: WrapCrossAlignment.center,
@@ -92,7 +81,7 @@ class GoogleLoginButton extends StatelessWidget {
             SizedBox(width: 12),
             Text(
               AppLocalizations.of(context)!.googleSignInButton,
-              style: GoogleFonts.fraunces(
+              style: GoogleFonts.inter(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
                 color: textColor,
