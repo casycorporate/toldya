@@ -1,11 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
+import 'package:toldya/helper/feature_flags.dart';
 import 'package:toldya/helper/theme.dart';
 import 'package:toldya/state/auth_state.dart';
 import 'package:provider/provider.dart';
 
-/// Mockup’a uygun Puan Kazanma: Reklam izle, Günlük bonus, Puan paketleri.
+/// Puan Kazanma: Reklam izle, Günlük bonus ve (yalnızca [FeatureFlags.tokenPacksEnabled]
+/// açıksa) ücretli Puan paketleri. İlk dönemde bayrak kapalı: uygulamada ücret yok.
 /// Profil > Bakiye sekmesi ile tam sayfa [TokenEarnPage] için ortak içerik.
 class TokenEarnPageContent extends StatelessWidget {
   const TokenEarnPageContent({
@@ -65,35 +67,37 @@ class TokenEarnPageContent extends StatelessWidget {
                   }
                 : null,
           ),
-          SizedBox(height: 20),
-          Text(
-            AppLocalizations.of(context)!.tokenPacksTitle,
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w700,
-              color: Theme.of(context).colorScheme.onSurface,
+          if (FeatureFlags.tokenPacksEnabled) ...[
+            SizedBox(height: 20),
+            Text(
+              AppLocalizations.of(context)!.tokenPacksTitle,
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
             ),
-          ),
-          SizedBox(height: 12),
-          _TokenPackCard(
-            amount: 100,
-            price: '0,99 ₺',
-            onPressed: () => _showComingSoon(context),
-          ),
-          SizedBox(height: 8),
-          _TokenPackCard(
-            amount: 500,
-            price: '3,99 ₺',
-            badge: AppLocalizations.of(context)!.mostPopular,
-            onPressed: () => _showComingSoon(context),
-          ),
-          SizedBox(height: 8),
-          _TokenPackCard(
-            amount: 2000,
-            price: '12,99 ₺',
-            badge: AppLocalizations.of(context)!.bestValue,
-            onPressed: () => _showComingSoon(context),
-          ),
+            SizedBox(height: 12),
+            _TokenPackCard(
+              amount: 100,
+              price: '0,99 ₺',
+              onPressed: () => _showComingSoon(context),
+            ),
+            SizedBox(height: 8),
+            _TokenPackCard(
+              amount: 500,
+              price: '3,99 ₺',
+              badge: AppLocalizations.of(context)!.mostPopular,
+              onPressed: () => _showComingSoon(context),
+            ),
+            SizedBox(height: 8),
+            _TokenPackCard(
+              amount: 2000,
+              price: '12,99 ₺',
+              badge: AppLocalizations.of(context)!.bestValue,
+              onPressed: () => _showComingSoon(context),
+            ),
+          ],
         ],
     );
     if (embedInProfile) {

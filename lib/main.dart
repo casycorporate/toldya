@@ -6,6 +6,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:firebase_remote_config/firebase_remote_config.dart';
+import 'package:toldya/helper/feature_flags.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
@@ -45,6 +46,7 @@ Future<void> _configureFirebaseRemoteConfig() async {
   } catch (e, st) {
     debugPrint('[RemoteConfig] setConfigSettings failed: $e\n$st');
   }
+  await FeatureFlags.setDefaults();
 }
 
 /// K9: Çökmeleri Crashlytics'e gönder. Debug derlemelerde toplama kapalı (geliştirici çökmeleri karışmasın).
