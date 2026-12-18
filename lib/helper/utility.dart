@@ -506,3 +506,14 @@ class HexColor extends Color {
     return int.parse(hexColor, radix: 16);
   }
 }
+
+/// 1240 -> "1.240" (Türkçe binlik ayırıcı).
+String formatThousands(int value) {
+  final s = value.abs().toString();
+  final b = StringBuffer(value < 0 ? '-' : '');
+  for (var i = 0; i < s.length; i++) {
+    if (i > 0 && (s.length - i) % 3 == 0) b.write('.');
+    b.write(s[i]);
+  }
+  return b.toString();
+}

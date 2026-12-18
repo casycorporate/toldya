@@ -6,16 +6,17 @@ import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/theme.dart';
 import 'package:toldya/helper/constant.dart';
 import 'package:toldya/helper/topic_map.dart';
+import 'package:toldya/helper/utility.dart';
 import 'package:toldya/state/app_state.dart';
 import 'package:toldya/state/auth_state.dart';
 import 'package:toldya/state/feed_state.dart';
-import 'package:toldya/state/notification_state.dart';
 import 'package:toldya/state/search_state.dart';
-import 'package:toldya/widgets/custom_widgets.dart';
 import 'package:toldya/widgets/newWidget/custom_shimmer.dart';
 import 'package:toldya/widgets/newWidget/empty_state_screen.dart';
+import 'package:toldya/model/feed_model.dart';
 import 'package:toldya/widgets/toldya/prediction_card_mockup.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:toldya/widgets/toldya/prediction_deck.dart';
+import 'package:toldya/widgets/ui/ui.dart';
 import 'package:provider/provider.dart';
 
 class FeedPage extends StatefulWidget {
@@ -31,27 +32,53 @@ class FeedPage extends StatefulWidget {
 class _FeedPage extends State<FeedPage> {
   late TextEditingController textController;
   int statu = Statu.statusLive;
-  static const int _kMaxTabs = 20;
-  late List<ScrollController> _scrollControllers;
-  late List<bool> _scrollListenerAttached;
+  late final ScrollController _scrollController;
   Timer? _idleShowBarTimer;
   static const Duration _idleShowBarDelay = Duration(seconds: 2);
+
+  /// Hızlı akış varsayılanı: kart destesi. Liste görünümü isteğe bağlı.
+  bool _deckMode = true;
+  bool _searchOpen = false;
 
   @override
   void initState() {
     super.initState();
     textController = TextEditingController();
-    _scrollControllers = List.generate(_kMaxTabs, (_) => ScrollController());
-    _scrollListenerAttached = List.filled(_kMaxTabs, false);
+    _scrollController = ScrollController()..addListener(_onListScroll);
+  }
+
+  void _onListScroll() {
+    final c = _scrollController;
+    if (!c.hasClients) return;
+    final feedState = Provider.of<FeedState>(context, listen: false);
+    if (feedState.hasMoreFeed &&
+        !feedState.isLoadingMore &&
+        c.position.pixels >= c.position.maxScrollExtent - 200) {
+      feedState.loadMoreFeed();
+    }
+    _resetIdleShowBarTimer();
   }
 
   void _resetIdleShowBarTimer() {
     _idleShowBarTimer?.cancel();
     _idleShowBarTimer = Timer(_idleShowBarDelay, () {
       if (mounted) {
-        Provider.of<AppState>(context, listen: false).setFeedBottomBarVisible = true;
+        Provider.of<AppState>(context, listen: false).setFeedBottomBarVisible =
+            true;
       }
       _idleShowBarTimer = null;
+    });
+  }
+
+  void _setDeckMode(bool value) {
+    setState(() => _deckMode = value);
+    Provider.of<AppState>(context, listen: false).setFeedBottomBarVisible =
+        true;
+  }
+
+  void _toggleHistory() {
+    setState(() {
+      statu = statu == Statu.statusLive ? Statu.statusOk : Statu.statusLive;
     });
   }
 
@@ -59,52 +86,17 @@ class _FeedPage extends State<FeedPage> {
   void dispose() {
     _idleShowBarTimer?.cancel();
     _idleShowBarTimer = null;
-    for (final c in _scrollControllers) {
-      c.dispose();
-    }
+    _scrollController.dispose();
     textController.dispose();
     super.dispose();
   }
 
-  // Widget _getUserAvatar(BuildContext context) {
-  //   var authState = Provider.of<AuthState>(context);
-  //   return Padding(
-  //     padding: EdgeInsets.all(10),
-  //     child: customInkWell(
-  //       context: context,
-  //       onPressed: () {
-  //         /// Open up sidebaar drawer on user avatar tap
-  //         widget.scaffoldKey.currentState.openDrawer();
-  //       },
-  //       child:
-  //           customImage(context, authState.userModel?.profilePic, height: 30),
-  //     ),
-  //   );
-  // }
-
-  // @override
-  // Widget build(BuildContext context) {
-  //   return Scaffold(
-  //     floatingActionButton: _floatingActionButton(context),
-  //     backgroundColor: AppColors.paper,
-  //     body: SafeArea(
-  //       child: Container(
-  //         height: fullHeight(context),
-  //         width: fullWidth(context),
-  //         child: _FeedPageBody(
-  //           refreshIndicatorKey: refreshIndicatorKey,
-  //           scaffoldKey: scaffoldKey,
-  //         ),
-  //       ),
-  //     ),
-  //   );
-  // }
   @override
   Widget build(BuildContext context) {
     var authstate = Provider.of<AuthState>(context, listen: false);
     var searchState = Provider.of<SearchState>(context, listen: false);
     return Consumer<FeedState>(builder: (context, feedState, _) {
-      final mainList = feedState.getToldyaListByTopic(
+      final tabList = feedState.getToldyaListByTopic(
         authstate.userModel,
         searchState.getUserInBlackList(authstate.userModel),
         textController.text,
@@ -114,16 +106,15 @@ class _FeedPage extends State<FeedPage> {
       // Boş ekranı sadece veri yüklendikten sonra ve gerçekten tahmin yoksa göster
       final showEmptyState = !feedState.isBusy &&
           feedState.feedlist != null &&
-          mainList.isEmpty;
+          tabList.isEmpty &&
+          textController.text.isEmpty &&
+          statu == Statu.statusLive;
       if (showEmptyState) {
         return EmptyStateScreen(
           onMenuPressed: () => widget.scaffoldKey?.currentState?.openDrawer(),
-          onHistoryPressed: () {
-            setState(() {
-              statu = statu == Statu.statusLive ? Statu.statusOk : Statu.statusLive;
-            });
-          },
-          onFabPressed: () => Navigator.of(context).pushNamed('/CreateFeedPage/toldya'),
+          onHistoryPressed: _toggleHistory,
+          onFabPressed: () =>
+              Navigator.of(context).pushNamed('/CreateFeedPage/toldya'),
           onHomePressed: () {},
           onSearchPressed: () {
             Provider.of<AppState>(context, listen: false).setpageIndex = 1;
@@ -136,418 +127,331 @@ class _FeedPage extends State<FeedPage> {
           },
         );
       }
-      // Feature flag: kategori tabları şimdilik kapalı (sadece akış).
-      final List<String> tabValues = [Topic.gundem];
-      final l10n = AppLocalizations.of(context)!;
-      final tabLabels = tabValues.map((String val) {
-        if (val == Topic.gundem) return l10n.categoryFlow;
-        return val;
-      }).toList();
-      final feedStateForScroll = Provider.of<FeedState>(context, listen: false);
-      for (var i = 0; i < tabValues.length && i < _scrollControllers.length; i++) {
-        if (!_scrollListenerAttached[i]) {
-          _scrollListenerAttached[i] = true;
-          final c = _scrollControllers[i];
-          c.addListener(() {
-            if (c.hasClients &&
-                feedStateForScroll.hasMoreFeed &&
-                !feedStateForScroll.isLoadingMore &&
-                c.position.pixels >= c.position.maxScrollExtent - 200) {
-              feedStateForScroll.loadMoreFeed();
-            }
-            if (c.hasClients) {
-              // Sadece idle timer'ı resetle; görünürlük, yukarıdaki NotificationListener tarafından yönetiliyor.
-              _resetIdleShowBarTimer();
-            }
-          });
-        }
-      }
-      return DefaultTabController(
-      length: tabValues.length,
-      child: Scaffold(
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-        body: NotificationListener<ScrollNotification>(
-          onNotification: (ScrollNotification n) {
-            final appState = Provider.of<AppState>(context, listen: false);
-            if (n.metrics.axis == Axis.vertical &&
-                (n is UserScrollNotification || n is ScrollUpdateNotification)) {
-              if (appState.feedBottomBarVisible) {
-                appState.setFeedBottomBarVisible = false;
-              }
-              _resetIdleShowBarTimer();
-            }
-            return false;
-          },
-          child: NestedScrollView(
-          headerSliverBuilder: (context, innerBoxIsScrolled) {
-            return [
-              SliverOverlapAbsorber(
-                handle: NestedScrollView.sliverOverlapAbsorberHandleFor(context),
-                sliver: SliverAppBar(
-                  floating: true,
-                  snap: true,
-                centerTitle: false,
-                elevation: 0,
-                scrolledUnderElevation: 0,
-                leading: IconButton(
-                  icon: Icon(Icons.menu_rounded),
-                  color: AppColors.ink,
-                  onPressed: () {
-                    widget.scaffoldKey?.currentState?.openDrawer();
-                  },
-                ),
-                title: Container(
-                  height: 38,
-                  margin: EdgeInsets.only(right: 8),
-                  decoration: BoxDecoration(
-                    color: AppColors.surface,
-                    borderRadius: BorderRadius.circular(6),
-                    border: Border.all(color: AppColors.ruleStrong),
-                  ),
-                  child: TextField(
-                    controller: textController,
-                    onChanged: (_) => setState(() {}),
-                    style: TextStyle(color: AppColors.ink, fontSize: 15),
-                    decoration: InputDecoration(
-                      border: InputBorder.none,
-                      hintText: AppLocalizations.of(context)!.searchHint,
-                      hintStyle: TextStyle(color: AppColors.muted),
-                      prefixIcon: Icon(
-                        Icons.search_rounded,
-                        size: 22,
-                        color: AppColors.muted,
-                      ),
-                      // Tema genelindeki dolgulu/kenarlıklı input stilini burada kapat.
-                      filled: false,
-                      enabledBorder: InputBorder.none,
-                      focusedBorder: InputBorder.none,
-                      contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                      isDense: true,
-                    ),
-                  ),
-                ),
-                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-                surfaceTintColor: Colors.transparent,
-                actions: [
-                  if (authstate.isbusy || authstate.userModel == null)
-                    SizedBox.shrink()
-                  else ...[
-                    Consumer<NotificationState>(
-                      builder: (context, notifState, _) {
-                        final unreadCount = notifState.unreadCount;
-                        final child = IconButton(
-                          icon: Icon(Icons.notifications_none, color: AppColors.ink, size: 24),
-                          onPressed: () => Navigator.pushNamed(context, '/NotificationFeedPage'),
-                          tooltip: AppLocalizations.of(context)!.notificationsTitle,
-                        );
-                        if (unreadCount <= 0) return child;
-                        return Badge(
-                          isLabelVisible: true,
-                          label: Text(unreadCount > 99 ? '99+' : '$unreadCount'),
-                          smallSize: 8,
-                          backgroundColor: AppColors.no,
-                          child: child,
-                        );
-                      },
-                    ),
-                    Consumer<AuthState>(
-                      builder: (context, authForAdmin, _) {
-                        return FutureBuilder<bool>(
-                          key: ValueKey<Object?>(authForAdmin.userId),
-                          future: authForAdmin.isAdminUser(),
-                          builder: (context, snap) {
-                            final isAdmin = snap.connectionState == ConnectionState.done &&
-                                snap.hasData &&
-                                snap.data == true;
-                            if (isAdmin) {
-                              return PopupMenuButton<Choice>(
-                                onSelected: (d) {
-                                  switch (d.id) {
-                                    case 'pending':
-                                      statu = Statu.statusPending;
-                                      break;
-                                    case 'approved':
-                                      statu = Statu.statusOk;
-                                      break;
-                                    case 'rejected':
-                                      statu = Statu.statusDenied;
-                                      break;
-                                    case 'completed':
-                                      statu = Statu.statusComplete;
-                                      break;
-                                    case 'pendingAdmin':
-                                      statu = Statu.statusPendingAdminReview;
-                                      break;
-                                    case 'rejectedAdmin':
-                                      statu = Statu.statusRejectedByAdmin;
-                                      break;
-                                    case 'live':
-                                    default:
-                                      statu = Statu.statusLive;
-                                      break;
-                                  }
-                                  setState(() {});
-                                },
-                                icon: Icon(Icons.more_vert, color: AppColors.ink),
-                                itemBuilder: (BuildContext context) {
-                                  return choices.map((Choice choice) {
-                                    return PopupMenuItem<Choice>(
-                                      value: choice,
-                                      child: Text(choice.label(context)),
-                                    );
-                                  }).toList();
-                                },
-                              );
-                            }
-                            return IconButton(
-                              onPressed: () {
-                                setState(() {
-                                  statu == Statu.statusLive
-                                      ? statu = Statu.statusOk
-                                      : statu = Statu.statusLive;
-                                });
-                              },
-                              icon: Icon(
-                                Icons.history,
-                                color: statu == Statu.statusLive
-                                    ? AppColors.muted
-                                    : AppColors.yes,
-                              ),
-                            );
-                          },
-                        );
-                      },
-                    ),
-                  ],
-                ],
-                ),
-              ),
-              SliverPersistentHeader(
-                pinned: true,
-                delegate: _SliverTabBarDelegate(
-                  TabBar(
-                    indicatorColor: AppColors.ink,
-                    indicatorWeight: 2,
-                    indicatorSize: TabBarIndicatorSize.label,
-                    dividerColor: AppColors.rule,
-                    unselectedLabelColor: AppColors.muted,
-                    labelColor: AppColors.ink,
-                    tabAlignment: TabAlignment.start,
-                    unselectedLabelStyle: GoogleFonts.inter(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                    ),
-                    labelStyle: GoogleFonts.inter(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                    ),
-                    isScrollable: true,
-                    labelPadding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 12),
-                    tabs: tabLabels.map((String label) => Tab(text: label)).toList(),
-                  ),
-                ),
-              ),
-            ];
-          },
-          body: TabBarView(
-          children: tabValues.asMap().entries.map((entry) {
-            final tabIndex = entry.key;
-            final name = entry.value;
-            return Consumer<FeedState>(builder: (context, state, child) {
-              final topicVal = (name == Topic.gundem || name == Topic.favList || name == Topic.followList)
-                  ? name
-                  : Topic.getKeyFromVal(name);
-              final tabList = state.getToldyaListByTopic(
-                authstate.userModel,
-                searchState.getUserInBlackList(authstate.userModel),
-                textController.text,
-                statu,
-                topicVal: topicVal,
-              );
-              final hasData = state.feedlist != null;
-              final waitingForDb = state.feedlist == null;
-              final refreshing = hasData && state.isBusy;
-              final hasError = state.feedError != null;
-              final l10n = AppLocalizations.of(context)!;
-              final scrollController = tabIndex < _scrollControllers.length
-                  ? _scrollControllers[tabIndex]
-                  : null;
 
-              return RefreshIndicator(
-                  color: Theme.of(context).primaryColor,
-                  child: CustomScrollView(
-                    key: PageStorageKey<String>(name),
-                    controller: scrollController,
-                    physics: BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
-                    slivers: <Widget>[
-                      SliverOverlapInjector(
-                        handle: NestedScrollView.sliverOverlapAbsorberHandleFor(context),
-                      ),
-                      SliverToBoxAdapter(child: SizedBox(height: 8)),
-                      if (refreshing)
-                        SliverToBoxAdapter(
-                          child: LinearProgressIndicator(
-                            backgroundColor: MockupDesign.background,
-                            valueColor: AlwaysStoppedAnimation<Color>(Theme.of(context).primaryColor),
-                          ),
-                        ),
-                      if (hasError && tabList.isEmpty)
-                        SliverToBoxAdapter(
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(vertical: 32, horizontal: 24),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  l10n.errorTryAgain,
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
-                                ),
-                                SizedBox(height: 16),
-                                TextButton.icon(
-                                  onPressed: () {
-                                    state.clearFeedError();
-                                    state.getDataFromDatabase();
-                                  },
-                                  icon: Icon(Icons.refresh),
-                                  label: Text(l10n.retry),
-                                ),
-                              ],
-                            ),
-                          ),
-                        )
-                      else if (waitingForDb)
-                        SliverToBoxAdapter(
-                          child: SizedBox(
-                            height: fullHeight(context) - 135,
-                            child: FeedShimmer(),
-                          ),
-                        )
-                      else if (tabList.isEmpty)
-                        SliverToBoxAdapter(
-                          child: SizedBox(
-                            height: fullHeight(context) - 135,
-                            child: EmptyStateContent(
-                              ctaLabel: l10n.addNow,
-                              onCtaPressed: () => Navigator.pushNamed(context, '/CreateFeedPage'),
-                            ),
-                          ),
-                        )
-                      else
-                        SliverList(
-                          delegate: SliverChildBuilderDelegate(
-                            (context, index) {
-                              final model = tabList[index];
-                              // Manşet: kart kutusu yok; gazete sütunu gibi
-                              // ince çizgiyle ayrılan haber blokları.
-                              return Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 20),
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    border: Border(
-                                      bottom: BorderSide(color: AppColors.rule, width: 1),
-                                    ),
-                                  ),
-                                  padding: EdgeInsets.symmetric(vertical: 18),
-                                  child: PredictionCardMockup(
-                                    model: model,
-                                    scaffoldKey: widget.scaffoldKey ?? GlobalKey<ScaffoldState>(),
-                                  ),
-                                ),
-                              );
-                            },
-                            childCount: tabList.length,
-                          ),
-                        ),
-                      SliverToBoxAdapter(
-                        child: state.isLoadingMore
-                            ? Padding(
-                                padding: EdgeInsets.symmetric(vertical: 16),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    SizedBox(
-                                      width: 24,
-                                      height: 24,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                        color: Theme.of(context).primaryColor,
-                                      ),
-                                    ),
-                                    SizedBox(width: 12),
-                                    Text(
-                                      l10n.loading,
-                                      style: TextStyle(
-                                        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
-                                        fontSize: 14,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              )
-                            : (!state.hasMoreFeed && tabList.isNotEmpty)
-                                ? Padding(
-                                    padding: EdgeInsets.symmetric(vertical: 12),
-                                    child: Center(
-                                      child: Text(
-                                        l10n.endOfResults,
-                                        style: TextStyle(
-                                          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
-                                          fontSize: 13,
-                                        ),
-                                      ),
-                                    ),
-                                  )
-                                : SizedBox.shrink(),
-                      ),
-                    ],
+      // Deste yalnızca canlı tahminlerde; geçmiş ve yönetici filtrelerinde liste.
+      final useDeck = _deckMode && statu == Statu.statusLive;
+
+      return Scaffold(
+        backgroundColor: AppColors.paper,
+        body: Column(
+          children: [
+            _FeedHeader(
+              deckMode: useDeck,
+              deckAvailable: statu == Statu.statusLive,
+              searchOpen: _searchOpen,
+              historyActive: statu != Statu.statusLive,
+              onMenu: () => widget.scaffoldKey?.currentState?.openDrawer(),
+              onToggleSearch: () => setState(() {
+                _searchOpen = !_searchOpen;
+                if (!_searchOpen && textController.text.isNotEmpty) {
+                  textController.clear();
+                }
+              }),
+              onToggleView: () => _setDeckMode(!_deckMode),
+              onToggleHistory: _toggleHistory,
+              onAdminFilter: (value) => setState(() => statu = value),
+            ),
+            if (_searchOpen)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+                child: TextField(
+                  controller: textController,
+                  autofocus: true,
+                  onChanged: (_) => setState(() {}),
+                  style: AppType.body(color: AppColors.ink),
+                  decoration: InputDecoration(
+                    hintText: AppLocalizations.of(context)!.searchHint,
+                    prefixIcon:
+                        Icon(Icons.search_rounded, color: AppColors.muted),
+                    isDense: true,
                   ),
-                  onRefresh: () async {
-                    HapticFeedback.lightImpact();
-                    var feedState = Provider.of<FeedState>(context, listen: false);
-                    feedState.clearFeedError();
-                    feedState.getDataFromDatabase();
-                  });
-            });
-          }).toList(),
-        ), // TabBarView
-      ), // NestedScrollView
-    ), // NotificationListener
-  ), // Scaffold
-); // DefaultTabController
+                ),
+              ),
+            Expanded(
+              child: _buildBody(context, feedState, tabList, useDeck),
+            ),
+          ],
+        ),
+      );
     });
+  }
+
+  Widget _buildBody(
+    BuildContext context,
+    FeedState state,
+    List<FeedModel> tabList,
+    bool useDeck,
+  ) {
+    final l10n = AppLocalizations.of(context)!;
+    final scaffoldKey = widget.scaffoldKey ?? GlobalKey<ScaffoldState>();
+
+    if (state.feedError != null && tabList.isEmpty) {
+      return AppErrorState(
+        message: l10n.errorTryAgain,
+        retryLabel: l10n.retry,
+        onRetry: () {
+          state.clearFeedError();
+          state.getDataFromDatabase();
+        },
+      );
+    }
+    if (state.feedlist == null) {
+      return const FeedShimmer();
+    }
+    if (tabList.isEmpty) {
+      return EmptyStateContent(
+        ctaLabel: l10n.addNow,
+        onCtaPressed: () => Navigator.pushNamed(context, '/CreateFeedPage'),
+      );
+    }
+    if (useDeck) {
+      return PredictionDeck(
+        items: tabList,
+        scaffoldKey: scaffoldKey,
+        onNearEnd: () {
+          if (state.hasMoreFeed && !state.isLoadingMore) state.loadMoreFeed();
+        },
+        onShowList: () => _setDeckMode(false),
+      );
+    }
+
+    return NotificationListener<ScrollNotification>(
+      onNotification: (ScrollNotification n) {
+        final appState = Provider.of<AppState>(context, listen: false);
+        if (n.metrics.axis == Axis.vertical &&
+            (n is UserScrollNotification || n is ScrollUpdateNotification)) {
+          if (appState.feedBottomBarVisible) {
+            appState.setFeedBottomBarVisible = false;
+          }
+          _resetIdleShowBarTimer();
+        }
+        return false;
+      },
+      child: RefreshIndicator(
+        key: widget.refreshIndicatorKey,
+        color: AppColors.ink,
+        onRefresh: () async {
+          HapticFeedback.lightImpact();
+          state.clearFeedError();
+          state.getDataFromDatabase();
+        },
+        child: ListView.builder(
+          controller: _scrollController,
+          physics: const BouncingScrollPhysics(
+              parent: AlwaysScrollableScrollPhysics()),
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+          itemCount: tabList.length + 1,
+          itemBuilder: (context, index) {
+            if (index == tabList.length) {
+              if (state.isLoadingMore) {
+                return const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 16),
+                  child: AppLoading(),
+                );
+              }
+              if (!state.hasMoreFeed) {
+                return Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  child: Center(
+                    child: Text(
+                      l10n.endOfResults,
+                      style: AppType.body(fontSize: 13, color: AppColors.muted),
+                    ),
+                  ),
+                );
+              }
+              return const SizedBox.shrink();
+            }
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: AppCard(
+                child: PredictionCardMockup(
+                  model: tabList[index],
+                  scaffoldKey: scaffoldKey,
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
   }
 }
 
-/// Delegate for [SliverPersistentHeader] that builds a [TabBar] (for [NestedScrollView]).
-class _SliverTabBarDelegate extends SliverPersistentHeaderDelegate {
-  const _SliverTabBarDelegate(this.tabBar);
+/// Hızlı başlık: wordmark, seri ve puan çipleri, arama, görünüm ve filtre.
+class _FeedHeader extends StatelessWidget {
+  const _FeedHeader({
+    required this.deckMode,
+    required this.deckAvailable,
+    required this.searchOpen,
+    required this.historyActive,
+    required this.onMenu,
+    required this.onToggleSearch,
+    required this.onToggleView,
+    required this.onToggleHistory,
+    required this.onAdminFilter,
+  });
 
-  final TabBar tabBar;
+  final bool deckMode;
+  final bool deckAvailable;
+  final bool searchOpen;
+  final bool historyActive;
+  final VoidCallback onMenu;
+  final VoidCallback onToggleSearch;
+  final VoidCallback onToggleView;
+  final VoidCallback onToggleHistory;
+  final ValueChanged<int> onAdminFilter;
 
   @override
-  double get minExtent => 48;
-
-  @override
-  double get maxExtent => 48;
-
-  @override
-  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.paper,
-        border: Border(
-          top: BorderSide(color: AppColors.ink, width: 2),
-          bottom: BorderSide(color: AppColors.rule, width: 1),
-        ),
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 6, 4, 8),
+      child: Row(
+        children: [
+          IconButton(
+            icon: const Icon(Icons.menu_rounded),
+            color: AppColors.ink,
+            onPressed: onMenu,
+          ),
+          Text(
+            'toldya',
+            style: AppType.headline(
+                fontSize: 24, fontWeight: FontWeight.w700, letterSpacing: -0.5),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Consumer<AuthState>(
+              builder: (context, auth, _) {
+                final user = auth.userModel;
+                if (user == null) return const SizedBox.shrink();
+                return SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      HeaderChip(
+                        icon: Icons.local_fire_department_rounded,
+                        color: AppColors.streak,
+                        label: l10n.headerStreak(user.currentStreak ?? 0),
+                        onTap: () =>
+                            Provider.of<AppState>(context, listen: false)
+                                .setpageIndex = 3,
+                      ),
+                      const SizedBox(width: 6),
+                      HeaderChip(
+                        icon: Icons.toll_rounded,
+                        color: AppColors.ink,
+                        label: l10n
+                            .headerPoints(formatThousands(user.pegCount ?? 0)),
+                        onTap: () =>
+                            Navigator.of(context).pushNamed('/TokenEarnPage'),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ),
+          IconButton(
+            tooltip: l10n.searchHint,
+            icon: Icon(searchOpen ? Icons.close_rounded : Icons.search_rounded),
+            color: AppColors.ink,
+            onPressed: onToggleSearch,
+          ),
+          if (deckAvailable)
+            IconButton(
+              tooltip: deckMode ? l10n.deckViewList : l10n.deckViewDeck,
+              icon: Icon(
+                  deckMode ? Icons.view_agenda_outlined : Icons.style_outlined),
+              color: AppColors.ink,
+              onPressed: onToggleView,
+            ),
+          Consumer<AuthState>(
+            builder: (context, authForAdmin, _) {
+              if (authForAdmin.userModel == null) {
+                return const SizedBox.shrink();
+              }
+              return FutureBuilder<bool>(
+                key: ValueKey<Object?>(authForAdmin.userId),
+                future: authForAdmin.isAdminUser(),
+                builder: (context, snap) {
+                  final isAdmin =
+                      snap.connectionState == ConnectionState.done &&
+                          snap.hasData &&
+                          snap.data == true;
+                  if (isAdmin) {
+                    return PopupMenuButton<Choice>(
+                      onSelected: (d) => onAdminFilter(d.statu),
+                      icon: Icon(Icons.more_vert, color: AppColors.ink),
+                      itemBuilder: (BuildContext context) {
+                        return choices.map((Choice choice) {
+                          return PopupMenuItem<Choice>(
+                            value: choice,
+                            child: Text(choice.label(context)),
+                          );
+                        }).toList();
+                      },
+                    );
+                  }
+                  return IconButton(
+                    onPressed: onToggleHistory,
+                    icon: Icon(
+                      Icons.history,
+                      color:
+                          historyActive ? AppColors.yesText : AppColors.muted,
+                    ),
+                  );
+                },
+              );
+            },
+          ),
+        ],
       ),
-      child: tabBar,
     );
   }
+}
+
+/// Başlıktaki küçük durum çipi (seri, puan).
+class HeaderChip extends StatelessWidget {
+  const HeaderChip({
+    super.key,
+    required this.icon,
+    required this.color,
+    required this.label,
+    this.onTap,
+  });
+
+  final IconData icon;
+  final Color color;
+  final String label;
+  final VoidCallback? onTap;
 
   @override
-  bool shouldRebuild(covariant _SliverTabBarDelegate oldDelegate) =>
-      tabBar != oldDelegate.tabBar;
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.surface,
+      shape: const StadiumBorder(),
+      child: InkWell(
+        customBorder: const StadiumBorder(),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 15, color: color),
+              const SizedBox(width: 4),
+              Text(
+                label,
+                style: AppType.body(
+                    fontSize: 12, fontWeight: FontWeight.w700, color: color),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class Choice {
@@ -555,6 +459,26 @@ class Choice {
 
   final String id;
   final IconData icon;
+
+  int get statu {
+    switch (id) {
+      case 'pending':
+        return Statu.statusPending;
+      case 'approved':
+        return Statu.statusOk;
+      case 'rejected':
+        return Statu.statusDenied;
+      case 'completed':
+        return Statu.statusComplete;
+      case 'pendingAdmin':
+        return Statu.statusPendingAdminReview;
+      case 'rejectedAdmin':
+        return Statu.statusRejectedByAdmin;
+      case 'live':
+      default:
+        return Statu.statusLive;
+    }
+  }
 
   String label(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -588,4 +512,3 @@ const List<Choice> choices = <Choice>[
   Choice(id: 'pendingAdmin', icon: Icons.pending_actions),
   Choice(id: 'rejectedAdmin', icon: Icons.block),
 ];
-

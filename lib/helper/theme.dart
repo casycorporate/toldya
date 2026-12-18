@@ -43,6 +43,10 @@ class AppColors {
   static const Color warnBg = Color(0xFF3A2618);
   /// Seri / alev
   static const Color streak = Color(0xFFFFB27A);
+
+  /// Puan ekranı zemini: Evet tarafı (koyu mavi) ve Hayır tarafı (koyu turuncu).
+  static const Color yesDeep = Color(0xFF0B1A44);
+  static const Color noDeep = Color(0xFF3A1808);
   /// Başarı / kazanç
   static const Color success = Color(0xFF5BD98A);
   /// Hata / düşme

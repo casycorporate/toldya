@@ -190,10 +190,10 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
       builder: (ctx, child) {
         return Theme(
           data: Theme.of(ctx).copyWith(
-            colorScheme: const ColorScheme.light(
+            colorScheme: const ColorScheme.dark(
               surface: AppColors.surface,
               primary: AppColors.ink,
-              onPrimary: Colors.white,
+              onPrimary: AppColors.paper,
               onSurface: AppColors.ink,
             ),
             dialogTheme: const DialogThemeData(backgroundColor: AppColors.surface),
@@ -209,10 +209,10 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
       builder: (ctx, child) {
         return Theme(
           data: Theme.of(ctx).copyWith(
-            colorScheme: const ColorScheme.light(
+            colorScheme: const ColorScheme.dark(
               surface: AppColors.surface,
               primary: AppColors.ink,
-              onPrimary: Colors.white,
+              onPrimary: AppColors.paper,
               onSurface: AppColors.ink,
             ),
             dialogTheme: const DialogThemeData(backgroundColor: AppColors.surface),
@@ -1434,7 +1434,10 @@ class _AdminModerationPageState extends State<AdminModerationPage> {
                 backgroundColor: selected == FeedResult.feedResultlike
                     ? AppColors.yes
                     : (selected == FeedResult.feedResultunLike ? AppColors.no : AppColors.ink),
-                foregroundColor: Colors.white,
+                foregroundColor: (selected == FeedResult.feedResultlike ||
+                        selected == FeedResult.feedResultunLike)
+                    ? Colors.white
+                    : AppColors.paper,
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.control)),
               ),

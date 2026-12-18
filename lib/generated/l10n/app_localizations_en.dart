@@ -2226,4 +2226,89 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get resolutionCancelledRefundPending =>
       'This prediction could not be resolved in time, so it was cancelled. Points are being returned.';
+
+  @override
+  String deckParticipants(String count) {
+    return '$count joined';
+  }
+
+  @override
+  String deckDaysLeft(int count) {
+    return '${count}d left';
+  }
+
+  @override
+  String deckHoursLeft(int count) {
+    return '${count}h left';
+  }
+
+  @override
+  String deckMinutesLeft(int count) {
+    return '${count}m left';
+  }
+
+  @override
+  String get deckSkip => 'Skip';
+
+  @override
+  String get deckSwipeHint => 'Swipe right for Yes, left for No';
+
+  @override
+  String get deckDoneTitle => 'You\'re all caught up';
+
+  @override
+  String get deckDoneSubtitle => 'New predictions will show up here.';
+
+  @override
+  String get deckRestart => 'Show again';
+
+  @override
+  String get deckViewList => 'List';
+
+  @override
+  String get deckViewDeck => 'Deck';
+
+  @override
+  String headerStreak(int count) {
+    return 'Streak $count';
+  }
+
+  @override
+  String headerPoints(String amount) {
+    return '$amount pts';
+  }
+
+  @override
+  String get stakeYouSaidYes => 'YOU SAID YES';
+
+  @override
+  String get stakeYouSaidNo => 'YOU SAID NO';
+
+  @override
+  String stakeRingOf(String balance) {
+    return 'pts / $balance';
+  }
+
+  @override
+  String stakeWinPreview(String amount) {
+    return 'If you\'re right: +$amount pts';
+  }
+
+  @override
+  String get stakeHoldToSend => 'Hold to send';
+
+  @override
+  String get stakeMaxChip => 'Max';
+
+  @override
+  String get profileStatPoints => 'points';
+
+  @override
+  String get profileStatStreak => 'day streak';
+
+  @override
+  String get profileStatParticipation => 'participation';
+
+  @override
+  String get profileStatPredictor => 'predictor';
 }

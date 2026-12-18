@@ -72,7 +72,7 @@ class LegalUrlPage extends StatelessWidget {
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppNeon.green,
-                    foregroundColor: Colors.white,
+                    foregroundColor: AppColors.paper,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.control)),
                   ),

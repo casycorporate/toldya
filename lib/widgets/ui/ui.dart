@@ -259,7 +259,7 @@ void showAppSnack(BuildContext context, String message, {bool error = false}) {
     ..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
-        content: Text(message, style: AppType.body(color: Colors.white)),
+        content: Text(message, style: AppType.body(color: error ? Colors.white : AppColors.paper)),
         backgroundColor: error ? AppColors.danger : AppColors.ink,
       ),
     );

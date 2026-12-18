@@ -249,7 +249,7 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
             style: TextStyle(
               fontWeight: FontWeight.w600,
               color: isSelected
-                  ? Colors.white
+                  ? AppColors.paper
                   : _textColor.withValues(alpha: 0.9),
             ),
           ),
@@ -552,7 +552,7 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor:
                       isDisabled ? _primary.withValues(alpha: 0.25) : _primary,
-                  foregroundColor: Colors.white,
+                  foregroundColor: AppColors.paper,
                   elevation: 0,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(AppRadius.control),

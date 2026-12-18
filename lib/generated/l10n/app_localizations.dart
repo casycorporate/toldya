@@ -4104,6 +4104,144 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bu tahmin süresi içinde sonuçlandırılamadığı için iptal edildi. Puanlar iade ediliyor.'**
   String get resolutionCancelledRefundPending;
+
+  /// No description provided for @deckParticipants.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} kişi katıldı'**
+  String deckParticipants(String count);
+
+  /// No description provided for @deckDaysLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} gün kaldı'**
+  String deckDaysLeft(int count);
+
+  /// No description provided for @deckHoursLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} saat kaldı'**
+  String deckHoursLeft(int count);
+
+  /// No description provided for @deckMinutesLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} dk kaldı'**
+  String deckMinutesLeft(int count);
+
+  /// No description provided for @deckSkip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atla'**
+  String get deckSkip;
+
+  /// No description provided for @deckSwipeHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sağa kaydır Evet, sola kaydır Hayır'**
+  String get deckSwipeHint;
+
+  /// No description provided for @deckDoneTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hepsine baktın'**
+  String get deckDoneTitle;
+
+  /// No description provided for @deckDoneSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni tahminler geldikçe burada görünecek.'**
+  String get deckDoneSubtitle;
+
+  /// No description provided for @deckRestart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Baştan göster'**
+  String get deckRestart;
+
+  /// No description provided for @deckViewList.
+  ///
+  /// In tr, this message translates to:
+  /// **'Liste'**
+  String get deckViewList;
+
+  /// No description provided for @deckViewDeck.
+  ///
+  /// In tr, this message translates to:
+  /// **'Deste'**
+  String get deckViewDeck;
+
+  /// No description provided for @headerStreak.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seri {count}'**
+  String headerStreak(int count);
+
+  /// No description provided for @headerPoints.
+  ///
+  /// In tr, this message translates to:
+  /// **'{amount} puan'**
+  String headerPoints(String amount);
+
+  /// No description provided for @stakeYouSaidYes.
+  ///
+  /// In tr, this message translates to:
+  /// **'EVET DEDİN'**
+  String get stakeYouSaidYes;
+
+  /// No description provided for @stakeYouSaidNo.
+  ///
+  /// In tr, this message translates to:
+  /// **'HAYIR DEDİN'**
+  String get stakeYouSaidNo;
+
+  /// No description provided for @stakeRingOf.
+  ///
+  /// In tr, this message translates to:
+  /// **'puan / {balance}'**
+  String stakeRingOf(String balance);
+
+  /// No description provided for @stakeWinPreview.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haklı çıkarsan +{amount} puan'**
+  String stakeWinPreview(String amount);
+
+  /// No description provided for @stakeHoldToSend.
+  ///
+  /// In tr, this message translates to:
+  /// **'Basılı tut ve gönder'**
+  String get stakeHoldToSend;
+
+  /// No description provided for @stakeMaxChip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Maks'**
+  String get stakeMaxChip;
+
+  /// No description provided for @profileStatPoints.
+  ///
+  /// In tr, this message translates to:
+  /// **'puan'**
+  String get profileStatPoints;
+
+  /// No description provided for @profileStatStreak.
+  ///
+  /// In tr, this message translates to:
+  /// **'gün seri'**
+  String get profileStatStreak;
+
+  /// No description provided for @profileStatParticipation.
+  ///
+  /// In tr, this message translates to:
+  /// **'katılım skoru'**
+  String get profileStatParticipation;
+
+  /// No description provided for @profileStatPredictor.
+  ///
+  /// In tr, this message translates to:
+  /// **'tahminci skoru'**
+  String get profileStatPredictor;
 }
 
 class _AppLocalizationsDelegate

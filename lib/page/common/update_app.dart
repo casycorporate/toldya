@@ -92,7 +92,7 @@ class _UpdateAppState extends State<UpdateApp> with WidgetsBindingObserver {
                 onPressed: () {
                   launchURL(_storeUrl());
                 },
-                child: TitleText(AppLocalizations.of(context)!.updateNow, color: Colors.white),
+                child: TitleText(AppLocalizations.of(context)!.updateNow, color: AppColors.paper),
               ),
             )
           ],

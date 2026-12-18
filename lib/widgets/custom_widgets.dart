@@ -353,7 +353,8 @@ void customSnackBar(GlobalKey<ScaffoldState> scaffoldKey, String msg,
     backgroundColor: backgroundColor,
     content: Text(
       msg,
-      style: AppType.body(color: Colors.white),
+      style: AppType.body(
+          color: backgroundColor == AppColors.ink ? AppColors.paper : Colors.white),
     ),
   );
   ScaffoldMessenger.of(ctx).showSnackBar(snackBar);

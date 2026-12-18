@@ -2226,4 +2226,89 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get resolutionCancelledRefundPending =>
       'Bu tahmin süresi içinde sonuçlandırılamadığı için iptal edildi. Puanlar iade ediliyor.';
+
+  @override
+  String deckParticipants(String count) {
+    return '$count kişi katıldı';
+  }
+
+  @override
+  String deckDaysLeft(int count) {
+    return '$count gün kaldı';
+  }
+
+  @override
+  String deckHoursLeft(int count) {
+    return '$count saat kaldı';
+  }
+
+  @override
+  String deckMinutesLeft(int count) {
+    return '$count dk kaldı';
+  }
+
+  @override
+  String get deckSkip => 'Atla';
+
+  @override
+  String get deckSwipeHint => 'Sağa kaydır Evet, sola kaydır Hayır';
+
+  @override
+  String get deckDoneTitle => 'Hepsine baktın';
+
+  @override
+  String get deckDoneSubtitle => 'Yeni tahminler geldikçe burada görünecek.';
+
+  @override
+  String get deckRestart => 'Baştan göster';
+
+  @override
+  String get deckViewList => 'Liste';
+
+  @override
+  String get deckViewDeck => 'Deste';
+
+  @override
+  String headerStreak(int count) {
+    return 'Seri $count';
+  }
+
+  @override
+  String headerPoints(String amount) {
+    return '$amount puan';
+  }
+
+  @override
+  String get stakeYouSaidYes => 'EVET DEDİN';
+
+  @override
+  String get stakeYouSaidNo => 'HAYIR DEDİN';
+
+  @override
+  String stakeRingOf(String balance) {
+    return 'puan / $balance';
+  }
+
+  @override
+  String stakeWinPreview(String amount) {
+    return 'Haklı çıkarsan +$amount puan';
+  }
+
+  @override
+  String get stakeHoldToSend => 'Basılı tut ve gönder';
+
+  @override
+  String get stakeMaxChip => 'Maks';
+
+  @override
+  String get profileStatPoints => 'puan';
+
+  @override
+  String get profileStatStreak => 'gün seri';
+
+  @override
+  String get profileStatParticipation => 'katılım skoru';
+
+  @override
+  String get profileStatPredictor => 'tahminci skoru';
 }

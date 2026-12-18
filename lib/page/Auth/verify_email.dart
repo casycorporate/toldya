@@ -468,7 +468,7 @@ class _SheetActionButton extends StatelessWidget {
     final background =
         isPrimary ? AppColors.ink : theme.colorScheme.surface;
     final foreground = isPrimary
-        ? Colors.white
+        ? AppColors.paper
         : theme.colorScheme.onSurface.withValues(alpha: 0.82);
 
     return Material(
@@ -659,7 +659,7 @@ class _ResendButton extends StatelessWidget {
 
     final Color background = enabled ? accent : theme.colorScheme.surface;
     final Color foreground = enabled
-        ? Colors.white
+        ? AppColors.paper
         : theme.colorScheme.onSurface.withValues(alpha: 0.55);
 
     return Material(
@@ -776,7 +776,7 @@ class _SuccessView extends StatelessWidget {
                 ),
                 child: const Icon(
                   Icons.check_rounded,
-                  color: Colors.white,
+                  color: AppColors.paper,
                   size: 44,
                 ),
               )

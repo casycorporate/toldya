@@ -1,6 +1,7 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
 import 'package:toldya/helper/enum.dart';
@@ -18,7 +19,9 @@ const Color _kToldyaSheetBackground = AppColors.surface;
 
 class ToldyaBottomSheet {
   Widget toldyaOptionIcon(BuildContext context,
-      {required FeedModel model, required ToldyaType type, required GlobalKey<ScaffoldState> scaffoldKey}) {
+      {required FeedModel model,
+      required ToldyaType type,
+      required GlobalKey<ScaffoldState> scaffoldKey}) {
     return customInkWell(
         radius: BorderRadius.circular(AppRadius.card),
         context: context,
@@ -33,10 +36,10 @@ class ToldyaBottomSheet {
             shape: BoxShape.circle,
           ),
           child: Icon(
-              Icons.more_horiz,
-              size: 24,
-              color: AppColor.lightGrey,
-            ),
+            Icons.more_horiz,
+            size: 24,
+            color: AppColor.lightGrey,
+          ),
         ));
   }
 
@@ -44,8 +47,8 @@ class ToldyaBottomSheet {
 
   void _openbottomSheet(BuildContext context,
       {required ToldyaType type,
-        required FeedModel model,
-        required GlobalKey<ScaffoldState> scaffoldKey}) async {
+      required FeedModel model,
+      required GlobalKey<ScaffoldState> scaffoldKey}) async {
     HapticFeedback.lightImpact();
     await showModalBottomSheet(
       backgroundColor: Colors.transparent,
@@ -75,8 +78,8 @@ class ToldyaBottomSheet {
 
   void openRetoldyabottomSheet(int commentFlag, BuildContext context,
       {required ToldyaType type,
-        required FeedModel model,
-        required GlobalKey<ScaffoldState> scaffoldKey}) async {
+      required FeedModel model,
+      required GlobalKey<ScaffoldState> scaffoldKey}) async {
     HapticFeedback.lightImpact();
     await showModalBottomSheet(
       backgroundColor: Colors.transparent,
@@ -86,69 +89,12 @@ class ToldyaBottomSheet {
         final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
         return Padding(
           padding: EdgeInsets.only(bottom: bottomInset),
-          child: Container(
-          padding: EdgeInsets.only(top: 20, left: 20, right: 20, bottom: MediaQuery.of(context).padding.bottom + 20),
-          constraints: BoxConstraints(maxHeight: fullHeight(context) * 0.6),
-          width: fullWidth(context),
-          decoration: BoxDecoration(
-            color: _sheetBackground,
-            // Manşet: köşesiz, üstte kalın mürekkep çizgi (radius + tek kenar
-            // border Flutter'da birlikte kullanılamıyor).
-            border: Border(top: BorderSide(color: AppColors.ink, width: 2)),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: fullHeight(context) * 0.9),
+            child: StakeSheet(model: model, commentFlag: commentFlag),
           ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              SizedBox(height: 12),
-              Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: AppColors.ruleStrong,
-                  borderRadius: BorderRadius.circular(AppRadius.card),
-                ),
-              ),
-              SizedBox(height: 16),
-              Expanded(child: _retoldyaQuoteRow(context, model, type, commentFlag)),
-            ],
-          ),
-        ),
         );
       },
-    );
-  }
-
-  Widget _retoldyaQuoteRow(BuildContext context, FeedModel model, ToldyaType type,
-      int commentFlag) {
-    final totalLike = sumOfVote(model.likeList ?? []);
-    final totalUnlike = sumOfVote(model.unlikeList ?? []);
-    final total = totalLike + totalUnlike;
-    final evetPercent = total > 0 ? (totalLike * 100 / total).round() : 50;
-    final hayirPercent = total > 0 ? (totalUnlike * 100 / total).round() : 50;
-    final textPrimary = AppColor.textPrimaryDark;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        Text(
-          model.description ?? AppLocalizations.of(context)!.prediction,
-          style: AppType.headline(
-            fontSize: 20,
-            fontWeight: FontWeight.w600,
-            color: textPrimary,
-            height: 1.25,
-          ),
-        ),
-        const SizedBox(height: 24),
-        Expanded(
-          child: SliderInNavigationBar(
-            model: model,
-            commentFlag: commentFlag,
-            yesPercent: evetPercent,
-            noPercent: hayirPercent,
-          ),
-        ),
-      ],
     );
   }
 
@@ -170,7 +116,8 @@ class _ToldyaActionSheetContent extends StatefulWidget {
   });
 
   @override
-  State<_ToldyaActionSheetContent> createState() => _ToldyaActionSheetContentState();
+  State<_ToldyaActionSheetContent> createState() =>
+      _ToldyaActionSheetContentState();
 }
 
 class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
@@ -227,13 +174,17 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
       if (Navigator.canPop(context)) Navigator.pop(context);
       final l10n = AppLocalizations.of(widget.parentContext)!;
       ScaffoldMessenger.of(widget.parentContext).showSnackBar(
-        SnackBar(content: Text(isMuted ? l10n.notificationsUnmuted : l10n.notificationsMuted)),
+        SnackBar(
+            content: Text(
+                isMuted ? l10n.notificationsUnmuted : l10n.notificationsMuted)),
       );
     } catch (_) {
       if (mounted) {
         final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.errorGeneric), backgroundColor: AppColors.danger),
+          SnackBar(
+              content: Text(l10n.errorGeneric),
+              backgroundColor: AppColors.danger),
         );
       }
     } finally {
@@ -285,18 +236,25 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
                     color: Colors.transparent,
                     child: InkWell(
                       onTap: () {
-                        feedState.addReportToToldyaWithReason(widget.model, userId, code);
-                        if (Navigator.canPop(reasonContext)) Navigator.pop(reasonContext);
+                        feedState.addReportToToldyaWithReason(
+                            widget.model, userId, code);
+                        if (Navigator.canPop(reasonContext)) {
+                          Navigator.pop(reasonContext);
+                        }
                         if (Navigator.canPop(context)) Navigator.pop(context);
                         ScaffoldMessenger.of(widget.parentContext).showSnackBar(
                           SnackBar(content: Text(l10n.reportReceived)),
                         );
                       },
                       child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                        padding:
+                            EdgeInsets.symmetric(horizontal: 20, vertical: 16),
                         child: Row(
                           children: [
-                            Icon(Icons.flag_outlined, size: 24, color: ToldyaBottomSheet._contentDestructiveColor),
+                            Icon(Icons.flag_outlined,
+                                size: 24,
+                                color:
+                                    ToldyaBottomSheet._contentDestructiveColor),
                             SizedBox(width: 16),
                             Expanded(
                               child: Text(
@@ -326,18 +284,23 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
     final authState = Provider.of<AuthState>(context, listen: false);
     final targetUserId = widget.model.userId ?? '';
     if (targetUserId.isEmpty) return;
-    final isInBlackList = authState.userModel?.blackList?.contains(targetUserId) ?? false;
+    final isInBlackList =
+        authState.userModel?.blackList?.contains(targetUserId) ?? false;
     try {
       authState.addBlackList(targetUserId);
       if (Navigator.canPop(context)) Navigator.pop(context);
       final l10n = AppLocalizations.of(widget.parentContext)!;
       ScaffoldMessenger.of(widget.parentContext).showSnackBar(
-        SnackBar(content: Text(isInBlackList ? l10n.userUnblocked : l10n.userBlocked)),
+        SnackBar(
+            content:
+                Text(isInBlackList ? l10n.userUnblocked : l10n.userBlocked)),
       );
     } catch (_) {
       final l10n = AppLocalizations.of(context)!;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.errorGeneric), backgroundColor: AppColors.danger),
+        SnackBar(
+            content: Text(l10n.errorGeneric),
+            backgroundColor: AppColors.danger),
       );
     }
   }
@@ -345,10 +308,15 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
   void _handleDelete() {
     final state = Provider.of<FeedState>(context, listen: false);
     if (Navigator.canPop(context)) Navigator.pop(context);
-    state.deleteToldya(widget.model.key ?? '', widget.type, parentkey: widget.model.parentkey).then((_) {
+    state
+        .deleteToldya(widget.model.key ?? '', widget.type,
+            parentkey: widget.model.parentkey)
+        .then((_) {
       if (widget.parentContext.mounted) {
         ScaffoldMessenger.of(widget.parentContext).showSnackBar(
-          SnackBar(content: Text(AppLocalizations.of(widget.parentContext)!.predictionDeleted)),
+          SnackBar(
+              content: Text(AppLocalizations.of(widget.parentContext)!
+                  .predictionDeleted)),
         );
       }
       if (widget.type == ToldyaType.Detail && widget.parentContext.mounted) {
@@ -359,7 +327,8 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
       if (widget.parentContext.mounted) {
         ScaffoldMessenger.of(widget.parentContext).showSnackBar(
           SnackBar(
-            content: Text(AppLocalizations.of(widget.parentContext)!.errorDeleteFailed),
+            content: Text(
+                AppLocalizations.of(widget.parentContext)!.errorDeleteFailed),
             backgroundColor: AppColors.danger,
           ),
         );
@@ -374,7 +343,9 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
     required VoidCallback? onTap,
     bool isBusy = false,
   }) {
-    final color = isDestructive ? ToldyaBottomSheet._contentDestructiveColor : AppColor.textPrimaryDark;
+    final color = isDestructive
+        ? ToldyaBottomSheet._contentDestructiveColor
+        : AppColor.textPrimaryDark;
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -391,7 +362,8 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
                   style: TextStyle(
                     color: color,
                     fontSize: 16,
-                    fontWeight: isDestructive ? FontWeight.w500 : FontWeight.w400,
+                    fontWeight:
+                        isDestructive ? FontWeight.w500 : FontWeight.w400,
                   ),
                 ),
               ),
@@ -399,7 +371,8 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
                 SizedBox(
                   width: 20,
                   height: 20,
-                  child: CircularProgressIndicator(strokeWidth: 2, color: color),
+                  child:
+                      CircularProgressIndicator(strokeWidth: 2, color: color),
                 ),
             ],
           ),
@@ -414,7 +387,9 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
     final isMyPost = authState.userId == widget.model.userId;
     final l10n = AppLocalizations.of(context)!;
     final isMuted = authState.isPostMuted(widget.model.key ?? '');
-    final isInBlackList = authState.userModel?.blackList?.contains(widget.model.userId ?? '') ?? false;
+    final isInBlackList =
+        authState.userModel?.blackList?.contains(widget.model.userId ?? '') ??
+            false;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -449,8 +424,12 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
             onTap: _handleGoToProfile,
           ),
         _buildRow(
-          icon: isMuted ? Icons.notifications_outlined : Icons.notifications_off_outlined,
-          label: isMuted ? l10n.unmuteNotificationsForPost : l10n.muteNotificationsForPost,
+          icon: isMuted
+              ? Icons.notifications_outlined
+              : Icons.notifications_off_outlined,
+          label: isMuted
+              ? l10n.unmuteNotificationsForPost
+              : l10n.muteNotificationsForPost,
           isDestructive: false,
           onTap: _handleMuteToggle,
           isBusy: _isMuteLoading,
@@ -462,7 +441,8 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
             isDestructive: false,
             onTap: () {
               if (Navigator.canPop(context)) Navigator.pop(context);
-              Provider.of<FeedState>(context, listen: false).setToldyaToEdit = widget.model;
+              Provider.of<FeedState>(context, listen: false).setToldyaToEdit =
+                  widget.model;
               Navigator.pushNamed(context, '/CreateFeedPage/toldya');
             },
           ),
@@ -496,29 +476,29 @@ class _ToldyaActionSheetContentState extends State<_ToldyaActionSheetContent> {
 
 enum _StakeSide { yes, no }
 
-class SliderInNavigationBar extends StatefulWidget {
+/// Hızlı puan ekranı: taraf rengine boyanan sayfa, puan halkası, hızlı
+/// seçimler, kazanç önizlemesi ve basılı tutarak gönderme.
+class StakeSheet extends StatefulWidget {
   final FeedModel model;
   final int commentFlag;
-  final int yesPercent;
-  final int noPercent;
 
-  const SliderInNavigationBar({
+  /// Yalnızca ekran görüntüsü/test için: verilirse sağlayıcılar okunmaz,
+  /// bakiye bu değer kabul edilir ve gönderme devre dışıdır.
+  @visibleForTesting
+  final int? previewBalance;
+
+  const StakeSheet({
     super.key,
     required this.model,
     this.commentFlag = 0,
-    required this.yesPercent,
-    required this.noPercent,
+    this.previewBalance,
   });
 
   @override
-  State<SliderInNavigationBar> createState() =>
-      _SliderInNavigationBarScreenState();
+  State<StakeSheet> createState() => _StakeSheetState();
 }
 
-class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
-  static const Color _neonYes = AppColors.yes;
-  static const Color _neonNo = AppColors.no;
-
+class _StakeSheetState extends State<StakeSheet> {
   late TextEditingController _amountController;
   late _StakeSide _side;
   bool _isPlacingStake = false;
@@ -528,10 +508,14 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
   @override
   void initState() {
     super.initState();
-    _amountController = TextEditingController(text: '0');
     _side = widget.commentFlag == AppIcon.hayirCommentFlag
         ? _StakeSide.no
         : _StakeSide.yes;
+    final balance = widget.previewBalance ??
+        Provider.of<AuthState>(context, listen: false).userModel?.pegCount ??
+        0;
+    final initial = math.min(25, _maxVal(balance));
+    _amountController = TextEditingController(text: '$initial');
   }
 
   @override
@@ -543,7 +527,7 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
   int _commentFlagForSide(_StakeSide s) =>
       s == _StakeSide.yes ? AppIcon.evetCommentFlag : AppIcon.hayirCommentFlag;
 
-  int _maxVal(int balance, int xp, int totalPool) {
+  int _maxVal(int balance) {
     if (balance <= 0) return 0;
     // TEMP: Aggressive max stake cap = 75% of spendable balance.
     // (Rank/pool limits are intentionally disabled for now; can be re-enabled later.)
@@ -558,9 +542,9 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
 
   void _setAmountClamped(int v, int maxVal) {
     final c = v.clamp(0, maxVal);
-    _amountController.text = c == 0 ? '0' : '$c';
-    _amountController.selection = TextSelection.collapsed(
-        offset: _amountController.text.length);
+    _amountController.text = '$c';
+    _amountController.selection =
+        TextSelection.collapsed(offset: _amountController.text.length);
   }
 
   /// Rough pari-mutuel estimate if selected side wins (after fee).
@@ -583,36 +567,25 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return Selector<AuthState, ({int peg, int xp})>(
-      selector: (_, a) => (
-        peg: a.userModel?.pegCount ?? 0,
-        xp: a.userModel?.xp ?? 0,
-      ),
-      builder: (context, bal, __) {
+    final preview = widget.previewBalance;
+    if (preview != null) {
+      return _buildSheet(context,
+          balance: preview,
+          userId: '',
+          stakeInFlight: false,
+          onSend: () async {});
+    }
+    return Selector<AuthState, int>(
+      selector: (_, a) => a.userModel?.pegCount ?? 0,
+      builder: (context, balance, __) {
+        final l10n = AppLocalizations.of(context)!;
         final authState = Provider.of<AuthState>(context, listen: false);
         final state = Provider.of<FeedState>(context, listen: false);
         final stakeInFlight = context.select<FeedState, bool>(
           (s) => s.isStakeInFlight(widget.model.key),
         );
         final userId = authState.userId;
-        final totalPool = sumOfVote(widget.model.likeList ?? []) +
-            sumOfVote(widget.model.unlikeList ?? []);
-        final maxVal = _maxVal(bal.peg, bal.xp, totalPool);
-        final canYes = !userAlreadyStakedOtherSide(
-                widget.model, userId, AppIcon.evetCommentFlag);
-        final canNo = !userAlreadyStakedOtherSide(
-                widget.model, userId, AppIcon.hayirCommentFlag);
-
-        if (!canYes && _side == _StakeSide.yes && canNo) {
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (mounted) setState(() => _side = _StakeSide.no);
-          });
-        } else if (!canNo && _side == _StakeSide.no && canYes) {
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (mounted) setState(() => _side = _StakeSide.yes);
-          });
-        }
+        final maxVal = _maxVal(balance);
 
         Future<void> send() async {
           final amount = _parseAmount();
@@ -646,7 +619,7 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
             // Tahmin sahibine bildirim sunucuda gönderiliyor (functions: onStakeCreated).
             if (context.mounted) {
               setState(() => _showSuccess = true);
-              Future.delayed(const Duration(milliseconds: 350), () {
+              Future.delayed(const Duration(milliseconds: 450), () {
                 if (!context.mounted) return;
                 if (Navigator.canPop(context)) Navigator.pop(context);
               });
@@ -655,8 +628,7 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
             if (mounted) {
               setState(() {
                 _isPlacingStake = false;
-                _inlineError = l10n.gmsError(
-                    e.message ?? e.code);
+                _inlineError = l10n.gmsError(e.message ?? e.code);
               });
             }
           } on FirebaseFunctionsException catch (e) {
@@ -687,375 +659,483 @@ class _SliderInNavigationBarScreenState extends State<SliderInNavigationBar> {
           }
         }
 
-        final stake = _parseAmount();
-        final est = _estimateReturn(stake, _side, widget.model);
-        final estRounded =
-            est?.round().clamp(0, 999999999).toString();
-        final busy = _isPlacingStake || stakeInFlight;
-        final textSecondary = AppColor.textSecondaryDark;
-        final surfaceColor = MockupDesign.card;
-        const presetAmounts = [10, 25, 50, 100];
-        final validPresets = presetAmounts.where((a) => a <= maxVal).toList();
+        return _buildSheet(context,
+            balance: balance,
+            userId: userId,
+            stakeInFlight: stakeInFlight,
+            onSend: send);
+      },
+    );
+  }
 
-        Widget submitBtn = Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: busy
-                ? null
-                : () {
-                    HapticFeedback.mediumImpact();
-                    setState(() => _inlineError = null);
-                    send();
-                  },
-            borderRadius: BorderRadius.circular(6),
-            child: Container(
-              width: double.infinity,
-              height: 52,
-              alignment: Alignment.center,
-              // Manşet: gönder butonu mürekkep; taraf rengi seçim düğmelerinde.
-              decoration: BoxDecoration(
-                color: busy ? AppColors.muted : AppColors.ink,
-                borderRadius: BorderRadius.circular(6),
+  Widget _buildSheet(
+    BuildContext context, {
+    required int balance,
+    required String userId,
+    required bool stakeInFlight,
+    required Future<void> Function() onSend,
+  }) {
+    final l10n = AppLocalizations.of(context)!;
+    final maxVal = _maxVal(balance);
+    final canYes = !userAlreadyStakedOtherSide(
+        widget.model, userId, AppIcon.evetCommentFlag);
+    final canNo = !userAlreadyStakedOtherSide(
+        widget.model, userId, AppIcon.hayirCommentFlag);
+
+    if (!canYes && _side == _StakeSide.yes && canNo) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) setState(() => _side = _StakeSide.no);
+      });
+    } else if (!canNo && _side == _StakeSide.no && canYes) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) setState(() => _side = _StakeSide.yes);
+      });
+    }
+
+    final isYes = _side == _StakeSide.yes;
+    final sideFill = isYes ? AppColors.yes : AppColors.no;
+    final sideText = isYes ? AppColors.yesText : AppColors.noText;
+    final deep = isYes ? AppColors.yesDeep : AppColors.noDeep;
+    final stake = _parseAmount();
+    final est = _estimateReturn(stake, _side, widget.model);
+    final gain = est == null ? 0 : (est - stake).round();
+    final busy = _isPlacingStake || stakeInFlight;
+    final fraction = maxVal <= 0 ? 0.0 : (stake / maxVal).clamp(0.0, 1.0);
+    final presets = [25, 50, 100].where((a) => a <= maxVal).toList();
+
+    void selectSide(_StakeSide s) {
+      setState(() {
+        _side = s;
+        _inlineError = null;
+        _setAmountClamped(_parseAmount(), maxVal);
+      });
+    }
+
+    Widget amountChip(String label, int value) {
+      final selected = stake == value && value > 0;
+      return Material(
+        color: selected ? AppColors.ink : Colors.white.withValues(alpha: 0.08),
+        shape: const StadiumBorder(),
+        child: InkWell(
+          customBorder: const StadiumBorder(),
+          onTap: busy || maxVal <= 0
+              ? null
+              : () => setState(() {
+                    HapticFeedback.selectionClick();
+                    _setAmountClamped(value, maxVal);
+                    _inlineError = null;
+                  }),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 11),
+            child: Text(
+              label,
+              style: AppType.body(
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                color: selected ? deep : AppColors.ink,
               ),
-              child: busy
-                  ? const SizedBox(
-                      width: 24,
-                      height: 24,
-                      child: CircularProgressIndicator(
-                          strokeWidth: 2.5, color: AppColors.paper),
-                    )
-                  : Text(
-                      _side == _StakeSide.yes
-                          ? l10n.stakeSheetSubmitYes
-                          : l10n.stakeSheetSubmitNo,
-                      style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.paper,
-                      ),
-                    ),
             ),
           ),
-        );
-        if (_showSuccess) {
-          submitBtn = submitBtn
-              .animate()
-              .scale(duration: 300.ms, begin: const Offset(0.96, 0.96));
-        }
+        ),
+      );
+    }
 
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (_inlineError != null) ...[
-                      Text(
-                        _inlineError!,
-                        style: const TextStyle(
-                          color: AppColors.danger,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                    ],
-                    Row(
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 250),
+      decoration: BoxDecoration(
+        color: deep,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+      ),
+      padding: EdgeInsets.fromLTRB(
+          20, 10, 20, MediaQuery.of(context).padding.bottom + 16),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Center(
+            child: Container(
+              width: 40,
+              height: 4,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.25),
+                borderRadius: BorderRadius.circular(999),
+              ),
+            ),
+          ),
+          const SizedBox(height: 18),
+          Row(
+            children: [
+              Text(
+                isYes ? l10n.stakeYouSaidYes : l10n.stakeYouSaidNo,
+                style: AppType.body(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w800,
+                  color: sideText,
+                  letterSpacing: 1.6,
+                ),
+              ),
+              const Spacer(),
+              _SidePill(
+                label: l10n.stakeSheetSideYes,
+                selected: isYes,
+                enabled: canYes && !busy,
+                fill: AppColors.yes,
+                onTap: () => selectSide(_StakeSide.yes),
+              ),
+              const SizedBox(width: 6),
+              _SidePill(
+                label: l10n.stakeSheetSideNo,
+                selected: !isYes,
+                enabled: canNo && !busy,
+                fill: AppColors.no,
+                onTap: () => selectSide(_StakeSide.no),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(
+            widget.model.description ?? l10n.prediction,
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
+            style: AppType.headline(
+                fontSize: 20, fontWeight: FontWeight.w600, height: 1.25),
+          ),
+          const SizedBox(height: 18),
+          Flexible(
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  SizedBox(
+                    width: 210,
+                    height: 210,
+                    child: Stack(
+                      alignment: Alignment.center,
                       children: [
-                        Expanded(
-                          child: _sideChip(
-                            label: l10n.stakeSheetSideYes,
-                            percent: widget.yesPercent,
-                            active: _side == _StakeSide.yes,
-                            enabled: canYes,
-                            neon: _neonYes,
-                            onTap: busy
-                                ? null
-                                : () {
-                                    if (!canYes) return;
-                                    setState(() {
-                                      _side = _StakeSide.yes;
-                                      _inlineError = null;
-                                      _setAmountClamped(_parseAmount(), maxVal);
-                                    });
-                                  },
+                        Positioned.fill(
+                          child: TweenAnimationBuilder<double>(
+                            tween: Tween(end: fraction),
+                            duration: const Duration(milliseconds: 220),
+                            builder: (context, v, _) => CustomPaint(
+                              painter: _StakeRingPainter(
+                                fraction: v,
+                                color: sideFill,
+                                track: Colors.white.withValues(alpha: 0.10),
+                              ),
+                            ),
                           ),
                         ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: _sideChip(
-                            label: l10n.stakeSheetSideNo,
-                            percent: widget.noPercent,
-                            active: _side == _StakeSide.no,
-                            enabled: canNo,
-                            neon: _neonNo,
-                            onTap: busy
-                                ? null
-                                : () {
-                                    if (!canNo) return;
-                                    setState(() {
-                                      _side = _StakeSide.no;
-                                      _inlineError = null;
-                                      _setAmountClamped(_parseAmount(), maxVal);
-                                    });
-                                  },
-                          ),
+                        Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            SizedBox(
+                              width: 150,
+                              child: TextField(
+                                controller: _amountController,
+                                enabled: !busy && maxVal > 0,
+                                keyboardType: TextInputType.number,
+                                inputFormatters: [
+                                  FilteringTextInputFormatter.digitsOnly
+                                ],
+                                textAlign: TextAlign.center,
+                                style: AppType.headline(
+                                    fontSize: 54,
+                                    fontWeight: FontWeight.w700,
+                                    height: 1.0),
+                                decoration: const InputDecoration(
+                                  filled: false,
+                                  border: InputBorder.none,
+                                  enabledBorder: InputBorder.none,
+                                  focusedBorder: InputBorder.none,
+                                  disabledBorder: InputBorder.none,
+                                  isDense: true,
+                                  contentPadding: EdgeInsets.zero,
+                                  hintText: '0',
+                                ),
+                                onChanged: (s) {
+                                  final v = int.tryParse(s) ?? 0;
+                                  if (v > maxVal) {
+                                    _setAmountClamped(maxVal, maxVal);
+                                  }
+                                  setState(() => _inlineError = null);
+                                },
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              l10n.stakeRingOf(formatThousands(balance)),
+                              style: AppType.body(
+                                  fontSize: 13,
+                                  color: Colors.white.withValues(alpha: 0.65)),
+                            ),
+                          ],
                         ),
                       ],
                     ),
-                    const SizedBox(height: 16),
+                  ),
+                  const SizedBox(height: 18),
+                  if (maxVal <= 0)
                     Text(
-                      l10n.availableBalanceTokens('${bal.peg}'),
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: textSecondary,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      l10n.maxStakeTokens('$maxVal'),
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: textSecondary,
-                        fontWeight: FontWeight.w600,
-                      ),
-                      textAlign: TextAlign.start,
-                    ),
-                    const SizedBox(height: 2),
-                    const SizedBox(height: 8),
-                    Text(
-                      l10n.stakeAmountLabel,
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
-                        color: textSecondary.withValues(alpha: 0.85),
-                        letterSpacing: 0.5,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    TextField(
-                      controller: _amountController,
-                      enabled: !busy && maxVal > 0,
-                      keyboardType: const TextInputType.numberWithOptions(
-                        signed: false,
-                        decimal: false,
-                      ),
-                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      l10n.tokenInsufficient,
+                      style:
+                          AppType.body(fontSize: 13, color: AppColors.danger),
                       textAlign: TextAlign.center,
-                      style: AppType.headline(
-                        fontSize: 40,
-                        fontWeight: FontWeight.w600,
-                        height: 1.1,
-                      ),
-                      textInputAction: TextInputAction.done,
-                      decoration: InputDecoration(
-                        filled: true,
-                        fillColor: AppColors.paper,
-                        hintText: '0',
-                        hintStyle: AppType.headline(
-                          color: AppColors.ruleStrong,
-                          fontSize: 40,
-                          fontWeight: FontWeight.w600,
-                        ),
-                        isDense: true,
-                        contentPadding: const EdgeInsets.symmetric(vertical: 8),
-                      ),
-                      onChanged: (s) {
-                        if (s.isEmpty) {
-                          setState(() {});
-                          return;
-                        }
-                        var v = int.tryParse(s) ?? 0;
-                        if (v > maxVal) {
-                          _amountController.value = TextEditingValue(
-                            text: '$maxVal',
-                            selection: TextSelection.collapsed(
-                                offset: '$maxVal'.length),
-                          );
-                          v = maxVal;
-                        }
-                        setState(() => _inlineError = null);
-                      },
-                    ),
-                    if (maxVal <= 0)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 4),
-                        child: Text(
-                          l10n.tokenInsufficient,
-                          style: const TextStyle(
-                              color: AppColors.danger, fontSize: 12),
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                    const SizedBox(height: 12),
+                    )
+                  else
                     Wrap(
                       spacing: 8,
                       runSpacing: 8,
                       alignment: WrapAlignment.center,
                       children: [
-                        ...validPresets.map((add) {
-                          return Material(
-                            color: Colors.transparent,
-                            child: InkWell(
-                              onTap: busy || maxVal <= 0
-                                  ? null
-                                  : () {
-                                      setState(() {
-                                        final next = (_parseAmount() + add)
-                                            .clamp(0, maxVal);
-                                        _setAmountClamped(next, maxVal);
-                                        _inlineError = null;
-                                      });
-                                    },
-                              borderRadius: BorderRadius.circular(10),
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 18, vertical: 12),
-                                decoration: BoxDecoration(
-                                  color: surfaceColor,
-                                  borderRadius: BorderRadius.circular(999),
-                                  border:
-                                      Border.all(color: AppColors.ruleStrong),
-                                ),
-                                child: Text(
-                                  '+$add',
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w700,
-                                    color: AppColor.textPrimaryDark,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          );
-                        }),
-                        Material(
-                          color: Colors.transparent,
-                          child: InkWell(
-                            onTap: busy || maxVal <= 0
-                                ? null
-                                : () {
-                                    setState(() {
-                                      _setAmountClamped(maxVal, maxVal);
-                                      _inlineError = null;
-                                    });
-                                  },
-                            borderRadius: BorderRadius.circular(10),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 18, vertical: 12),
-                              decoration: BoxDecoration(
-                                color: AppColors.ink,
-                                borderRadius: BorderRadius.circular(999),
-                              ),
-                              child: Text(
-                                l10n.stakeSheetMaxButton,
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.paper,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
+                        for (final p in presets) amountChip('$p', p),
+                        amountChip(l10n.stakeMaxChip, maxVal),
                       ],
                     ),
-                    const SizedBox(height: 20),
-                    if (stake > 0) ...[
-                      Text(
-                        estRounded != null
-                            ? l10n.potentialReturnEstimate(estRounded)
-                            : l10n.potentialReturnUnavailable,
-                        style: TextStyle(
+                  const SizedBox(height: 18),
+                  if (gain > 0)
+                    Text(
+                      l10n.stakeWinPreview(formatThousands(gain)),
+                      textAlign: TextAlign.center,
+                      style: AppType.headline(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.success),
+                    ),
+                  const SizedBox(height: 4),
+                  Text(
+                    '${l10n.maxStakeTokens(formatThousands(maxVal))} · ${l10n.potentialReturnDisclaimer}',
+                    textAlign: TextAlign.center,
+                    style: AppType.body(
+                        fontSize: 11,
+                        color: Colors.white.withValues(alpha: 0.55)),
+                  ),
+                  if (_inlineError != null) ...[
+                    const SizedBox(height: 10),
+                    Text(
+                      _inlineError!,
+                      textAlign: TextAlign.center,
+                      style: AppType.body(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
-                          color: estRounded != null
-                              ? AppColors.ink
-                              : textSecondary,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        l10n.potentialReturnDisclaimer,
-                        style: TextStyle(
-                          fontSize: 10,
-                          color: textSecondary.withValues(alpha: 0.8),
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: 8),
-                    ],
+                          color: AppColors.danger),
+                    ),
                   ],
-                ),
+                ],
               ),
             ),
-            const SizedBox(height: 12),
-            submitBtn,
-          ],
-        );
-      },
+          ),
+          const SizedBox(height: 16),
+          _HoldToSend(
+            label: l10n.stakeHoldToSend,
+            color: sideFill,
+            busy: busy,
+            done: _showSuccess,
+            enabled: maxVal > 0 && stake > 0,
+            onConfirmed: onSend,
+          ),
+        ],
+      ),
     );
   }
+}
 
-  Widget _sideChip({
-    required String label,
-    required int percent,
-    required bool active,
-    required bool enabled,
-    required Color neon,
-    required VoidCallback? onTap,
-  }) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: enabled ? onTap : null,
-        borderRadius: BorderRadius.circular(6),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          alignment: Alignment.center,
-          // Manşet: seçili taraf dolu renk, diğeri beyaz + ince kenarlık.
-          decoration: BoxDecoration(
-            color: active && enabled ? neon : AppColors.surface,
-            borderRadius: BorderRadius.circular(6),
-            border: Border.all(
-              color: active && enabled
-                  ? neon
-                  : (enabled ? AppColors.ruleStrong : AppColors.rule),
-              width: 2,
+class _SidePill extends StatelessWidget {
+  const _SidePill({
+    required this.label,
+    required this.selected,
+    required this.enabled,
+    required this.fill,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final bool enabled;
+  final Color fill;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Opacity(
+      opacity: enabled || selected ? 1 : 0.4,
+      child: Material(
+        color: selected ? fill : Colors.transparent,
+        shape: StadiumBorder(
+          side: BorderSide(
+              color: selected ? fill : Colors.white.withValues(alpha: 0.25)),
+        ),
+        child: InkWell(
+          customBorder: const StadiumBorder(),
+          onTap: enabled && !selected ? onTap : null,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+            child: Text(
+              label,
+              style: AppType.body(
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+                color: selected ? Colors.white : AppColors.inkSoft,
+              ),
             ),
           ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
-                  color: !enabled
-                      ? AppColors.ruleStrong
-                      : (active ? Colors.white : AppColors.ink),
-                ),
+        ),
+      ),
+    );
+  }
+}
+
+class _StakeRingPainter extends CustomPainter {
+  _StakeRingPainter({
+    required this.fraction,
+    required this.color,
+    required this.track,
+  });
+
+  final double fraction;
+  final Color color;
+  final Color track;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const stroke = 14.0;
+    final rect = Offset.zero & size;
+    final r = rect.deflate(stroke / 2);
+    final base = Paint()
+      ..color = track
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = stroke;
+    canvas.drawArc(r, 0, math.pi * 2, false, base);
+    if (fraction <= 0) return;
+    final arc = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = stroke;
+    canvas.drawArc(r, -math.pi / 2, math.pi * 2 * fraction, false, arc);
+  }
+
+  @override
+  bool shouldRepaint(covariant _StakeRingPainter old) =>
+      old.fraction != fraction || old.color != color || old.track != track;
+}
+
+/// Basılı tutunca dolan gönder düğmesi; dolunca [onConfirmed] çağrılır.
+class _HoldToSend extends StatefulWidget {
+  const _HoldToSend({
+    required this.label,
+    required this.color,
+    required this.busy,
+    required this.done,
+    required this.enabled,
+    required this.onConfirmed,
+  });
+
+  final String label;
+  final Color color;
+  final bool busy;
+  final bool done;
+  final bool enabled;
+  final Future<void> Function() onConfirmed;
+
+  @override
+  State<_HoldToSend> createState() => _HoldToSendState();
+}
+
+class _HoldToSendState extends State<_HoldToSend>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c;
+
+  @override
+  void initState() {
+    super.initState();
+    _c = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 700))
+      ..addStatusListener((s) {
+        if (s == AnimationStatus.completed) {
+          HapticFeedback.mediumImpact();
+          widget.onConfirmed().whenComplete(() {
+            if (mounted && !widget.done) _c.value = 0;
+          });
+        }
+      });
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  bool get _active => widget.enabled && !widget.busy && !widget.done;
+
+  void _release() {
+    if (_c.status != AnimationStatus.completed) _c.reverse();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: widget.label,
+      child: GestureDetector(
+        onTapDown: _active ? (_) => _c.forward() : null,
+        onTapUp: _active ? (_) => _release() : null,
+        onTapCancel: _active ? _release : null,
+        child: AnimatedBuilder(
+          animation: _c,
+          builder: (context, _) {
+            final fill = widget.done ? 1.0 : _c.value;
+            return Container(
+              height: 58,
+              decoration: BoxDecoration(
+                color: _active || widget.busy || widget.done
+                    ? widget.color.withValues(alpha: 0.35)
+                    : Colors.white.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(999),
               ),
-              const SizedBox(height: 2),
-              Text(
-                '$percent%',
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: !enabled
-                      ? AppColors.ruleStrong
-                      : (active ? Colors.white : AppColors.muted),
-                ),
+              clipBehavior: Clip.antiAlias,
+              child: Stack(
+                children: [
+                  FractionallySizedBox(
+                    widthFactor: fill,
+                    heightFactor: 1,
+                    child: Container(color: widget.color),
+                  ),
+                  Center(
+                    child: widget.busy && !widget.done
+                        ? const SizedBox(
+                            width: 22,
+                            height: 22,
+                            child: CircularProgressIndicator(
+                                strokeWidth: 2.5, color: Colors.white),
+                          )
+                        : Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                widget.done
+                                    ? Icons.check_rounded
+                                    : Icons.touch_app_outlined,
+                                size: 20,
+                                color: Colors.white.withValues(
+                                    alpha: _active || widget.done ? 1 : 0.5),
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                widget.label,
+                                style: AppType.body(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.white.withValues(
+                                      alpha: _active || widget.done ? 1 : 0.5),
+                                ),
+                              ),
+                            ],
+                          ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            );
+          },
         ),
       ),
     );
