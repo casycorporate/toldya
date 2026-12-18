@@ -238,7 +238,7 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
       onTap: () {
         if (Navigator.canPop(context)) Navigator.pop(context);
       },
-      borderRadius: BorderRadius.circular(24),
+      borderRadius: BorderRadius.circular(MansetRadius.card),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10),
         child: Row(

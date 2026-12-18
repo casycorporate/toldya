@@ -165,9 +165,7 @@ class _FeedPage extends State<FeedPage> {
       return DefaultTabController(
       length: tabValues.length,
       child: Scaffold(
-        backgroundColor: Theme.of(context).brightness == Brightness.dark
-            ? MockupDesign.background
-            : Theme.of(context).scaffoldBackgroundColor,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         body: NotificationListener<ScrollNotification>(
           onNotification: (ScrollNotification n) {
             final appState = Provider.of<AppState>(context, listen: false);
@@ -228,9 +226,7 @@ class _FeedPage extends State<FeedPage> {
                     ),
                   ),
                 ),
-                backgroundColor: Theme.of(context).brightness == Brightness.dark
-                    ? MockupDesign.background
-                    : Theme.of(context).scaffoldBackgroundColor,
+                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
                 surfaceTintColor: Colors.transparent,
                 actions: [
                   if (authstate.isbusy || authstate.userModel == null)

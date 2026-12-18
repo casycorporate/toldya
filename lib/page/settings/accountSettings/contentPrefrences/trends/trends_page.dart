@@ -49,7 +49,7 @@ class TrendsPage extends StatelessWidget {
             height: 5,
             decoration: BoxDecoration(
               color: Manset.muted,
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(MansetRadius.card),
             ),
           ),
           Padding(

@@ -300,7 +300,7 @@ class _ChatScreenPageState extends State<ChatScreenPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(AppLocalizations.of(context)!.messageSendFailed),
-            backgroundColor: Colors.red,
+            backgroundColor: Manset.danger,
           ),
         );
       }

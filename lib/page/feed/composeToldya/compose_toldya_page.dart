@@ -206,7 +206,7 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
           hintText: hint,
           prefixIcon: Icon(icon, size: 18),
           isDense: true,
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(MansetRadius.control)),
         );
     return Padding(
       padding: const EdgeInsets.only(top: 12),
@@ -316,7 +316,7 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
                     width: 1.1,
                   ),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(MansetRadius.control),
                   ),
                   backgroundColor: Colors.transparent,
                 ),
@@ -412,7 +412,7 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(AppLocalizations.of(context)!.errorTryAgain),
-            backgroundColor: Colors.red,
+            backgroundColor: Manset.danger,
           ),
         );
       }
@@ -555,7 +555,7 @@ class _ComposeToldyaReplyPageState extends State<ComposeToldyaPage> {
                   foregroundColor: Colors.white,
                   elevation: 0,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(MansetRadius.control),
                   ),
                 ),
                 child: Text(
@@ -645,7 +645,7 @@ class _ComposeRetoldya
             fontSize: 14,
             fontWeight: FontWeight.w400,
           ),
-          urlStyle: TextStyle(color: Colors.blue, fontWeight: FontWeight.w400),
+          urlStyle: TextStyle(color: Manset.yes, fontWeight: FontWeight.w400),
         ),
       ],
     );
@@ -755,7 +755,7 @@ class _ComposeToldya
                       ),
                       urlStyle: TextStyle(
                         fontSize: 16,
-                        color: Colors.blue,
+                        color: Manset.yes,
                         fontWeight: FontWeight.w400,
                       ),
                     ),
@@ -950,7 +950,7 @@ class _TextField extends StatelessWidget {
               final color = state.isOverLimit
                   ? theme.colorScheme.error
                   : state.isNearLimit
-                      ? Colors.orange
+                      ? Manset.noText
                       : _ComposeToldyaReplyPageState._textColor.withValues(alpha: 0.7);
               return Padding(
                 padding: const EdgeInsets.only(top: 6),

@@ -74,7 +74,7 @@ class ToldyaIconsRow extends StatelessWidget {
                   '💰 ${AppLocalizations.of(context)!.amountPlayed(kmbGenerator(totalPool))}',
                   style: TextStyle(
                     fontSize: 12,
-                    color: Colors.white.withValues(alpha: 0.5),
+                    color: Manset.muted,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -99,7 +99,7 @@ class ToldyaIconsRow extends StatelessWidget {
       return Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.circle, size: 8, color: Colors.red)
+          Icon(Icons.circle, size: 8, color: Manset.danger)
               .animate(onPlay: (c) => c.repeat(reverse: true))
               .fadeIn(duration: 600.ms)
               .fadeOut(duration: 600.ms),
@@ -107,7 +107,7 @@ class ToldyaIconsRow extends StatelessWidget {
           Flexible(
             child: Text(
               '${AppLocalizations.of(context)!.liveLabel} • ${AppLocalizations.of(context)!.timeLeftLabel}: $countdownLong',
-              style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: 0.7)),
+              style: MansetType.caption(color: Manset.inkSoft),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.right,
@@ -118,7 +118,7 @@ class ToldyaIconsRow extends StatelessWidget {
     }
     return Text(
       AppLocalizations.of(context)!.predictionEnded,
-      style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: 0.5)),
+      style: MansetType.caption(),
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
       textAlign: TextAlign.right,

@@ -42,7 +42,6 @@ class LegalUrlPage extends StatelessWidget {
             color: MockupDesign.card,
             borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
             border: Border.all(color: MockupDesign.cardBorder),
-            boxShadow: MockupDesign.cardShadow,
           ),
           padding: const EdgeInsets.all(MockupDesign.cardPadding),
           child: Column(
@@ -75,7 +74,7 @@ class LegalUrlPage extends StatelessWidget {
                     backgroundColor: AppNeon.green,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(MansetRadius.control)),
                   ),
                   child: Text(l10n.openLegalButton),
                 )

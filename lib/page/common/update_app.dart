@@ -85,7 +85,7 @@ class _UpdateAppState extends State<UpdateApp> with WidgetsBindingObserver {
               child: TextButton(
                 style: TextButton.styleFrom(
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(30)),
+                      borderRadius: BorderRadius.circular(MansetRadius.control)),
                   backgroundColor: Manset.ink,
                   padding: EdgeInsets.symmetric(horizontal: 30, vertical: 10),
                 ),

@@ -219,7 +219,7 @@ class _VerifyEmailPageState extends State<VerifyEmailPage>
           padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
           decoration: BoxDecoration(
             color: theme.colorScheme.surface,
-            borderRadius: BorderRadius.circular(28),
+            borderRadius: BorderRadius.circular(MansetRadius.card),
             border: Border.all(color: AppColor.cardDarkBorder),
           ),
           child: SafeArea(

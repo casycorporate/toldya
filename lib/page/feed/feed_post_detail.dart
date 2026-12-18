@@ -52,7 +52,7 @@ class _FeedPostDetailState extends State<FeedPostDetail> {
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: Theme.of(context).brightness == Brightness.dark ? MockupDesign.background : Theme.of(context).scaffoldBackgroundColor,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         extendBodyBehindAppBar: true,
         appBar: AppBar(
           leading: IconButton(
@@ -386,9 +386,9 @@ class _RecentStakesList extends StatelessWidget {
       return Container(
         padding: EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: Theme.of(context).brightness == Brightness.dark ? MockupDesign.card : Theme.of(context).cardColor,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Theme.of(context).brightness == Brightness.dark ? MockupDesign.cardBorder : Manset.rule),
+          color: Theme.of(context).cardColor,
+          borderRadius: BorderRadius.circular(MansetRadius.card),
+          border: Border.all(color: Manset.rule),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -410,9 +410,9 @@ class _RecentStakesList extends StatelessWidget {
     }
     return Container(
       decoration: BoxDecoration(
-        color: Theme.of(context).brightness == Brightness.dark ? MockupDesign.card : Theme.of(context).cardColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Theme.of(context).brightness == Brightness.dark ? AppColor.cardDarkBorder : Manset.rule),
+        color: Theme.of(context).cardColor,
+        borderRadius: BorderRadius.circular(MansetRadius.card),
+        border: Border.all(color: Manset.rule),
       ),
       child: ListView.separated(
         shrinkWrap: true,

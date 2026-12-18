@@ -37,7 +37,6 @@ class CustomSettingsCard extends StatelessWidget {
         color: MockupDesign.card,
         borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
         border: Border.all(color: MockupDesign.cardBorder),
-        boxShadow: MockupDesign.cardShadow,
       ),
       padding: padding,
       child: Column(

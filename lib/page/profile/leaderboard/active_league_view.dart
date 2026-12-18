@@ -83,7 +83,7 @@ class _LeagueTile extends StatelessWidget {
               ),
               SizedBox(width: 10),
               ClipRRect(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(MansetRadius.card),
                 child: customProfileImage(context, user.profilePic, userId: user.userId, height: 44),
               ),
               SizedBox(width: 12),

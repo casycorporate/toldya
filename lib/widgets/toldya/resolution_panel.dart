@@ -176,7 +176,7 @@ class _ResolutionPanelState extends State<ResolutionPanel> {
           style: OutlinedButton.styleFrom(
             foregroundColor: AppNeon.orange,
             side: BorderSide(color: AppNeon.orange.withValues(alpha: 0.6)),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(MansetRadius.control)),
           ),
         ),
       ));

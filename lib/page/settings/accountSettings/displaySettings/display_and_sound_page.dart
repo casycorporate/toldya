@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:toldya/helper/theme.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/page/settings/widgets/header_widget.dart';
 import 'package:toldya/page/settings/widgets/settings_row_widget.dart';
@@ -45,7 +46,7 @@ class DisplayAndSoundPage extends StatelessWidget {
             height: 5,
             decoration: BoxDecoration(
               color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.3),
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(MansetRadius.card),
             ),
           ),
           Padding(
@@ -75,7 +76,7 @@ class DisplayAndSoundPage extends StatelessWidget {
             height: 5,
             decoration: BoxDecoration(
               color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.3),
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(MansetRadius.card),
             ),
           ),
           Padding(

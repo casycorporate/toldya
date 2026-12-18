@@ -72,13 +72,6 @@ class _SidebarMenuState extends State<SidebarMenu> {
                       color: Manset.ink,
                       width: _avatarRingWidth,
                     ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.2),
-                        blurRadius: 8,
-                        offset: Offset(0, 2),
-                      ),
-                    ],
                   ),
                   child: ClipOval(
                     child: (state.userModel?.profilePic ?? dummyProfilePic) == kToldyaLogo
@@ -294,7 +287,7 @@ class _SidebarMenuState extends State<SidebarMenu> {
               height: 44,
               decoration: BoxDecoration(
                 color: AppNeon.cyan.withValues(alpha: 0.10),
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(MansetRadius.card),
                 border: Border.all(color: AppNeon.cyan.withValues(alpha: 0.25)),
               ),
               child: const Icon(
@@ -320,7 +313,7 @@ class _SidebarMenuState extends State<SidebarMenu> {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(MansetRadius.card),
         splashColor: color.withValues(alpha: 0.12),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),

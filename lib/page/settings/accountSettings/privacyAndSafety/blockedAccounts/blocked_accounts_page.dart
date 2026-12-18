@@ -159,7 +159,7 @@ class _BlockedAccountsPageState extends State<BlockedAccountsPage> {
                                 foregroundColor: AppNeon.green,
                                 side: BorderSide(color: AppNeon.green),
                                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(MansetRadius.control)),
                               ),
                               onPressed: () {
                                 authState.addBlackList(blockedId);
@@ -196,7 +196,6 @@ class _BlockedAccountsPageState extends State<BlockedAccountsPage> {
             color: MockupDesign.card,
             borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
             border: Border.all(color: MockupDesign.cardBorder),
-            boxShadow: MockupDesign.cardShadow,
           ),
           padding: const EdgeInsets.all(MockupDesign.cardPadding),
           child: body,

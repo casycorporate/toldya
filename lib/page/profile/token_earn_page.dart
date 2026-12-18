@@ -166,15 +166,8 @@ class _EarnCard extends StatelessWidget {
         color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: Theme.of(context).brightness == Brightness.dark ? AppColor.cardDarkBorder : Colors.black.withValues(alpha: 0.06),
+          color: Manset.rule,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 10,
-            offset: Offset(0, 2),
-          ),
-        ],
       ),
       child: Row(
         children: [
@@ -182,7 +175,7 @@ class _EarnCard extends StatelessWidget {
             padding: EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: iconColor.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(MansetRadius.card),
             ),
             child: Icon(icon, size: 32, color: iconColor),
           ),
@@ -216,7 +209,7 @@ class _EarnCard extends StatelessWidget {
               backgroundColor: Theme.of(context).primaryColor,
               foregroundColor: Theme.of(context).colorScheme.onPrimary,
               padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(MansetRadius.control)),
             ),
             child: Text(buttonLabel),
           ),
@@ -246,13 +239,13 @@ class _TokenPackCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
         onTap: onPressed,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(MansetRadius.card),
         child: Container(
           padding: EdgeInsets.all(16),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(MansetRadius.card),
             border: Border.all(
-              color: Theme.of(context).brightness == Brightness.dark ? AppColor.cardDarkBorder : Colors.black.withValues(alpha: 0.06),
+              color: Manset.rule,
             ),
           ),
           child: Row(

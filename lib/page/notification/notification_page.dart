@@ -366,19 +366,11 @@ class NotificationTile extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor.withValues(alpha: 0.9),
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(MansetRadius.card),
           border: Border.all(
             color: Manset.tint,
             width: 1,
           ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.35),
-              offset: const Offset(0, 10),
-              blurRadius: 24,
-              spreadRadius: -8,
-            ),
-          ],
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,

@@ -297,7 +297,7 @@ class AppTheme {
         foregroundColor: Manset.paper,
         elevation: 0,
         minimumSize: Size(44, 48),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(MansetRadius.control)),
         textStyle: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700),
       ),
     ),
@@ -306,7 +306,7 @@ class AppTheme {
         foregroundColor: Manset.ink,
         side: BorderSide(color: Manset.ruleStrong),
         minimumSize: Size(44, 44),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(MansetRadius.control)),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
