@@ -5,7 +5,7 @@ import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
 import 'package:toldya/helper/theme.dart';
 import 'package:toldya/widgets/newWidget/data_holder.dart';
-import 'package:toldya/widgets/manset/manset.dart';
+import 'package:toldya/widgets/ui/ui.dart';
 import 'package:toldya/widgets/toldya_logo.dart';
 import 'newWidget/image_grid_item.dart';
 
@@ -13,7 +13,7 @@ import 'newWidget/image_grid_item.dart';
 Widget customTitleText(String title, {BuildContext? context}) {
   return Text(
     title,
-    style: MansetType.headline(fontSize: 22, fontWeight: FontWeight.w700),
+    style: AppType.headline(fontSize: 22, fontWeight: FontWeight.w700),
   );
 }
 
@@ -39,7 +39,7 @@ Widget userImage(String path, {double height = 100}) {
     height: height,
     alignment: FractionalOffset.topCenter,
     decoration: BoxDecoration(
-      border: Border.all(color: Manset.rule, width: 1),
+      border: Border.all(color: AppColors.rule, width: 1),
       borderRadius: BorderRadius.circular(height / 2),
       image: DecorationImage(image: NetworkImage(path)),
     ),
@@ -56,7 +56,7 @@ Widget customIcon(
   Color? iconColor,
   double paddingIcon = 10,
 }) {
-  final color = iconColor ?? Manset.muted;
+  final color = iconColor ?? AppColors.muted;
   return Padding(
     padding: EdgeInsets.only(bottom: istwitterIcon ? paddingIcon : 0),
     child: Icon(
@@ -101,7 +101,7 @@ Widget customTappbleIcon(BuildContext context, IconData icon,
         isEnable: isEnable,
         istwitterIcon: istwitterIcon,
         isFontAwesomeSolid: isFontAwesomeSolid,
-        iconColor: iconColor ?? Manset.muted),
+        iconColor: iconColor ?? AppColors.muted),
   );
 }
 
@@ -151,7 +151,7 @@ Widget customImage(
       height: height,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        border: Border.all(color: Manset.rule, width: isBorder ? 2 : 0),
+        border: Border.all(color: AppColors.rule, width: isBorder ? 2 : 0),
       ),
       child: ClipOval(
         child: ToldyaLogo(width: height, height: height, fit: BoxFit.cover),
@@ -161,7 +161,7 @@ Widget customImage(
   return Container(
     decoration: BoxDecoration(
       shape: BoxShape.circle,
-      border: Border.all(color: Manset.rule, width: isBorder ? 2 : 0),
+      border: Border.all(color: AppColors.rule, width: isBorder ? 2 : 0),
     ),
     child: CircleAvatar(
       maxRadius: height / 2,
@@ -188,7 +188,7 @@ Widget customProfileImage(
       height: height,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        border: Border.all(color: Manset.rule, width: isBorder ? 2 : 0),
+        border: Border.all(color: AppColors.rule, width: isBorder ? 2 : 0),
       ),
       child: ClipOval(
         child: ToldyaLogo(width: height, height: height, fit: BoxFit.cover),
@@ -199,7 +199,7 @@ Widget customProfileImage(
   return Container(
     decoration: BoxDecoration(
       shape: BoxShape.circle,
-      border: Border.all(color: Manset.rule, width: isBorder ? 2 : 0),
+      border: Border.all(color: AppColors.rule, width: isBorder ? 2 : 0),
     ),
     child: CircleAvatar(
       maxRadius: height / 2,
@@ -280,11 +280,11 @@ Widget customNetworkImage(String path, {BoxFit fit = BoxFit.contain}) {
     ),
     placeholderFadeInDuration: Duration(milliseconds: 500),
     placeholder: (context, url) => Container(
-      color: Manset.tint,
+      color: AppColors.tint,
     ),
     errorWidget: (context, url, error) => Container(
-      color: Manset.tint,
-      child: Icon(Icons.broken_image_outlined, color: Manset.muted),
+      color: AppColors.tint,
+      child: Icon(Icons.broken_image_outlined, color: AppColors.muted),
     ),
   );
 }
@@ -320,10 +320,10 @@ Widget customAlert(BuildContext context,
   final onSurface = Theme.of(context).colorScheme.onSurface;
   final l10n = AppLocalizations.of(context)!;
   return AlertDialog(
-    title: Text(AppLocalizations.of(context)!.alert, style: MansetType.title()),
+    title: Text(AppLocalizations.of(context)!.alert, style: AppType.title()),
     content: customText(title,
         context: context,
-        style: MansetType.body(color: onSurface.withValues(alpha: 0.8))),
+        style: AppType.body(color: onSurface.withValues(alpha: 0.8))),
     actions: <Widget>[
       TextButton(
         onPressed: () {
@@ -344,7 +344,7 @@ Widget customAlert(BuildContext context,
 }
 
 void customSnackBar(GlobalKey<ScaffoldState> scaffoldKey, String msg,
-    {double height = 30, Color backgroundColor = Manset.ink}) {
+    {double height = 30, Color backgroundColor = AppColors.ink}) {
   final ctx = scaffoldKey.currentContext;
   if (ctx == null) return;
   ScaffoldMessenger.of(ctx).hideCurrentSnackBar();
@@ -353,13 +353,14 @@ void customSnackBar(GlobalKey<ScaffoldState> scaffoldKey, String msg,
     backgroundColor: backgroundColor,
     content: Text(
       msg,
-      style: MansetType.body(color: Colors.white),
+      style: AppType.body(
+          color: backgroundColor == AppColors.ink ? AppColors.paper : Colors.white),
     ),
   );
   ScaffoldMessenger.of(ctx).showSnackBar(snackBar);
 }
 
-Widget loader(BuildContext context) => const MansetLoading();
+Widget loader(BuildContext context) => const AppLoading();
 
 Widget customSwitcherWidget(
     {required Widget child, Duration duraton = const Duration(milliseconds: 500)}) {
@@ -407,7 +408,7 @@ Widget customExtendedText(String text, bool isExpanded,
                   padding: padding,
                   child: Text(
                     !isExpanded ? 'more...' : 'Less...',
-                    style: MansetType.label(color: Manset.yes, fontWeight: FontWeight.w600),
+                    style: AppType.label(color: AppColors.yesText, fontWeight: FontWeight.w600),
                   ),
                 ),
               ),
@@ -485,10 +486,10 @@ void openImagePicker(BuildContext context, Function onImageSelected,int type) {
     builder: (BuildContext context) {
       return Container(
         decoration: BoxDecoration(
-        color: Manset.paper,
+        color: AppColors.paper,
         borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(MansetRadius.card),
-          topRight: Radius.circular(MansetRadius.card),
+          topLeft: Radius.circular(AppRadius.card),
+          topRight: Radius.circular(AppRadius.card),
         ),
       ),
         height: fullHeight(context) * 0.5,
@@ -497,7 +498,7 @@ void openImagePicker(BuildContext context, Function onImageSelected,int type) {
           children: <Widget>[
             Text(
               AppLocalizations.of(context)!.selectImage,
-              style: MansetType.title(fontSize: 18),
+              style: AppType.title(fontSize: 18),
             ),
             Expanded(
                 child: SingleChildScrollView(

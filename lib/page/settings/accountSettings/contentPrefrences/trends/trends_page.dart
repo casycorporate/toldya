@@ -48,8 +48,8 @@ class TrendsPage extends StatelessWidget {
             width: 40,
             height: 5,
             decoration: BoxDecoration(
-              color: Manset.muted,
-              borderRadius: BorderRadius.circular(MansetRadius.card),
+              color: AppColors.muted,
+              borderRadius: BorderRadius.circular(AppRadius.card),
             ),
           ),
           Padding(
@@ -83,7 +83,7 @@ class TrendsPage extends StatelessWidget {
         },
         child: RadioListTile<SortUser>(
           value: sortBy,
-          activeColor: Manset.yes,
+          activeColor: AppColors.yes,
           title: Text(text, style: subtitleStyle),
           controlAffinity: ListTileControlAffinity.trailing,
         ),

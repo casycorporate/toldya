@@ -6,8 +6,8 @@ import 'package:toldya/helper/theme.dart';
 /// (admin paneli dahil) aynı görünür.
 
 /// Kâğıt üstünde ince çizgili kart. Gölge yok.
-class MansetCard extends StatelessWidget {
-  const MansetCard({
+class AppCard extends StatelessWidget {
+  const AppCard({
     super.key,
     required this.child,
     this.padding = const EdgeInsets.all(spacing16),
@@ -21,20 +21,20 @@ class MansetCard extends StatelessWidget {
   final EdgeInsetsGeometry padding;
   final EdgeInsetsGeometry? margin;
   final VoidCallback? onTap;
-  /// Varsayılan kâğıt; öne çıkan yüzeyler için [Manset.surface].
+  /// Varsayılan kâğıt; öne çıkan yüzeyler için [AppColors.surface].
   final Color? color;
   final Color? borderColor;
 
   @override
   Widget build(BuildContext context) {
-    final radius = BorderRadius.circular(MansetRadius.card);
+    final radius = BorderRadius.circular(AppRadius.card);
     final content = Padding(padding: padding, child: child);
     return Container(
       margin: margin,
       decoration: BoxDecoration(
-        color: color ?? Manset.paper,
+        color: color ?? AppColors.paper,
         borderRadius: radius,
-        border: Border.all(color: borderColor ?? Manset.rule),
+        border: Border.all(color: borderColor ?? AppColors.rule),
       ),
       child: onTap == null
           ? content
@@ -47,8 +47,8 @@ class MansetCard extends StatelessWidget {
 }
 
 /// Gazete üst başlığı gibi bölüm etiketi: BÜYÜK HARF, altında ince çizgi.
-class MansetSectionHeader extends StatelessWidget {
-  const MansetSectionHeader(
+class AppSectionHeader extends StatelessWidget {
+  const AppSectionHeader(
     this.text, {
     super.key,
     this.trailing,
@@ -69,13 +69,13 @@ class MansetSectionHeader extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: Text(text.toUpperCase(), style: MansetType.kicker()),
+                child: Text(text.toUpperCase(), style: AppType.kicker()),
               ),
               if (trailing != null) trailing!,
             ],
           ),
           const SizedBox(height: spacing8),
-          const Divider(height: 1, thickness: 1, color: Manset.rule),
+          const Divider(height: 1, thickness: 1, color: AppColors.rule),
         ],
       ),
     );
@@ -83,44 +83,44 @@ class MansetSectionHeader extends StatelessWidget {
 }
 
 /// Etiket tonları: anlam taşımayan her şey [neutral].
-enum MansetTone { neutral, yes, no, success, danger, warn }
+enum AppTone { neutral, yes, no, success, danger, warn }
 
-Color mansetToneColor(MansetTone tone) {
+Color appToneColor(AppTone tone) {
   switch (tone) {
-    case MansetTone.yes:
-      return Manset.yes;
-    case MansetTone.no:
-      return Manset.noText;
-    case MansetTone.success:
-      return Manset.success;
-    case MansetTone.danger:
-      return Manset.danger;
-    case MansetTone.warn:
-      return Manset.noText;
-    case MansetTone.neutral:
-      return Manset.muted;
+    case AppTone.yes:
+      return AppColors.yesText;
+    case AppTone.no:
+      return AppColors.noText;
+    case AppTone.success:
+      return AppColors.success;
+    case AppTone.danger:
+      return AppColors.danger;
+    case AppTone.warn:
+      return AppColors.noText;
+    case AppTone.neutral:
+      return AppColors.muted;
   }
 }
 
 /// Küçük durum etiketi / rozet.
-class MansetTag extends StatelessWidget {
-  const MansetTag(this.text, {super.key, this.tone = MansetTone.neutral, this.icon});
+class AppTag extends StatelessWidget {
+  const AppTag(this.text, {super.key, this.tone = AppTone.neutral, this.icon});
 
   final String text;
-  final MansetTone tone;
+  final AppTone tone;
   final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
-    final fg = mansetToneColor(tone);
-    final bg = tone == MansetTone.warn
-        ? Manset.warnBg
-        : (tone == MansetTone.neutral ? Manset.tint : fg.withValues(alpha: 0.10));
+    final fg = appToneColor(tone);
+    final bg = tone == AppTone.warn
+        ? AppColors.warnBg
+        : (tone == AppTone.neutral ? AppColors.tint : fg.withValues(alpha: 0.10));
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: spacing8, vertical: spacing4),
       decoration: BoxDecoration(
         color: bg,
-        borderRadius: BorderRadius.circular(MansetRadius.tag),
+        borderRadius: BorderRadius.circular(AppRadius.tag),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -132,7 +132,7 @@ class MansetTag extends StatelessWidget {
           Flexible(
             child: Text(
               text,
-              style: MansetType.label(color: fg, fontWeight: FontWeight.w700),
+              style: AppType.label(color: fg, fontWeight: FontWeight.w700),
               overflow: TextOverflow.ellipsis,
             ),
           ),
@@ -143,8 +143,8 @@ class MansetTag extends StatelessWidget {
 }
 
 /// Tek yükleme göstergesi. [inline] buton içi / satır içi küçük sürüm.
-class MansetLoading extends StatelessWidget {
-  const MansetLoading({super.key, this.inline = false, this.color});
+class AppLoading extends StatelessWidget {
+  const AppLoading({super.key, this.inline = false, this.color});
 
   final bool inline;
   final Color? color;
@@ -157,7 +157,7 @@ class MansetLoading extends StatelessWidget {
       height: size,
       child: CircularProgressIndicator(
         strokeWidth: inline ? 2 : 2.5,
-        color: color ?? Manset.ink,
+        color: color ?? AppColors.ink,
       ),
     );
     if (inline) return indicator;
@@ -168,8 +168,8 @@ class MansetLoading extends StatelessWidget {
 }
 
 /// Boş durum: ince çizgili ikon, serif başlık, Inter açıklama, isteğe bağlı eylem.
-class MansetEmptyState extends StatelessWidget {
-  const MansetEmptyState({
+class AppEmptyState extends StatelessWidget {
+  const AppEmptyState({
     super.key,
     required this.title,
     this.subtitle,
@@ -192,14 +192,14 @@ class MansetEmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 64, color: Manset.ruleStrong),
+            Icon(icon, size: 64, color: AppColors.ruleStrong),
             const SizedBox(height: spacing16),
-            Text(title, style: MansetType.title(), textAlign: TextAlign.center),
+            Text(title, style: AppType.title(), textAlign: TextAlign.center),
             if (subtitle != null && subtitle!.isNotEmpty) ...[
               const SizedBox(height: spacing8),
               Text(
                 subtitle!,
-                style: MansetType.body(color: Manset.muted, height: 1.45),
+                style: AppType.body(color: AppColors.muted, height: 1.45),
                 textAlign: TextAlign.center,
               ),
             ],
@@ -215,8 +215,8 @@ class MansetEmptyState extends StatelessWidget {
 }
 
 /// Hata durumu: boş durumla aynı düzen, kırmızı ikon, "Tekrar dene" eylemi.
-class MansetErrorState extends StatelessWidget {
-  const MansetErrorState({
+class AppErrorState extends StatelessWidget {
+  const AppErrorState({
     super.key,
     required this.message,
     this.retryLabel,
@@ -235,11 +235,11 @@ class MansetErrorState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.error_outline_rounded, size: 40, color: Manset.danger),
+            const Icon(Icons.error_outline_rounded, size: 40, color: AppColors.danger),
             const SizedBox(height: spacing12),
             Text(
               message,
-              style: MansetType.body(color: Manset.inkSoft, height: 1.45),
+              style: AppType.body(color: AppColors.inkSoft, height: 1.45),
               textAlign: TextAlign.center,
             ),
             if (retryLabel != null && onRetry != null) ...[
@@ -254,13 +254,13 @@ class MansetErrorState extends StatelessWidget {
 }
 
 /// Snackbar: varsayılan mürekkep zemin; hata için kırmızı.
-void showMansetSnack(BuildContext context, String message, {bool error = false}) {
+void showAppSnack(BuildContext context, String message, {bool error = false}) {
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
-        content: Text(message, style: MansetType.body(color: Colors.white)),
-        backgroundColor: error ? Manset.danger : Manset.ink,
+        content: Text(message, style: AppType.body(color: error ? Colors.white : AppColors.paper)),
+        backgroundColor: error ? AppColors.danger : AppColors.ink,
       ),
     );
 }

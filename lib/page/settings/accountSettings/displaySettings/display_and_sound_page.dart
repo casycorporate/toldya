@@ -46,7 +46,7 @@ class DisplayAndSoundPage extends StatelessWidget {
             height: 5,
             decoration: BoxDecoration(
               color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.3),
-              borderRadius: BorderRadius.circular(MansetRadius.card),
+              borderRadius: BorderRadius.circular(AppRadius.card),
             ),
           ),
           Padding(
@@ -76,7 +76,7 @@ class DisplayAndSoundPage extends StatelessWidget {
             height: 5,
             decoration: BoxDecoration(
               color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.3),
-              borderRadius: BorderRadius.circular(MansetRadius.card),
+              borderRadius: BorderRadius.circular(AppRadius.card),
             ),
           ),
           Padding(

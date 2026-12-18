@@ -74,7 +74,7 @@ class ToldyaIconsRow extends StatelessWidget {
                   '🪙 ${AppLocalizations.of(context)!.amountPlayed(kmbGenerator(totalPool))}',
                   style: TextStyle(
                     fontSize: 12,
-                    color: Manset.muted,
+                    color: AppColors.muted,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -99,7 +99,7 @@ class ToldyaIconsRow extends StatelessWidget {
       return Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.circle, size: 8, color: Manset.danger)
+          Icon(Icons.circle, size: 8, color: AppColors.danger)
               .animate(onPlay: (c) => c.repeat(reverse: true))
               .fadeIn(duration: 600.ms)
               .fadeOut(duration: 600.ms),
@@ -107,7 +107,7 @@ class ToldyaIconsRow extends StatelessWidget {
           Flexible(
             child: Text(
               '${AppLocalizations.of(context)!.liveLabel} • ${AppLocalizations.of(context)!.timeLeftLabel}: $countdownLong',
-              style: MansetType.caption(color: Manset.inkSoft),
+              style: AppType.caption(color: AppColors.inkSoft),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.right,
@@ -118,7 +118,7 @@ class ToldyaIconsRow extends StatelessWidget {
     }
     return Text(
       AppLocalizations.of(context)!.predictionEnded,
-      style: MansetType.caption(),
+      style: AppType.caption(),
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
       textAlign: TextAlign.right,
@@ -171,7 +171,7 @@ class ToldyaIconsRow extends StatelessWidget {
                     },
                     child: customText(AppLocalizations.of(context)!.iSayYes,
                         style: subtitleStyle.copyWith(
-                            color: Manset.yes)),
+                            color: AppColors.yesText)),
                   ),
                   SizedBox(width: fullWidth(context) * 0.4),
                   customSwitcherWidget(
@@ -186,7 +186,7 @@ class ToldyaIconsRow extends StatelessWidget {
                     },
                     child: customText(AppLocalizations.of(context)!.iSayNo,
                         style: subtitleStyle.copyWith(
-                            color: Manset.yes)),
+                            color: AppColors.yesText)),
                   ),
                 ],
               ),

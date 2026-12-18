@@ -30,7 +30,7 @@ class TokenEarnPageContent extends StatelessWidget {
       children: [
           _EarnCard(
             icon: Icons.play_circle_filled,
-            iconColor: Manset.ink,
+            iconColor: AppColors.ink,
             title: AppLocalizations.of(context)!.watchAdTitle,
             subtitle: AppLocalizations.of(context)!.tokenEarnFreeSubtitle('50'),
             buttonLabel: AppLocalizations.of(context)!.watch,
@@ -166,7 +166,7 @@ class _EarnCard extends StatelessWidget {
         color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: Manset.rule,
+          color: AppColors.rule,
         ),
       ),
       child: Row(
@@ -175,7 +175,7 @@ class _EarnCard extends StatelessWidget {
             padding: EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: iconColor.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(MansetRadius.card),
+              borderRadius: BorderRadius.circular(AppRadius.card),
             ),
             child: Icon(icon, size: 32, color: iconColor),
           ),
@@ -209,7 +209,7 @@ class _EarnCard extends StatelessWidget {
               backgroundColor: Theme.of(context).primaryColor,
               foregroundColor: Theme.of(context).colorScheme.onPrimary,
               padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(MansetRadius.control)),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.control)),
             ),
             child: Text(buttonLabel),
           ),
@@ -239,13 +239,13 @@ class _TokenPackCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
         onTap: onPressed,
-        borderRadius: BorderRadius.circular(MansetRadius.card),
+        borderRadius: BorderRadius.circular(AppRadius.card),
         child: Container(
           padding: EdgeInsets.all(16),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(MansetRadius.card),
+            borderRadius: BorderRadius.circular(AppRadius.card),
             border: Border.all(
-              color: Manset.rule,
+              color: AppColors.rule,
             ),
           ),
           child: Row(

@@ -15,8 +15,8 @@ class CustomShimmer extends StatelessWidget {
   final Color? baseColor;
   final Color? highlightColor;
 
-  static Color get _base => Manset.tint;
-  static Color get _highlight => Manset.paper;
+  static Color get _base => AppColors.tint;
+  static Color get _highlight => AppColors.paper;
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +38,7 @@ class FeedShimmerCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: Manset.paper,
+          color: AppColors.paper,
           borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
@@ -51,7 +51,7 @@ class FeedShimmerCard extends StatelessWidget {
                   width: 40,
                   height: 40,
                   decoration: BoxDecoration(
-                    color: Manset.tint,
+                    color: AppColors.tint,
                     shape: BoxShape.circle,
                   ),
                 ),
@@ -64,7 +64,7 @@ class FeedShimmerCard extends StatelessWidget {
                         height: 12,
                         width: 100,
                         decoration: BoxDecoration(
-                          color: Manset.tint,
+                          color: AppColors.tint,
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
@@ -73,7 +73,7 @@ class FeedShimmerCard extends StatelessWidget {
                         height: 10,
                         width: 60,
                         decoration: BoxDecoration(
-                          color: Manset.tint,
+                          color: AppColors.tint,
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
@@ -87,7 +87,7 @@ class FeedShimmerCard extends StatelessWidget {
               height: 14,
               width: double.infinity,
               decoration: BoxDecoration(
-                color: Manset.tint,
+                color: AppColors.tint,
                 borderRadius: BorderRadius.circular(4),
               ),
             ),
@@ -96,7 +96,7 @@ class FeedShimmerCard extends StatelessWidget {
               height: 14,
               width: 200,
               decoration: BoxDecoration(
-                color: Manset.tint,
+                color: AppColors.tint,
                 borderRadius: BorderRadius.circular(4),
               ),
             ),
@@ -105,7 +105,7 @@ class FeedShimmerCard extends StatelessWidget {
               height: 32,
               width: double.infinity,
               decoration: BoxDecoration(
-                color: Manset.tint,
+                color: AppColors.tint,
                 borderRadius: BorderRadius.circular(8),
               ),
             ),
@@ -116,7 +116,7 @@ class FeedShimmerCard extends StatelessWidget {
                   height: 24,
                   width: 80,
                   decoration: BoxDecoration(
-                    color: Manset.tint,
+                    color: AppColors.tint,
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
@@ -125,7 +125,7 @@ class FeedShimmerCard extends StatelessWidget {
                   height: 24,
                   width: 80,
                   decoration: BoxDecoration(
-                    color: Manset.tint,
+                    color: AppColors.tint,
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
@@ -174,7 +174,7 @@ class ProfileShimmer extends StatelessWidget {
               width: 80,
               height: 80,
               decoration: BoxDecoration(
-                color: Manset.tint,
+                color: AppColors.tint,
                 shape: BoxShape.circle,
               ),
             ),
@@ -183,7 +183,7 @@ class ProfileShimmer extends StatelessWidget {
               height: 18,
               width: 160,
               decoration: BoxDecoration(
-                color: Manset.tint,
+                color: AppColors.tint,
                 borderRadius: BorderRadius.circular(4),
               ),
             ),
@@ -192,7 +192,7 @@ class ProfileShimmer extends StatelessWidget {
               height: 14,
               width: 100,
               decoration: BoxDecoration(
-                color: Manset.tint,
+                color: AppColors.tint,
                 borderRadius: BorderRadius.circular(4),
               ),
             ),
@@ -218,7 +218,7 @@ class ProfileShimmer extends StatelessWidget {
       height: 12,
       width: width,
       decoration: BoxDecoration(
-        color: Manset.tint,
+        color: AppColors.tint,
         borderRadius: BorderRadius.circular(4),
       ),
     );
@@ -245,7 +245,7 @@ class LeagueShimmer extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               decoration: BoxDecoration(
-                color: Manset.paper,
+                color: AppColors.paper,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Row(
@@ -254,7 +254,7 @@ class LeagueShimmer extends StatelessWidget {
                     width: 28,
                     height: 16,
                     decoration: BoxDecoration(
-                      color: Manset.tint,
+                      color: AppColors.tint,
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),
@@ -263,7 +263,7 @@ class LeagueShimmer extends StatelessWidget {
                     width: 44,
                     height: 44,
                     decoration: BoxDecoration(
-                      color: Manset.tint,
+                      color: AppColors.tint,
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -276,7 +276,7 @@ class LeagueShimmer extends StatelessWidget {
                           height: 14,
                           width: 120,
                           decoration: BoxDecoration(
-                            color: Manset.tint,
+                            color: AppColors.tint,
                             borderRadius: BorderRadius.circular(4),
                           ),
                         ),
@@ -285,7 +285,7 @@ class LeagueShimmer extends StatelessWidget {
                           height: 12,
                           width: 80,
                           decoration: BoxDecoration(
-                            color: Manset.tint,
+                            color: AppColors.tint,
                             borderRadius: BorderRadius.circular(4),
                           ),
                         ),
@@ -296,7 +296,7 @@ class LeagueShimmer extends StatelessWidget {
                     height: 28,
                     width: 56,
                     decoration: BoxDecoration(
-                      color: Manset.tint,
+                      color: AppColors.tint,
                       borderRadius: BorderRadius.circular(16),
                     ),
                   ),

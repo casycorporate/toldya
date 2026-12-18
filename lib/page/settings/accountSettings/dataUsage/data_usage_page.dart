@@ -45,8 +45,8 @@ class DataUsagePage extends StatelessWidget {
             width: 40,
             height: 5,
             decoration: BoxDecoration(
-              color: Manset.muted,
-              borderRadius: BorderRadius.circular(MansetRadius.card),
+              color: AppColors.muted,
+              borderRadius: BorderRadius.circular(AppRadius.card),
             ),
           ),
           Padding(
@@ -75,8 +75,8 @@ class DataUsagePage extends StatelessWidget {
             width: 40,
             height: 5,
             decoration: BoxDecoration(
-              color: Manset.muted,
-              borderRadius: BorderRadius.circular(MansetRadius.card),
+              color: AppColors.muted,
+              borderRadius: BorderRadius.circular(AppRadius.card),
             ),
           ),
           Padding(

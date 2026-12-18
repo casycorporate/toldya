@@ -23,7 +23,7 @@ class RankBadgeWidget extends StatelessWidget {
     final _RankVisual visual = _rankVisualForXp(context, safeXp, l10n);
 
     final baseColor = visual.color;
-    final textColor = Manset.ink;
+    final textColor = AppColors.ink;
     final padding = EdgeInsets.symmetric(
       horizontal: compact ? 8 : 10,
       vertical: compact ? 2 : 4,
@@ -81,7 +81,7 @@ class RankBadgeWidget extends StatelessWidget {
   ) {
     if (xp < AppIcon.xpCaylakMax) {
       // Çaylak / Rookie
-      final color = Colors.brown[300] ?? Manset.muted;
+      final color = Colors.brown[300] ?? AppColors.muted;
       return _RankVisual(
         tier: _RankTier.rookie,
         color: color,
@@ -92,7 +92,7 @@ class RankBadgeWidget extends StatelessWidget {
     }
     if (xp < AppIcon.xpUstaMin) {
       // Tahminci / Forecaster
-      const color = Manset.danger;
+      const color = AppColors.danger;
       return const _RankVisual(
         tier: _RankTier.predictor,
         color: color,

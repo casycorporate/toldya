@@ -102,10 +102,10 @@ String _xpHintForXp(AppLocalizations l10n, int xp) {
 
 Color _rankColorForXp(int xp) {
   if (xp < AppIcon.xpCaylakMax) {
-    return Colors.brown[300] ?? Manset.muted;
+    return Colors.brown[300] ?? AppColors.muted;
   }
   if (xp < AppIcon.xpUstaMin) {
-    return Manset.danger;
+    return AppColors.danger;
   }
   final base = Colors.amber;
   return Color.lerp(base, Colors.deepPurpleAccent, 0.25) ?? base;

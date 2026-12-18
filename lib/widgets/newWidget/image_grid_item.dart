@@ -77,7 +77,7 @@ class _ImageGridItemState extends State<ImageGridItem> {
           height: 90,
           width: 90,
           decoration: BoxDecoration(
-            border: Border.all(color: Manset.ink, width: 3),
+            border: Border.all(color: AppColors.ink, width: 3),
             shape: BoxShape.circle,
             image: DecorationImage(
                 image: NetworkImage(imageFile),

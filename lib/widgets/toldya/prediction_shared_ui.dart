@@ -120,7 +120,7 @@ class _TooltipInfo extends StatelessWidget {
           decoration: BoxDecoration(
             color: MockupDesign.background,
             borderRadius: BorderRadius.circular(radiusSmall),
-            border: Border.all(color: Manset.rule, width: 1),
+            border: Border.all(color: AppColors.rule, width: 1),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -133,7 +133,7 @@ class _TooltipInfo extends StatelessWidget {
                   Text(
                     'EVET',
                     style: TextStyle(
-                      color: Manset.ink,
+                      color: AppColors.ink,
                       fontSize: 12,
                       fontWeight: FontWeight.w400,
                     ),
@@ -148,7 +148,7 @@ class _TooltipInfo extends StatelessWidget {
                   Text(
                     'HAYIR',
                     style: TextStyle(
-                      color: Manset.ink,
+                      color: AppColors.ink,
                       fontSize: 12,
                       fontWeight: FontWeight.w400,
                     ),
@@ -159,7 +159,7 @@ class _TooltipInfo extends StatelessWidget {
               Text(
                 AppLocalizations.of(context)!.totalStakedPointsLabel(kmbGenerator(totalStaked)),
                 style: TextStyle(
-                  color: Manset.ink,
+                  color: AppColors.ink,
                   fontSize: 11,
                   fontWeight: FontWeight.w400,
                 ),
@@ -198,13 +198,13 @@ class _TooltipArrowPainter extends CustomPainter {
     canvas.drawPath(
       path,
       Paint()
-        ..color = Manset.paper
+        ..color = AppColors.paper
         ..style = PaintingStyle.fill,
     );
     canvas.drawPath(
       path,
       Paint()
-        ..color = Manset.rule
+        ..color = AppColors.rule
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1,
     );
@@ -226,8 +226,8 @@ class CountdownWithCircle extends StatelessWidget {
     required this.progress,
   });
 
-  static const Color _countdownRed = Manset.danger;
-  static const Color _countdownGlow = Manset.no;
+  static const Color _countdownRed = AppColors.danger;
+  static const Color _countdownGlow = AppColors.no;
 
   @override
   Widget build(BuildContext context) {

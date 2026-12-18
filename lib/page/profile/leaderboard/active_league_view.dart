@@ -41,7 +41,7 @@ class _LeagueTile extends StatelessWidget {
       bgColor = AppNeon.red.withValues(alpha: 0.12);
       zoneIcon = Icon(Icons.arrow_downward, size: 16, color: AppNeon.red);
     }
-    const accentBorder = Manset.danger;
+    const accentBorder = AppColors.danger;
 
     return Material(
       color: Colors.transparent,
@@ -83,7 +83,7 @@ class _LeagueTile extends StatelessWidget {
               ),
               SizedBox(width: 10),
               ClipRRect(
-                borderRadius: BorderRadius.circular(MansetRadius.card),
+                borderRadius: BorderRadius.circular(AppRadius.card),
                 child: customProfileImage(context, user.profilePic, userId: user.userId, height: 44),
               ),
               SizedBox(width: 12),
@@ -246,7 +246,7 @@ class _ActiveLeagueViewState extends State<ActiveLeagueView> {
                     children: [
                       Row(
                         children: [
-                          Icon(Icons.emoji_events, color: Manset.danger, size: 28),
+                          Icon(Icons.emoji_events, color: AppColors.danger, size: 28),
                           SizedBox(width: 8),
                           Text(
                             tierName,

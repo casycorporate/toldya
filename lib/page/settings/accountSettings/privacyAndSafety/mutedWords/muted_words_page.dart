@@ -11,7 +11,7 @@ class MutedWordsPage extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      backgroundColor: Manset.paper,
+      backgroundColor: AppColors.paper,
       appBar: SettingsAppBar(
         title: l10n.mutedWordsTitle,
         subtitle: '',

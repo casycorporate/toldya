@@ -18,9 +18,9 @@ class AdminDisputeReviewSection extends StatefulWidget {
 }
 
 class _AdminDisputeReviewSectionState extends State<AdminDisputeReviewSection> {
-  static const Color _surface = Manset.paper;
-  static const Color _border = Manset.rule;
-  static const Color _danger = Manset.danger;
+  static const Color _surface = AppColors.paper;
+  static const Color _border = AppColors.rule;
+  static const Color _danger = AppColors.danger;
 
   final Map<String, TextEditingController> _notes = {};
   final Set<String> _busy = {};
@@ -79,7 +79,7 @@ class _AdminDisputeReviewSectionState extends State<AdminDisputeReviewSection> {
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             color: _surface,
-            borderRadius: BorderRadius.circular(MansetRadius.card),
+            borderRadius: BorderRadius.circular(AppRadius.card),
             border: Border.all(color: items.isEmpty ? _border : _danger.withValues(alpha: 0.6)),
           ),
           child: Column(
@@ -87,16 +87,16 @@ class _AdminDisputeReviewSectionState extends State<AdminDisputeReviewSection> {
             children: [
               Text(
                 '${l10n.adminDisputeReviewTitle} (${items.length})',
-                style: const TextStyle(color: Manset.ink, fontWeight: FontWeight.w800),
+                style: const TextStyle(color: AppColors.ink, fontWeight: FontWeight.w800),
               ),
               if (_message != null) ...[
                 const SizedBox(height: 6),
-                Text(_message!, style: TextStyle(color: Manset.inkSoft, fontSize: 12)),
+                Text(_message!, style: TextStyle(color: AppColors.inkSoft, fontSize: 12)),
               ],
               const SizedBox(height: 8),
               if (items.isEmpty)
                 Text(l10n.adminDisputeReviewEmpty,
-                    style: TextStyle(color: Manset.muted, fontSize: 12))
+                    style: TextStyle(color: AppColors.muted, fontSize: 12))
               else
                 ...items.map((e) => _tile(e.key, e.value, l10n)),
             ],
@@ -111,13 +111,13 @@ class _AdminDisputeReviewSectionState extends State<AdminDisputeReviewSection> {
     final disputes = t['disputes'] is Map ? (t['disputes'] as Map) : const {};
     final busy = _busy.contains(id);
     final canSubmit = !busy && _note(id).text.trim().length >= 10;
-    final muted = TextStyle(color: Manset.muted, fontSize: 12, height: 1.3);
+    final muted = TextStyle(color: AppColors.muted, fontSize: 12, height: 1.3);
     return Container(
       margin: const EdgeInsets.only(top: 8),
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: Manset.surface,
-        borderRadius: BorderRadius.circular(MansetRadius.tag),
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(AppRadius.tag),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -125,7 +125,7 @@ class _AdminDisputeReviewSectionState extends State<AdminDisputeReviewSection> {
           Text((t['description'] ?? '-').toString(),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(color: Manset.ink, fontWeight: FontWeight.w700)),
+              style: const TextStyle(color: AppColors.ink, fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),
           Text(l10n.resolutionResultLabel(result), style: muted),
           if (t['resolutionNote'] != null) Text('${l10n.resolutionNoteLabel}: ${t['resolutionNote']}', style: muted),
@@ -142,12 +142,12 @@ class _AdminDisputeReviewSectionState extends State<AdminDisputeReviewSection> {
             minLines: 1,
             maxLines: 3,
             onChanged: (_) => setState(() {}),
-            style: const TextStyle(color: Manset.ink, fontSize: 13),
+            style: const TextStyle(color: AppColors.ink, fontSize: 13),
             decoration: InputDecoration(
               hintText: l10n.adminDisputeReviewNoteHint,
-              hintStyle: TextStyle(color: Manset.muted, fontSize: 12),
+              hintStyle: TextStyle(color: AppColors.muted, fontSize: 12),
               isDense: true,
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(MansetRadius.control)),
+              border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.control)),
             ),
           ),
           const SizedBox(height: 8),
@@ -155,7 +155,7 @@ class _AdminDisputeReviewSectionState extends State<AdminDisputeReviewSection> {
             children: [
               Expanded(
                 child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(backgroundColor: Manset.ink, foregroundColor: Manset.paper),
+                  style: ElevatedButton.styleFrom(backgroundColor: AppColors.ink, foregroundColor: AppColors.paper),
                   onPressed: canSubmit ? () => _decide(id, 'uphold', l10n) : null,
                   child: Text(l10n.adminDisputeUphold),
                 ),

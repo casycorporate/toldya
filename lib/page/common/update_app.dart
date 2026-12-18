@@ -56,7 +56,7 @@ class _UpdateAppState extends State<UpdateApp> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Manset.paper,
+      backgroundColor: AppColors.paper,
       body: Container(
         margin: EdgeInsets.symmetric(horizontal: 36),
         child: Column(
@@ -85,14 +85,14 @@ class _UpdateAppState extends State<UpdateApp> with WidgetsBindingObserver {
               child: TextButton(
                 style: TextButton.styleFrom(
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(MansetRadius.control)),
-                  backgroundColor: Manset.ink,
+                      borderRadius: BorderRadius.circular(AppRadius.control)),
+                  backgroundColor: AppColors.ink,
                   padding: EdgeInsets.symmetric(horizontal: 30, vertical: 10),
                 ),
                 onPressed: () {
                   launchURL(_storeUrl());
                 },
-                child: TitleText(AppLocalizations.of(context)!.updateNow, color: Colors.white),
+                child: TitleText(AppLocalizations.of(context)!.updateNow, color: AppColors.paper),
               ),
             )
           ],

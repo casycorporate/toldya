@@ -23,11 +23,11 @@ class LanguagePage extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final appState = Provider.of<AppState>(context);
     final currentCode = appState.locale.languageCode;
-    const selectedNeonGreen = Manset.ink;
-    const selectedTint = Manset.tint; // ~10% opacity
+    const selectedNeonGreen = AppColors.ink;
+    const selectedTint = AppColors.tint; // ~10% opacity
 
     return Scaffold(
-      backgroundColor: Manset.paper,
+      backgroundColor: AppColors.paper,
       appBar: CustomAppBar(
         isBackButton: true,
         title: customTitleText(l10n.language),

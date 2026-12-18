@@ -23,7 +23,7 @@ class _TabPainter extends BoxPainter {
         offset + Offset(size.width * 3, size.height + 1);
 
     var blueLinePaint = Paint()
-      ..color = Manset.ink
+      ..color = AppColors.ink
       ..strokeWidth = 2;
     var greyLinePaint = Paint()
       ..color = AppColor.lightGrey

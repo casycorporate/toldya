@@ -128,7 +128,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
       height: 90,
       width: 90,
       decoration: BoxDecoration(
-        border: Border.all(color: Manset.paper, width: 4),
+        border: Border.all(color: AppColors.paper, width: 4),
         shape: BoxShape.circle,
       ),
       child: Stack(
@@ -198,7 +198,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: isSelected ? Manset.ink : Colors.transparent,
+                          color: isSelected ? AppColors.ink : Colors.transparent,
                           width: isSelected ? 2 : 1,
                         ),
                       ),
@@ -333,7 +333,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                               ),
                             ),
                             if (isSelected)
-                              Icon(Icons.check_circle, color: Manset.ink, size: 28),
+                              Icon(Icons.check_circle, color: AppColors.ink, size: 28),
                           ],
                         ),
                       ),
@@ -378,7 +378,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           ),
           decoration: InputDecoration(
             filled: true,
-            fillColor: Manset.tint,
+            fillColor: AppColors.tint,
             contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
             hintText: hint,
             hintStyle: TextStyle(
@@ -386,21 +386,21 @@ class _EditProfilePageState extends State<EditProfilePage> {
             ),
             border: OutlineInputBorder(
               borderSide: BorderSide.none,
-              borderRadius: BorderRadius.circular(MansetRadius.control),
+              borderRadius: BorderRadius.circular(AppRadius.control),
             ),
             enabledBorder: OutlineInputBorder(
               borderSide: BorderSide.none,
-              borderRadius: BorderRadius.circular(MansetRadius.control),
+              borderRadius: BorderRadius.circular(AppRadius.control),
             ),
             focusedBorder: OutlineInputBorder(
               borderSide: BorderSide.none,
-              borderRadius: BorderRadius.circular(MansetRadius.control),
+              borderRadius: BorderRadius.circular(AppRadius.control),
             ),
             suffixIcon: suffixIcon == null
                 ? null
                 : Icon(
                     suffixIcon,
-                    color: Manset.muted,
+                    color: AppColors.muted,
                     size: 20,
                   ),
           ),
@@ -531,7 +531,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    const saveColor = Manset.ink;
+    const saveColor = AppColors.ink;
     final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       key: _scaffoldKey,
@@ -539,11 +539,11 @@ class _EditProfilePageState extends State<EditProfilePage> {
       resizeToAvoidBottomInset: true,
       appBar: AppBar(
         backgroundColor: theme.scaffoldBackgroundColor,
-        iconTheme: const IconThemeData(color: Manset.ink),
+        iconTheme: const IconThemeData(color: AppColors.ink),
         title: Text(
           l10n.editProfile,
           style: const TextStyle(
-            color: Manset.ink,
+            color: AppColors.ink,
             fontWeight: FontWeight.w700,
             fontSize: 20,
           ),

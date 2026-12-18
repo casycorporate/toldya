@@ -55,15 +55,15 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.14.3
 
-# Launcher ikonu: yeni mavi baykuş (toldya_1024.png)
+# Launcher ikonu: koyu zeminde baykuş, gözler Evet mavisi / Hayır turuncusu (toldya_1024.png)
 flutter_launcher_icons:
   android: true
   ios: true
   image_path: "assets/images/toldya_1024.png"
   remove_alpha_ios: true
   # Android 8+ adaptive icon – eski siyah/altın ikon yerine yeni logo
-  adaptive_icon_background: "#2563EB"
-  adaptive_icon_foreground: "assets/images/toldya_1024.png"
+  adaptive_icon_background: "#0E1220"
+  adaptive_icon_foreground: "assets/images/toldya_foreground.png"
 
 flutter:
   generate: true

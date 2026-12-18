@@ -23,8 +23,8 @@ class AppState extends ChangeNotifier {
   int get lastTabBeforeProfile => _lastTabBeforeProfile;
 
   set setpageIndex(int index) {
-    // Profile tab is index 1.
-    if (index == 1) {
+    // Sekmeler: 0 Deste, 1 Lig, 2 Bildirim, 3 Ben (profil).
+    if (index == 3) {
       _lastTabBeforeProfile = _pageIndex;
     } else {
       _lastTabBeforeProfile = index;

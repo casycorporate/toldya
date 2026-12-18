@@ -137,7 +137,7 @@ class _MyAppState extends State<MyApp> {
             navigatorObservers: [_NavObserver()],
             title: 'Toldya',
             theme: AppTheme.apptheme.copyWith(
-              textTheme: MansetType.textTheme(AppTheme.apptheme.textTheme),
+              textTheme: AppType.textTheme(AppTheme.apptheme.textTheme),
             ),
             debugShowCheckedModeBanner: false,
             routes: Routes.route(),

@@ -1,33 +1,7 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
-
-  <!-- Background -->
-  <rect width="1024" height="1024" rx="220" fill="#2563EB"/>
-
-  <!-- Symbol -->
-  <g fill="#FFFFFF">
-
-    <!-- Top T Bar (slightly curved ends) -->
-    <path d="M260 340 
-             Q260 300 300 300 
-             L724 300 
-             Q764 300 764 340 
-             L764 360 
-             L260 360 Z"/>
-
-    <!-- Owl Brow Shape -->
-    <path d="M300 360 
-             Q512 440 724 360 
-             L724 400 
-             Q512 460 300 400 Z"/>
-
-    <!-- Stem -->
-    <rect x="472" y="400" width="80" height="360" rx="40"/>
-
-    <!-- Eyes (clean geometric circles) -->
-    <circle cx="400" cy="480" r="48"/>
-    <circle cx="624" cy="480" r="48"/>
-
-  </g>
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="230" fill="#0E1220"/>
+<path d="M250 330 Q250 286 294 286 H730 Q774 286 774 330 V362 H250 Z" fill="#F2F4FA"/>
+<path d="M300 362 Q512 446 724 362 V398 Q512 474 300 398 Z" fill="#F2F4FA"/>
+<circle cx="372" cy="500" r="74" fill="#3D6BFF"/>
+<circle cx="652" cy="500" r="74" fill="#D9581A"/>
+<rect x="470" y="420" width="84" height="360" rx="42" fill="#F2F4FA"/>
 </svg>

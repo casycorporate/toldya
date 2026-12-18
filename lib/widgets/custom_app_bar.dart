@@ -78,7 +78,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               padding: EdgeInsets.symmetric(horizontal: 10, vertical: 12),
               child: customInkWell(
                 context: context,
-                radius: BorderRadius.circular(MansetRadius.control),
+                radius: BorderRadius.circular(AppRadius.control),
                 onPressed: () {
                   onActionPressed?.call();
                 },
@@ -89,11 +89,11 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                     color: !isSubmitDisable
                         ? Theme.of(context).primaryColor
                         : Theme.of(context).primaryColor.withAlpha(150),
-                    borderRadius: BorderRadius.circular(MansetRadius.control),
+                    borderRadius: BorderRadius.circular(AppRadius.control),
                   ),
                   child: Text(
                     submitButtonText ?? '',
-                    style: MansetType.button(color: Manset.paper),
+                    style: AppType.button(color: AppColors.paper),
                   ),
                 ),
               ),

@@ -21,11 +21,11 @@ class TitleText extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) {
-    final effectiveColor = color ?? Manset.ink;
+    final effectiveColor = color ?? AppColors.ink;
     final style = fontSize >= 18
-        ? MansetType.headline(
+        ? AppType.headline(
             fontSize: fontSize, fontWeight: fontWeight, color: effectiveColor)
-        : MansetType.body(
+        : AppType.body(
             fontSize: fontSize, fontWeight: fontWeight, color: effectiveColor);
     return Text(text, style: style, textAlign: textAlign, overflow: overflow);
   }

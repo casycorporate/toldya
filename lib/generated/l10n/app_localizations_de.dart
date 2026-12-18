@@ -1753,16 +1753,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tokenLabel => 'Punkte';
 
   @override
-  String get bottomNavHome => 'Start';
+  String get bottomNavHome => 'Stapel';
 
   @override
   String get bottomNavSearch => 'Suche';
 
   @override
-  String get bottomNavNotifications => 'Benachrichtigungen';
+  String get bottomNavNotifications => 'Hinweise';
 
   @override
-  String get bottomNavProfile => 'Profil';
+  String get bottomNavProfile => 'Ich';
+
+  @override
+  String get bottomNavCreate => 'Frage';
 
   @override
   String get bottomNavLeaderboard => 'Liga';
@@ -2242,4 +2245,89 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get resolutionCancelledRefundPending =>
       'Diese Vorhersage konnte nicht rechtzeitig aufgelöst werden und wurde storniert. Die Punkte werden zurückerstattet.';
+
+  @override
+  String deckParticipants(String count) {
+    return '$count dabei';
+  }
+
+  @override
+  String deckDaysLeft(int count) {
+    return 'noch $count T';
+  }
+
+  @override
+  String deckHoursLeft(int count) {
+    return 'noch $count Std';
+  }
+
+  @override
+  String deckMinutesLeft(int count) {
+    return 'noch $count Min';
+  }
+
+  @override
+  String get deckSkip => 'Weiter';
+
+  @override
+  String get deckSwipeHint => 'Rechts wischen für Ja, links für Nein';
+
+  @override
+  String get deckDoneTitle => 'Alles gesehen';
+
+  @override
+  String get deckDoneSubtitle => 'Neue Vorhersagen erscheinen hier.';
+
+  @override
+  String get deckRestart => 'Nochmal zeigen';
+
+  @override
+  String get deckViewList => 'Liste';
+
+  @override
+  String get deckViewDeck => 'Stapel';
+
+  @override
+  String headerStreak(int count) {
+    return 'Serie $count';
+  }
+
+  @override
+  String headerPoints(String amount) {
+    return '$amount Pkt';
+  }
+
+  @override
+  String get stakeYouSaidYes => 'DU SAGST JA';
+
+  @override
+  String get stakeYouSaidNo => 'DU SAGST NEIN';
+
+  @override
+  String stakeRingOf(String balance) {
+    return 'Pkt / $balance';
+  }
+
+  @override
+  String stakeWinPreview(String amount) {
+    return 'Wenn du recht hast: +$amount Pkt';
+  }
+
+  @override
+  String get stakeHoldToSend => 'Gedrückt halten zum Senden';
+
+  @override
+  String get stakeMaxChip => 'Max';
+
+  @override
+  String get profileStatPoints => 'Punkte';
+
+  @override
+  String get profileStatStreak => 'Tage Serie';
+
+  @override
+  String get profileStatParticipation => 'Teilnahme';
+
+  @override
+  String get profileStatPredictor => 'Prognose';
 }

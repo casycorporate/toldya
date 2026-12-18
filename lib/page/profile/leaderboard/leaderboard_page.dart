@@ -13,10 +13,12 @@ import 'package:toldya/page/profile/leaderboard/active_league_view.dart';
 import 'package:provider/provider.dart';
 
 class LeaderboardPage extends StatefulWidget {
-  const LeaderboardPage({super.key, this.initialTab = 0});
+  const LeaderboardPage({super.key, this.initialTab = 0, this.isTabContent = false});
 
   /// 0: Tahminciler, 1: Katılımcılar, 2: Haftalık lig
   final int initialTab;
+  /// Alt menüde sekme olarak gösteriliyorsa geri butonu ve pop yok.
+  final bool isTabContent;
 
   @override
   State<LeaderboardPage> createState() => _LeaderboardPageState();
@@ -45,17 +47,18 @@ class _LeaderboardPageState extends State<LeaderboardPage>
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    const titleColor = Manset.ink;
+    const titleColor = AppColors.ink;
     return PopScope(
-      canPop: false,
+      canPop: widget.isTabContent,
       onPopInvokedWithResult: (bool didPop, dynamic result) {
-        if (didPop) return;
+        if (didPop || widget.isTabContent) return;
         if (Navigator.canPop(context)) Navigator.of(context).pop();
       },
       child: Scaffold(
         backgroundColor: MockupDesign.background,
         appBar: AppBar(
-        leading: BackButton(color: titleColor),
+        automaticallyImplyLeading: false,
+        leading: widget.isTabContent ? null : BackButton(color: titleColor),
         title: Text(
           AppLocalizations.of(context)!.leaderboardTitle,
           style: TextStyle(
@@ -70,9 +73,9 @@ class _LeaderboardPageState extends State<LeaderboardPage>
         iconTheme: IconThemeData(color: titleColor),
         bottom: TabBar(
           controller: _tabController,
-          labelColor: Manset.ink,
+          labelColor: AppColors.ink,
           unselectedLabelColor: theme.colorScheme.onSurface.withValues(alpha: 0.6),
-          indicatorColor: Manset.ink,
+          indicatorColor: AppColors.ink,
           indicatorWeight: 3,
           labelStyle: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
           tabs: [
@@ -247,7 +250,7 @@ class _LeaderTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final scoreColor = isPredictor ? Manset.success : Manset.ink;
+    final scoreColor = isPredictor ? AppColors.success : AppColors.ink;
     final displayName = user.displayName ?? user.userName ?? '';
     final handle = user.userName ?? '';
     final handleText = handle.startsWith('@') ? handle : '@$handle';
@@ -284,7 +287,7 @@ class _LeaderTile extends StatelessWidget {
               ),
               SizedBox(width: 10),
               ClipRRect(
-                borderRadius: BorderRadius.circular(MansetRadius.card),
+                borderRadius: BorderRadius.circular(AppRadius.card),
                 child: customProfileImage(context, user.profilePic, userId: user.userId, height: 44),
               ),
               SizedBox(width: 12),
@@ -313,7 +316,7 @@ class _LeaderTile extends StatelessWidget {
                           Icon(
                             Icons.local_fire_department,
                             size: 16,
-                            color: Manset.no,
+                            color: AppColors.no,
                           ),
                         ],
                       ],

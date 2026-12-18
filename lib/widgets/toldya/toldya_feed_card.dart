@@ -48,11 +48,11 @@ String _statuBadgeLabel(BuildContext context, int? statu) {
 }
 
 Color _statuAccent(int? statu) {
-  if (statu == 7) return Manset.danger;
+  if (statu == 7) return AppColors.danger;
   // İptal + iade: nötr gri, uyarı değil.
-  if (statu == 8) return Manset.muted;
+  if (statu == 8) return AppColors.muted;
   // Pending + admin review: warm tone; main accent is used for rejected.
-  return Manset.noText;
+  return AppColors.noText;
 }
 
 IconData _statuIcon(int? statu) {
@@ -117,7 +117,7 @@ class Toldya extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     border: Border(
-                      left: BorderSide(width: 3.0, color: Manset.ruleStrong),
+                      left: BorderSide(width: 3.0, color: AppColors.ruleStrong),
                     ),
                   ),
                 ),
@@ -177,8 +177,8 @@ class Toldya extends StatelessWidget {
                         type: type,
                         model: model,
                         isToldyaDetail: type == ToldyaType.Detail,
-                        iconColor: Theme.of(context).textTheme.bodySmall?.color ?? Manset.muted,
-                        iconEnableColor: Manset.danger,
+                        iconColor: Theme.of(context).textTheme.bodySmall?.color ?? AppColors.muted,
+                        iconEnableColor: AppColors.danger,
                         size: 20,
                         scaffoldKey: scaffoldKey ?? GlobalKey<ScaffoldState>(),
                       ),
@@ -232,7 +232,7 @@ class _ToldyaBody extends StatelessWidget {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: Manset.ruleStrong,
+                      color: AppColors.ruleStrong,
                       width: 1.5,
                     ),
                   ),
@@ -382,7 +382,7 @@ class _ToldyaBody extends StatelessWidget {
                         onHashTagPressed: (tag) {
                           cprint(tag);
                         },
-                        style: GoogleFonts.fraunces(
+                        style: GoogleFonts.spaceGrotesk(
                           fontSize: descriptionFontSize,
                           fontWeight: descriptionFontWeight,
                           color: Theme.of(context).colorScheme.onSurface,
@@ -649,7 +649,7 @@ class _ToldyaDetailBody extends StatelessWidget {
                           fontWeight: descriptionFontWeight,
                         ),
                         urlStyle: TextStyle(
-                          color: Manset.yes,
+                          color: AppColors.yesText,
                           fontSize: descriptionFontSize,
                           fontWeight: descriptionFontWeight,
                         ),

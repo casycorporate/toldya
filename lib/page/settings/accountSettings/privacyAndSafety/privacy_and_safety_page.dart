@@ -26,7 +26,7 @@ class _PrivacyAndSaftyPageState extends State<PrivacyAndSaftyPage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: Manset.danger,
+        backgroundColor: AppColors.danger,
         content: Text(l10n.errorGeneric),
       ),
     );
@@ -39,7 +39,7 @@ class _PrivacyAndSaftyPageState extends State<PrivacyAndSaftyPage> {
     final userName = authState.userModel?.userName ?? '';
 
     return Scaffold(
-      backgroundColor: Manset.paper,
+      backgroundColor: AppColors.paper,
       appBar: SettingsAppBar(
         title: l10n.privacyAndSafetyTitle,
         subtitle: userName,
@@ -143,7 +143,7 @@ class _DangerCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: MockupDesign.card,
         borderRadius: BorderRadius.circular(MockupDesign.cardRadius),
-        border: Border.all(color: Manset.danger.withValues(alpha: 0.2)),
+        border: Border.all(color: AppColors.danger.withValues(alpha: 0.2)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -170,7 +170,7 @@ class _TappableRow extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(MansetRadius.card),
+        borderRadius: BorderRadius.circular(AppRadius.card),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
           child: Row(
@@ -279,7 +279,7 @@ class _DangerDeleteRowState extends State<_DangerDeleteRow> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           behavior: SnackBarBehavior.floating,
-          backgroundColor: Manset.success,
+          backgroundColor: AppColors.success,
           content: Text(l10n.deleteAccountSuccess),
         ),
       );
@@ -291,7 +291,7 @@ class _DangerDeleteRowState extends State<_DangerDeleteRow> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           behavior: SnackBarBehavior.floating,
-          backgroundColor: Manset.danger,
+          backgroundColor: AppColors.danger,
           content: Text(
             l10n.deleteAccountErrorGeneric,
           ),
@@ -302,7 +302,7 @@ class _DangerDeleteRowState extends State<_DangerDeleteRow> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           behavior: SnackBarBehavior.floating,
-          backgroundColor: Manset.danger,
+          backgroundColor: AppColors.danger,
           content: Text(l10n.deleteAccountErrorGeneric),
         ),
       );
@@ -380,7 +380,7 @@ class _DangerDeleteRowState extends State<_DangerDeleteRow> {
                   child: Text(
                     _deleting ? l10n.deleteAccountBusy : l10n.deleteAccountDeleteButton,
                     style: TextStyle(
-                      color: Manset.danger,
+                      color: AppColors.danger,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -399,12 +399,12 @@ class _DangerDeleteRowState extends State<_DangerDeleteRow> {
       color: Colors.transparent,
       child: InkWell(
         onTap: () => _confirmDelete(context),
-        borderRadius: BorderRadius.circular(MansetRadius.card),
+        borderRadius: BorderRadius.circular(AppRadius.card),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 12),
           child: Row(
             children: <Widget>[
-              Icon(Icons.delete_outline, color: Manset.danger),
+              Icon(Icons.delete_outline, color: AppColors.danger),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
@@ -412,11 +412,11 @@ class _DangerDeleteRowState extends State<_DangerDeleteRow> {
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
-                    color: Manset.danger,
+                    color: AppColors.danger,
                   ),
                 ),
               ),
-              const Icon(Icons.chevron_right, size: 18, color: Manset.danger),
+              const Icon(Icons.chevron_right, size: 18, color: AppColors.danger),
             ],
           ),
         ),
