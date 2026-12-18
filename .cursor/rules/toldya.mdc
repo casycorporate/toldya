@@ -87,7 +87,7 @@ R --> S[Toldya kapanır]
 ## Otomasyon notları
 
 - **Katılım UI:** üst sınır = rütbe limiti + bakiye + havuz eşiği (1000 altı havuz = 100 max).
-- **Sonuç ve dağıtım:** Ürün akışına göre sonucu yönetici belirler; ardından ödül dağıtımı ve bakiye güncellemesi. LLM/AI kullanılmaz. (Arka planda zamanlanmış kilit/dağıtım veya isteğe bağlı harici doğrulama kodda kalabilir; ürün anlatımı yukarıdaki akış şemasıdır.)
+- **Sonuç ve dağıtım:** Ürün akışına göre sonucu yönetici belirler; ardından ödül dağıtımı ve bakiye güncellemesi. AI ajanı (`ai_agent.js`, `scheduledAiResolution` / `adminRunAiResolution`, anahtar Secret Manager'da `ANTHROPIC_API_KEY`) yalnızca yöneticiye öneri üretir; sonucu kendisi kesinleştirmez. (Arka planda zamanlanmış kilit/dağıtım kodda kalabilir; ürün anlatımı yukarıdaki akış şemasıdır.)
 - **Yeni ekran:** Dark theme paleti, gerekirse HomePage alt sekme yapısına entegre et.
 ---
 

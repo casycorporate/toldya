@@ -141,10 +141,8 @@ class StoreLinks {
   static const String playStore =
       'https://play.google.com/store/apps/details?id=com.casycorporate.toldya';
 
-  /// App Store sayfası. Uygulama kimliği bilinince buraya yazın
-  /// (örn. https://apps.apple.com/app/id1234567890). Remote Config `iosStoreUrl`
-  /// doluysa o kullanılır; ikisi de boşsa App Store araması açılır.
-  static const String appStore = '';
+  /// App Store sayfası. Remote Config `iosStoreUrl` doluysa o kullanılır.
+  static const String appStore = 'https://apps.apple.com/app/id6789681782';
   static const String appStoreSearchFallback =
       'https://apps.apple.com/search?term=Toldya';
 }

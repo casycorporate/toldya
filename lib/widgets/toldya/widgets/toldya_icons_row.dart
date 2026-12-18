@@ -71,7 +71,7 @@ class ToldyaIconsRow extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  '💰 ${AppLocalizations.of(context)!.amountPlayed(kmbGenerator(totalPool))}',
+                  '🪙 ${AppLocalizations.of(context)!.amountPlayed(kmbGenerator(totalPool))}',
                   style: TextStyle(
                     fontSize: 12,
                     color: Colors.white.withValues(alpha: 0.5),

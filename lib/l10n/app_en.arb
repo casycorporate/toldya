@@ -596,7 +596,7 @@
   "reportReceived": "Your report has been received",
   "unfollow": "Unfollow",
   "stakeAmountLabel": "Prediction amount",
-  "amountPlayed": "{amount} played",
+  "amountPlayed": "{amount} points total",
   "@amountPlayed": {"placeholders": {"amount": {"type": "String"}}},
   "liveLabel": "LIVE",
   "timeLeftLabel": "Left",

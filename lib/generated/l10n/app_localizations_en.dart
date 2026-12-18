@@ -1794,7 +1794,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String amountPlayed(String amount) {
-    return '$amount played';
+    return '$amount points total';
   }
 
   @override
