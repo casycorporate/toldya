@@ -4,8 +4,8 @@
   "description": "Toldya - Tahmin uygulaması",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#1C1C1E",
-  "theme_color": "#2563EB",
+  "background_color": "#0E1220",
+  "theme_color": "#0E1220",
   "orientation": "portrait-primary",
   "icons": [
     {
