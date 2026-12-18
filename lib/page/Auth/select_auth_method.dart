@@ -299,6 +299,6 @@ class _WelcomePageState extends State<WelcomePage> {
         state.authStatus == AuthStatus.NOT_DETERMINED) {
       return _body();
     }
-    return (state.user?.emailVerified ?? false) ? HomePage() : VerifyEmailPage();
+    return state.canEnterHome ? HomePage() : VerifyEmailPage();
   }
 }

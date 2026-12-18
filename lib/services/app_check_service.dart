@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 /// K5: App Check etkinleştirme ve token erişimi tek yerden.
 ///
 /// Release: Android Play Integrity, iOS App Attest.
-/// Debug/profile: debug provider (token'ı Firebase Console > App Check > Debug tokens'a ekleyin).
+/// Debug/profile: App Check kapalı. Kayıtsız debug jetonu girişi kesmesin.
 ///
 /// `httpsCallable`, Realtime Database ve Storage, App Check etkinse token'ı kendileri ekler.
 /// Elle HTTP çağrısı yapan yerler (ör. `submitStake`) [token] kullanmalı.
@@ -22,7 +22,16 @@ class AppCheckService {
   static Future<void> activate() => _activation ??= _activate();
 
   static Future<void> _activate() async {
-    final useDebugProvider = forceDebugProvider || kDebugMode || kProfileMode;
+    // Debug/profile: kayıtlı olmayan debug jetonu Auth isteğine yapışıyor ve
+    // "App attestation failed" / "Too many attempts" ile girişi düşürüyor.
+    // Release Play Integrity / App Attest kullanmaya devam eder.
+    if (!forceDebugProvider && (kDebugMode || kProfileMode)) {
+      debugPrint(
+        '[AppCheck] debug/profile: skipped so an unregistered debug token cannot block login',
+      );
+      return;
+    }
+    final useDebugProvider = forceDebugProvider;
     try {
       await FirebaseAppCheck.instance.activate(
         providerAndroid: useDebugProvider

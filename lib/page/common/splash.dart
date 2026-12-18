@@ -133,7 +133,7 @@ class _SplashPageState extends State<SplashPage> {
           ? _body()
           : state.authStatus == AuthStatus.NOT_LOGGED_IN
               ? WelcomePage()
-              : (state.user?.emailVerified ?? false)
+              : state.canEnterHome
                   ? HomePage()
                   : VerifyEmailPage(),
     );

@@ -93,6 +93,15 @@ class AuthState extends AppState {
 
   UserModel? get userModel => _userModel;
 
+  /// Ana sayfaya geçilebilir mi?
+  /// Auth e-postası doğrulanmışsa ya da RTDB profili zaten doğrulanmışsa evet.
+  /// İkincisi, eski hesaplarda `emailVerified` false kalsa bile girişi kesmesin diye.
+  bool get canEnterHome {
+    if (authStatus != AuthStatus.LOGGED_IN || user == null) return false;
+    if (user!.emailVerified) return true;
+    return userModel?.isVerified == true;
+  }
+
   /// Yönetici mi? Tek kaynak: RTDB `profile/{uid}/isAdmin` (true | 1 | "true").
   /// Normal kullanıcı / admin ayrımı rütbe (XP) ile karıştırılmaz; rütbe ayrı alan.
   Future<bool> isAdminUser({bool forceRefresh = false}) async {
@@ -334,9 +343,16 @@ class AuthState extends AppState {
       // }
       userId = user?.uid ?? '';
       if (user != null) {
-        await ensureFirebaseAuthProfileInRtdb(user!);
+        try {
+          await ensureFirebaseAuthProfileInRtdb(user!);
+        } catch (e) {
+          // Profil okunamazsa oturum açık kalsın; aksi halde giriş başarılı
+          // görünüp Splash'taki karşılama ekranına geri düşülüyor.
+          cprint(e, errorIn: 'signIn profile');
+        }
       }
       loading = false;
+      notifyListeners();
       return user?.uid;
     } catch (error) {
       loading = false;
@@ -793,7 +809,11 @@ class AuthState extends AppState {
         if (user != null) {
           authStatus = AuthStatus.LOGGED_IN;
           userId = user!.uid;
-          await ensureFirebaseAuthProfileInRtdb(user!);
+          try {
+            await ensureFirebaseAuthProfileInRtdb(user!);
+          } catch (e) {
+            cprint(e, errorIn: 'getCurrentUser profile');
+          }
           getProfileUser();
         } else {
           authStatus = AuthStatus.NOT_LOGGED_IN;
@@ -803,8 +823,15 @@ class AuthState extends AppState {
       } catch (error) {
         loading = false;
         cprint(error, errorIn: 'getCurrentUser');
-        authStatus = AuthStatus.NOT_LOGGED_IN;
-        return null;
+        final current = _firebaseAuth.currentUser;
+        if (current != null) {
+          user = current;
+          userId = current.uid;
+          authStatus = AuthStatus.LOGGED_IN;
+        } else {
+          authStatus = AuthStatus.NOT_LOGGED_IN;
+        }
+        return user;
       } finally {
         _getCurrentUserInFlight = null;
       }
@@ -1171,9 +1198,10 @@ class AuthState extends AppState {
           if (user?.uid != null && userProfileId == user!.uid) {
             _userModel = _profileUserModelList!.last;
             _applyPrivateProfile(_userModel!);
-            _userModel!.isVerified = user!.emailVerified;
-            if (!user!.emailVerified) {
-              reloadUser();
+            // RTDB'de doğrulanmış hesabı Auth'taki eski emailVerified=false ezmesin.
+            // Aksi halde giriş başarılı olur, Splash yine doğrulama ekranında kalır.
+            if (user!.emailVerified) {
+              _userModel!.isVerified = true;
             }
             updateFCMToken();
             _ensureProfileCompleteness();
