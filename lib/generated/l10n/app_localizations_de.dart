@@ -1753,16 +1753,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tokenLabel => 'Punkte';
 
   @override
-  String get bottomNavHome => 'Start';
+  String get bottomNavHome => 'Stapel';
 
   @override
   String get bottomNavSearch => 'Suche';
 
   @override
-  String get bottomNavNotifications => 'Benachrichtigungen';
+  String get bottomNavNotifications => 'Hinweise';
 
   @override
-  String get bottomNavProfile => 'Profil';
+  String get bottomNavProfile => 'Ich';
+
+  @override
+  String get bottomNavCreate => 'Frage';
 
   @override
   String get bottomNavLeaderboard => 'Liga';

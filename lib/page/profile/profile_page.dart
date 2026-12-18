@@ -100,14 +100,9 @@ class _ProfilePageState extends State<ProfilePage>
       elevation: 0,
       backgroundColor: Colors.transparent,
       iconTheme: IconThemeData(color: AppColors.ink),
+      automaticallyImplyLeading: false,
       leading: widget.isTabContent
-          ? IconButton(
-              icon: Icon(Icons.arrow_back_rounded),
-              onPressed: () {
-                final appState = Provider.of<AppState>(context, listen: false);
-                appState.setpageIndex = appState.lastTabBeforeProfile;
-              },
-            )
+          ? null
           : IconButton(
               icon: Icon(Icons.arrow_back_rounded),
               onPressed: () {

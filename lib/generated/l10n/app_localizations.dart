@@ -3244,7 +3244,7 @@ abstract class AppLocalizations {
   /// No description provided for @bottomNavHome.
   ///
   /// In tr, this message translates to:
-  /// **'Ana'**
+  /// **'Deste'**
   String get bottomNavHome;
 
   /// No description provided for @bottomNavSearch.
@@ -3262,13 +3262,19 @@ abstract class AppLocalizations {
   /// No description provided for @bottomNavProfile.
   ///
   /// In tr, this message translates to:
-  /// **'Profil'**
+  /// **'Ben'**
   String get bottomNavProfile;
+
+  /// No description provided for @bottomNavCreate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soru'**
+  String get bottomNavCreate;
 
   /// No description provided for @bottomNavLeaderboard.
   ///
   /// In tr, this message translates to:
-  /// **'Liderlik'**
+  /// **'Lig'**
   String get bottomNavLeaderboard;
 
   /// No description provided for @goToProfile.

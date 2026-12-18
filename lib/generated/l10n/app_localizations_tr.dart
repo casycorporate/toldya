@@ -1742,7 +1742,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get tokenLabel => 'Puan';
 
   @override
-  String get bottomNavHome => 'Ana';
+  String get bottomNavHome => 'Deste';
 
   @override
   String get bottomNavSearch => 'Arama';
@@ -1751,10 +1751,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get bottomNavNotifications => 'Bildirim';
 
   @override
-  String get bottomNavProfile => 'Profil';
+  String get bottomNavProfile => 'Ben';
 
   @override
-  String get bottomNavLeaderboard => 'Liderlik';
+  String get bottomNavCreate => 'Soru';
+
+  @override
+  String get bottomNavLeaderboard => 'Lig';
 
   @override
   String get goToProfile => 'Profile git';

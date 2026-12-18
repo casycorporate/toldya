@@ -15,10 +15,12 @@ import 'package:toldya/widgets/newWidget/empty_list.dart';
 import 'package:provider/provider.dart';
 
 class NotificationPage extends StatefulWidget {
-  const NotificationPage({super.key, this.scaffoldKey});
+  const NotificationPage({super.key, this.scaffoldKey, this.isTabContent = false});
 
   /// scaffoldKey used to open sidebaar drawer
   final GlobalKey<ScaffoldState>? scaffoldKey;
+  /// Alt menüde sekme olarak gösteriliyorsa sol üstte buton yok.
+  final bool isTabContent;
 
   @override
   State<NotificationPage> createState() => _NotificationPageState();
@@ -49,7 +51,11 @@ class _NotificationPageState extends State<NotificationPage> {
         elevation: 0,
         scrolledUnderElevation: 0,
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-        leading: widget.scaffoldKey != null
+        automaticallyImplyLeading: false,
+        titleSpacing: widget.isTabContent ? 16 : 0,
+        leading: widget.isTabContent
+            ? null
+            : widget.scaffoldKey != null
             ? Padding(
                 padding: EdgeInsets.all(10),
                 child: GestureDetector(
@@ -71,7 +77,6 @@ class _NotificationPageState extends State<NotificationPage> {
             fontWeight: FontWeight.w600,
           ),
         ),
-        titleSpacing: 0,
       ),
       body: NotificationPageBody(),
     );

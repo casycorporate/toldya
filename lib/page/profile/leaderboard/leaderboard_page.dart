@@ -13,10 +13,12 @@ import 'package:toldya/page/profile/leaderboard/active_league_view.dart';
 import 'package:provider/provider.dart';
 
 class LeaderboardPage extends StatefulWidget {
-  const LeaderboardPage({super.key, this.initialTab = 0});
+  const LeaderboardPage({super.key, this.initialTab = 0, this.isTabContent = false});
 
   /// 0: Tahminciler, 1: Katılımcılar, 2: Haftalık lig
   final int initialTab;
+  /// Alt menüde sekme olarak gösteriliyorsa geri butonu ve pop yok.
+  final bool isTabContent;
 
   @override
   State<LeaderboardPage> createState() => _LeaderboardPageState();
@@ -47,15 +49,16 @@ class _LeaderboardPageState extends State<LeaderboardPage>
     final theme = Theme.of(context);
     const titleColor = AppColors.ink;
     return PopScope(
-      canPop: false,
+      canPop: widget.isTabContent,
       onPopInvokedWithResult: (bool didPop, dynamic result) {
-        if (didPop) return;
+        if (didPop || widget.isTabContent) return;
         if (Navigator.canPop(context)) Navigator.of(context).pop();
       },
       child: Scaffold(
         backgroundColor: MockupDesign.background,
         appBar: AppBar(
-        leading: BackButton(color: titleColor),
+        automaticallyImplyLeading: false,
+        leading: widget.isTabContent ? null : BackButton(color: titleColor),
         title: Text(
           AppLocalizations.of(context)!.leaderboardTitle,
           style: TextStyle(

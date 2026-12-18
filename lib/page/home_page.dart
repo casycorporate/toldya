@@ -6,9 +6,10 @@ import 'package:flutter/services.dart';
 import 'package:toldya/generated/l10n/app_localizations.dart';
 import 'package:toldya/helper/constant.dart';
 import 'package:toldya/helper/enum.dart';
-import 'package:toldya/helper/theme.dart';
 import 'package:toldya/page/feed/feed_page.dart';
 import 'package:toldya/page/profile/profile_page.dart';
+import 'package:toldya/page/profile/leaderboard/leaderboard_page.dart';
+import 'package:toldya/page/notification/notification_page.dart';
 import 'package:toldya/state/app_state.dart';
 import 'package:toldya/state/auth_state.dart';
 import 'package:toldya/state/chats/chat_state.dart';
@@ -183,8 +184,12 @@ class _HomePageState extends State<HomePage> {
   //   });
   // }
 
+  /// Sekmeler ilk açıldıklarında kurulur (ör. Bildirim sekmesi açılınca okundu sayılır).
+  final Set<int> _visitedTabs = <int>{0};
+
   Widget _body({required bool reserveBottomPadding}) {
     final index = Provider.of<AppState>(context).pageIndex;
+    _visitedTabs.add(index);
     return NotificationListener<ScrollNotification>(
       onNotification: (ScrollNotification n) {
         if (n is! UserScrollNotification) return false;
@@ -202,8 +207,8 @@ class _HomePageState extends State<HomePage> {
         child: IndexedStack(
           index: index,
           children: [
-            _getPage(0),
-            _getPage(1),
+            for (var i = 0; i < 4; i++)
+              _visitedTabs.contains(i) || i == index ? _getPage(i) : const SizedBox.shrink(),
           ],
         ),
       ),
@@ -218,41 +223,18 @@ class _HomePageState extends State<HomePage> {
           refreshIndicatorKey: refreshIndicatorKey,
         );
       case 1:
+        return const LeaderboardPage(isTabContent: true);
+      case 2:
+        return const NotificationPage(isTabContent: true);
+      case 3:
         return ProfilePage(isTabContent: true, parentScaffoldKey: _scaffoldKey);
       default:
         return FeedPage(scaffoldKey: _scaffoldKey);
     }
   }
 
-  Widget _floatingActionButton(BuildContext context) {
-    return Container(
-      height: 52,
-      width: 52,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: AppColors.ink,
-      ),
-      child: Material(
-        color: Colors.transparent,
-        shape: const CircleBorder(),
-        child: InkWell(
-          customBorder: const CircleBorder(),
-          onTap: () => Navigator.of(context).pushNamed('/CreateFeedPage/toldya'),
-          child: Center(
-            child: Icon(
-              Icons.add,
-              color: AppColors.paper,
-              size: 26,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    final bool showFab = MediaQuery.of(context).viewInsets.bottom==0.0;
     final appState = Provider.of<AppState>(context);
     // Feed'de bar görünürlüğü FeedPage içindeki scroll olaylarına göre (AppState.feedBottomBarVisible).
     final showBottomBar = appState.pageIndex == 0
@@ -289,12 +271,8 @@ class _HomePageState extends State<HomePage> {
           resizeToAvoidBottomInset: true,
           key: _scaffoldKey,
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-          floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-          floatingActionButton: showFab && showBottomBar
-              ? _floatingActionButton(context)
-              : null,
           bottomNavigationBar: SizedBox(
-            height: 56,
+            height: 64,
             child: AnimatedSlide(
               offset: Offset(0, showBottomBar ? 0 : 1),
               duration: const Duration(milliseconds: 250),

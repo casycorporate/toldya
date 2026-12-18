@@ -1740,16 +1740,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tokenLabel => 'Points';
 
   @override
-  String get bottomNavHome => 'Home';
+  String get bottomNavHome => 'Deck';
 
   @override
   String get bottomNavSearch => 'Search';
 
   @override
-  String get bottomNavNotifications => 'Notifications';
+  String get bottomNavNotifications => 'Alerts';
 
   @override
-  String get bottomNavProfile => 'Profile';
+  String get bottomNavProfile => 'Me';
+
+  @override
+  String get bottomNavCreate => 'Ask';
 
   @override
   String get bottomNavLeaderboard => 'League';
