@@ -30,11 +30,11 @@ function hasRegisteredProfile(p) {
 /** ISO hafta kimliği (örn. "2025-W06") */
 function getISOWeekId(date) {
   const d = new Date(date);
-  d.setHours(0, 0, 0, 0);
-  d.setDate(d.getDate() + 4 - (d.getDay() || 7));
-  const yearStart = new Date(d.getFullYear(), 0, 1);
+  d.setUTCHours(0, 0, 0, 0);
+  d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
   const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
-  return d.getFullYear() + "-W" + String(weekNo).padStart(2, "0");
+  return d.getUTCFullYear() + "-W" + String(weekNo).padStart(2, "0");
 }
 
 /** Verilen weekId'nin Pazar 23:59 UTC bitiş tarihi (ISO string). */
@@ -57,7 +57,7 @@ function getWeekEndISO(weekId) {
 /** Tarihten sonraki haftanın weekId'si. */
 function getNextWeekId(date) {
   const d = new Date(date);
-  d.setDate(d.getDate() + 7);
+  d.setUTCDate(d.getUTCDate() + 7);
   return getISOWeekId(d);
 }
 

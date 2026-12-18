@@ -163,7 +163,7 @@ class PredictionCardMockup extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  AppLocalizations.of(context)!.amountPlayed('${kmbGenerator(total)} token'),
+                  '🪙 ${AppLocalizations.of(context)!.amountPlayed(kmbGenerator(total))}',
                   style: TextStyle(
                     fontSize: 12,
                     color: Manset.muted,

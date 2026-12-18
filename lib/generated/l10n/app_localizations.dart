@@ -3346,7 +3346,7 @@ abstract class AppLocalizations {
   /// No description provided for @amountPlayed.
   ///
   /// In tr, this message translates to:
-  /// **'{amount} oynandı'**
+  /// **'Toplam {amount} puan'**
   String amountPlayed(String amount);
 
   /// No description provided for @liveLabel.

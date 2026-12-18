@@ -603,7 +603,7 @@
   "reportReceived": "Şikayetiniz alındı",
   "unfollow": "Takipten çık",
   "stakeAmountLabel": "Tahmin puanı",
-  "amountPlayed": "{amount} oynandı",
+  "amountPlayed": "Toplam {amount} puan",
   "@amountPlayed": {"placeholders": {"amount": {"type": "String"}}},
   "liveLabel": "CANLI",
   "timeLeftLabel": "Kalan",
