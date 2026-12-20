@@ -53,16 +53,16 @@ class TokenEarnPageContent extends StatelessWidget {
                 : AppLocalizations.of(context)!.tryAgainTomorrow,
             onPressed: canClaimDaily
                 ? () async {
-                    final msg = await authState.claimDailyBonus(context);
+                    final res = await authState.claimDailyBonus(context);
                     if (context.mounted) {
-                      if (msg != null) {
-                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
-                      } else {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text(AppLocalizations.of(context)!.tokensAdded('${AppIcon.dailyBonusAmount}'))),
-                        );
-                        onAfterBonusClaim?.call();
-                      }
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(res.ok
+                              ? AppLocalizations.of(context)!.tokensAdded('${AppIcon.dailyBonusAmount}')
+                              : res.message),
+                        ),
+                      );
+                      if (res.ok) onAfterBonusClaim?.call();
                     }
                   }
                 : null,

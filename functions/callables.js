@@ -26,6 +26,7 @@ const { XP_RULES, xpUpdates } = require("./xp");
 const { resolutionFields, buildDispute, buildReviewDecision } = require("./disputes");
 const { runAiResolutionLogic } = require("./ai_resolution_job");
 const { askAgent } = require("./ai_agent");
+const { applyDailyBonus } = require("./daily_bonus");
 
 /** disputes.js hata kodlarını kullanıcıya gösterilecek HttpsError'a çevirir. */
 function disputeError(functions, err) {
@@ -201,30 +202,20 @@ function registerCallables(functions) {
       throw new functions.https.HttpsError("unauthenticated", "Oturum açmanız gerekir.");
     }
     const userId = context.auth.uid;
-    const profileSnap = await getDb().ref(`profile/${userId}`).once("value");
-    const profile = profileSnap.val();
-    if (!profile) {
-      throw new functions.https.HttpsError("not-found", "Profil bulunamadı.");
-    }
-
     const now = new Date();
-    const lastClaim = profile.lastDailyClaimAt ? new Date(profile.lastDailyClaimAt) : null;
-    const sameDay = lastClaim &&
-      lastClaim.getUTCFullYear() === now.getUTCFullYear() &&
-      lastClaim.getUTCMonth() === now.getUTCMonth() &&
-      lastClaim.getUTCDate() === now.getUTCDate();
+    // Transaction: aynı anda gelen iki istek bonusu iki kez veremez.
+    const outcome = {};
+    const result = await getDb()
+      .ref(`profile/${userId}`)
+      .transaction((profile) => applyDailyBonus(profile, now, DAILY_BONUS_AMOUNT, outcome));
 
-    if (sameDay) {
+    if (outcome.status === "already_claimed") {
       throw new functions.https.HttpsError("resource-exhausted", "Bugünkü bonusu zaten aldınız.");
     }
-
-    const currentPeg = profile.pegCount || 0;
-    const newPeg = currentPeg + DAILY_BONUS_AMOUNT;
-    const updates = {
-      [`profile/${userId}/pegCount`]: newPeg,
-      [`profile/${userId}/lastDailyClaimAt`]: now.toISOString(),
-    };
-    await getDb().ref().update(updates);
+    if (!result.committed || outcome.status !== "ok" || result.snapshot.val() === null) {
+      throw new functions.https.HttpsError("not-found", "Profil bulunamadı.");
+    }
+    const newPeg = outcome.newBalance;
 
     return { ok: true, newBalance: newPeg, message: `Günlük bonus: +${DAILY_BONUS_AMOUNT} token.` };
   }));
