@@ -281,11 +281,9 @@ class _ProfilePageState extends State<ProfilePage>
                               isMyProfile: isMyProfile,
                               canClaimDailyBonus: isMyProfile && authstate.canClaimDailyBonus,
                               onClaimDailyBonus: () async {
-                                final msg = await authstate.claimDailyBonus(context);
+                                final res = await authstate.claimDailyBonus(context);
                                 if (context.mounted) {
-                                  if (msg != null) {
-                                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
-                                  }
+                                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(res.message)));
                                   authstate.getProfileUser(userProfileId: widget.profileId);
                                 }
                               },

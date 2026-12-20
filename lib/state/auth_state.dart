@@ -24,6 +24,7 @@ import 'app_state.dart';
 import 'package:firebase_database/firebase_database.dart' as dabase;
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:toldya/helper/analytics_events.dart';
+import 'package:toldya/helper/daily_bonus.dart';
 
 /// profile/{uid} altında yalnızca Cloud Functions'ın yazdığı alanlar.
 const List<String> kServerOwnedProfileFields = [
@@ -692,27 +693,21 @@ class AuthState extends AppState {
     }
   }
 
-  /// Bugün günlük bonus alındı mı?
-  bool get canClaimDailyBonus {
-    final at = _userModel?.lastDailyClaimAt;
-    if (at == null || at.isEmpty) return true;
-    final last = DateTime.tryParse(at);
-    if (last == null) return true;
-    final now = DateTime.now();
-    return now.year != last.year ||
-        now.month != last.month ||
-        now.day != last.day;
-  }
+  /// Bugün (Türkiye saatine göre) günlük bonus alınabilir mi?
+  bool get canClaimDailyBonus =>
+      canClaimDailyBonusAt(_userModel?.lastDailyClaimAt, DateTime.now());
 
   /// Günlük bonusu alır (Callable). Başarıda bakiye ve lastDailyClaimAt güncellenir.
-  /// [context] is used for localized fallback message when server does not return one.
-  Future<String?> claimDailyBonus(BuildContext context) async {
+  /// Dönüş: `ok` başarıyı, `message` kullanıcıya gösterilecek metni verir
+  /// (hata mesajı ya da başarı mesajı; [context] yerelleştirilmiş yedek metin için).
+  Future<({bool ok, String message})> claimDailyBonus(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
     try {
       final result = await FirebaseFunctions.instance
           .httpsCallable("claimDailyBonus")
           .call<Map<dynamic, dynamic>>({});
       final data = result.data;
-      if (data["ok"] != true) return null;
+      if (data["ok"] != true) return (ok: false, message: l10n.errorGeneric);
       if (_userModel != null) {
         _userModel!.pegCount =
             data["newBalance"] as int? ?? _userModel!.pegCount;
@@ -720,13 +715,14 @@ class AuthState extends AppState {
         notifyListeners();
       }
       AnalyticsEvents.dailyBonusClaimed();
-      final message = data["message"] as String?;
-      if (message != null || !context.mounted) return message;
-      return AppLocalizations.of(context)!.dailyBonusClaimed;
+      return (
+        ok: true,
+        message: data["message"] as String? ?? l10n.dailyBonusClaimed,
+      );
     } on FirebaseFunctionsException catch (e) {
-      return e.message;
+      return (ok: false, message: e.message ?? l10n.errorGeneric);
     } catch (_) {
-      return null;
+      return (ok: false, message: l10n.errorGeneric);
     }
   }
 
